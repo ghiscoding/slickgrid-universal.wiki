@@ -23,5 +23,13 @@
     * [Export to File (CSV/Txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
     * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
+* Backend Services
+    * [Custom Backend Service](/ghiscoding/slickgrid-universal/wiki/Custom-Backend-Service)
+    * [OData](/ghiscoding/slickgrid-universal/wiki/OData)
+    * [GraphQL](/ghiscoding/slickgrid-universal/wiki/GraphQL)
+      * [JSON Result Structure](/ghiscoding/slickgrid-universal/wiki/GraphQL-JSON-Result)
+      * [Filtering Schema](/ghiscoding/slickgrid-universal/wiki/GraphQL-Filtering)
+      * [Pagination Schema](/ghiscoding/slickgrid-universal/wiki/GraphQL-Pagination)
+      * [Sorting Schema](/ghiscoding/slickgrid-universal/wiki/GraphQL-Sorting)
 ---
 * [TODOs](/ghiscoding/slickgrid-universal/wiki/TODOs)
