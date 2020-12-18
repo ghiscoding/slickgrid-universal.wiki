@@ -7,10 +7,10 @@
 OData Backend Service (for Pagination purposes) to get data from a backend server with the help of OData.
 
 ### Note
-Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a OData endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid).
+Use it when you need to support **Pagination** (that is when your dataset is rather large, more than 5k rows) with a OData endpoint. If your dataset is small (less than 5k rows), then go with a [regular grid](https://ghiscoding.github.io/slickgrid-universal/#/example01) with the "dataset.bind" property. SlickGrid can easily handle million of rows using a DataView object, but personally when the dataset is known to be large, I usually use a backend service (OData or GraphQL) and when it's small I go with a [regular grid](https://ghiscoding.github.io/slickgrid-universal/#/example01).
 
 ## Implementation
-To connect a backend service into `Aurelia-Slickgrid`, you simply need to modify your `gridOptions` and add a declaration of `backendServiceApi` and pass it the `service`. See below for the signature and an example further down below.
+To connect a backend service into `Slickgrid-Universal`, you simply need to modify your `gridOptions` and add a declaration of `backendServiceApi` and pass it the `service`. See below for the signature and an example further down below.
 
 ### Demo
 [Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example09) / [Demo ViewModel](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example09.ts)
@@ -44,7 +44,7 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 #### Grid Definition & call of `backendServiceApi`
 ##### Notes
-- Pagination is optional and if not defined, it will use what is set in the [Aurelia-Slickgrid - Global Options](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/global-grid-options.ts#L98)
+- Pagination is optional and if not defined, it will use what is set in the [Slickgrid-Universal - Global Options](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)
 - `onInit` is optional and is there to initialize (pre-populate) the grid with data on first page load (typically the same call as `process`)
   - you could load the grid yourself outside of the `gridOptions` which is why it's optional
 - `filterTypingDebounce` is a timer (in milliseconds) that waits for user input pause before querying the backend server
@@ -53,11 +53,8 @@ As you can see, you mainly need to define which service to use (GridODataService
 
 ##### Code
 ```ts
-import { autoinject } from 'aurelia-framework';
-import { HttpClient } from 'aurelia-http-client';
 import { GridOdataService, OdataServiceApi, OdataOption } from '@slickgrid-universal/odata';
 
-@autoinject()
 export class Example {
   columnDefinitions: Column[];
   gridOptions: GridOption;
