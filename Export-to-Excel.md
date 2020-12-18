@@ -181,7 +181,6 @@ export class MyExample {
   }
 ```
 
-
 ### Export from a Button Click Event
 You can use the export from the Grid Menu and/or you can simply create your own buttons to export. 
 #### View
@@ -216,7 +215,7 @@ export class MySample {
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToFile` to start your spinner and then `onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/slickgrid-universal/#/example03) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExcelExportToFile` to start your spinner and then `onAfterExcelExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/slickgrid-universal/#/example03) demo which has this feature enabled. 
 
 ##### View
 ```html
