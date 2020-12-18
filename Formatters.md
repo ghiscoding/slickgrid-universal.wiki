@@ -218,6 +218,14 @@ loadGrid() {
       // Defaults to undefined, maximum number of decimals
       maxDecimal: 4,
 
+      // Defaults to undefined, add a prefix when using `Formatters.decimal` (only) which can be used for example to display a currency.
+      // output: € 123.45'
+      numberPrefix: '€ ',
+
+      // Defaults to undefined, add a suffix when using `Formatters.decimal` (only) which can be used for example to display a currency.
+      // output: '123.45 €'
+      numberSuffix: ' €',
+
       // Defaults to empty string, thousand separator on a number. Example: 12345678 becomes 12,345,678
       thousandSeparator: '_', // can be any of ',' | '_' | ' ' | ''
     },
