@@ -1,0 +1,251 @@
+#### index
+- [Grid Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#grid-options)
+- [Column Definition & Options](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#column-definition-and-options)
+- [Custom Column Width](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#custom-column-width)
+- [Styling the Header Titles](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#styling-the-header-titles)
+- [Provide Custom Header Title](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#provide-a-custom-header-title)
+- [Export from Button Click](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#export-from-a-button-click-event)
+- [Show Loading Process Spinner](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#show-loading-process-spinner)
+- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel#ui-sample)
+- [Installation with SystemJS](/ghiscoding/aurelia-slickgrid/wiki/Export-to-Excel-with-SystemJS)
+
+### Description
+You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/ghiscoding/aurelia-slickgrid/wiki/Export-to-File).
+
+### Demo
+[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example12) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example12.ts)
+
+### Grid Menu (hamburger menu)
+The Grid Menu already has the "Export to Excel" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show/hide from the Grid Menu if you wish
+- `hideExportExcelCommand` false by default, so it's optional
+
+### Grid Options
+You can set certain options for the entire grid, for example if you set `exportWithFormatter` it will evaluate the Formatter (when exist) output to export each cell. The Grid Menu also has the "Export to Excel" enabled by default. 
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
+
+initializeGrid() {
+  this.gridOptions = {
+    enableExcelExport: true,
+    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+    excelExportOptions: {
+      exportWithFormatter: true
+    },
+    registerExternalResources: [new ExcelExportService()],
+    gridMenu: {
+      hideExportExcelCommand: false,        // false by default, so it's optional
+    }
+  };
+```
+
+### Column Definition and Options
+#### Column Definition
+- `excludeFromExport` flag, which as it's name suggest will skip that column from the export
+- `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority). 
+  - So basically, if `exportWithFormatter` is set to True in the `excelExportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter. 
+- `exportCustomFormatter` will let you choose a different Formatter when exporting
+  - For example, you might have `formatter: Formatters.checkmark` but you want to see a boolean translated value, in this case you would define an extra property of `customFormatter: Formatters.translateBoolean`. 
+- set `sanitizeDataExport` to remove any HTML/Script code from being export. For example if your value is `<span class="fa fa-check">True</span>` will export `True` without any HTML (data is sanitized).
+   - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
+
+#### Grid Options
+Inside the column definition there are couple of flags you can set in `excelExportOptions` in your Grid Options. You can also see the [excelExportOption.interface](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/src/app/modules/aurelia-slickgrid/models/excelExportOption.interface.ts) in case the following list is not up to date.
+- `addGroupIndentation` flag, enabled by default will add indentation and collapsed/expanded symbols when using grouping feature
+   - `groupCollapsedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25B9" or "\u25B7")
+   - `groupExpandedSymbol` will let you choose a different group collapsed symbol, it must be a unicode string (for example "\u25BF" or "\u25BD")
+- `exportWithFormatter` flag (same as Grid Options but this flag defined in the Column Definition has higher priority). 
+  - So basically, if `exportWithFormatter` is set to True in the `excelExportOptions` of the Grid Options, but is set to False in the Column Definition, then the result will be False and will not evaluate it's Formatter. 
+- `filename` name of the Excel file export (without extension)
+- `format` file extension format `.xls`/`.xlsx`
+- `sheetName` allows you to change the Excel Sheet Name (defaults to "Sheet1")
+- `groupingColumnHeaderTitle` The column header title (at A0 in Excel) of the Group by. If nothing is provided it will use "Group By"
+- `groupingAggregatorRowText` The default text to display in 1st column of the File Export, which will identify that the current row is a Grouping Aggregator
+- set `sanitizeDataExport` to remove any HTML/Script code from being export. For example if your value is `<span class="fa fa-check">True</span>` will export `True` without any HTML (data is sanitized).
+   - this flag can be used in the Grid Options (all columns) or in a Column Definition (per column).
+- `customExcelHeader` is a callback method that can be used to provide a custom Header Title to your Excel File
+
+#### Behaviors
+- If you have a `headerKey` defined (for Translate (i18n)), it will use the translated value as the Header Title
+
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
+
+initializeGrid() {
+  this.columnDefinitions = [
+    { id: 'id', name: 'ID', field: 'id', 
+      excludeFromExport: true // skip the "id" column from the export
+    },
+    { id: 'title', name: 'Title', field: 'id', headerKey: 'TITLE',
+      formatter: myCustomTitleFormatter,
+      exportWithFormatter: false // this Formatter will not be evaluated 
+    },
+    { id: 'start', name: 'Start', field: 'start', 
+      headerKey: 'START', 
+      formatter: Formatters.dateIso // this formatter will be used for the export
+    },
+    { id: 'finish', name: 'Finish', field: 'start', 
+      headerKey: 'FINISH', 
+      formatter: Formatters.dateIso // this formatter will be used for the export
+    },
+    { id: 'completed', name: 'Completed', field: 'completed', headerKey: 'COMPLETED', 
+      formatter: Formatters.checkmark,              // will display a checkmark icon in the UI
+      customFormatter: Formatters.translateBoolean, // will export a translated value, e.g. in French, True would show as 'Vrai'
+    }
+  ];
+
+  this.gridOptions = {
+    // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+    excelExportOptions: {
+      exportWithFormatter: true
+    },
+    registerExternalResources: [new ExcelExportService()],
+  };
+```
+
+What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
+
+### Custom Column Width
+You can define a custom Excel column width (the width Excel's own width which is not in pixel). You can define a custom width per column (in your column definitions) and/or for the entire grid (in your grid options). 
+
+#### Per Column
+You could set a custom width per column
+```ts
+this.columnDefinitions = [
+  { id: 'firstName', name: 'FirstName', exportColumnWidth: 10, },
+  // ...
+];
+```
+
+#### For the entire Grid
+You could also set a custom width for the entire grid export via the `excelExportOptions`
+```ts
+this.gridOptions = {
+  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+  excelExportOptions: {
+    customColumnWidth: 15,
+  },
+  registerExternalResources: [new ExcelExportService()],
+};
+```
+
+### Styling the Header Titles
+By default the header titles (first row) will be styled as Bold text, however you can choose to style them differently with custom styles as shown below. To find out what styling you can use, you can take a look [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html) website. The code shown below is used in [Example 24](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) if you wish to see the result.
+
+```ts
+this.gridOptions = {
+  // set at the grid option level, meaning all column will evaluate the Formatter (when it has a Formatter defined)
+  excelExportOptions: {
+    // you can customize how the header titles will be styled (defaults to Bold)
+    columnHeaderStyle: { font: { bold: true, italic: true } }
+  },
+  registerExternalResources: [new ExcelExportService()],
+};
+```
+
+### Provide a Custom Header Title 
+You can optionally add a custom header title, you can see the UI Sample below, (that will be shown on first row of the Excel file) through the `customExcelHeader` callback method. We use the library `Excel-Builder` to create the export, however note that this library is no longer supported (but still the best) and the documentation site no longer exist but you can find all info on [Web Archive - Excel Builder](http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html)
+
+The example below shows a title which uses a merged cell from "B1" to "D1" with a red bold color (pay attention to the color code, you need to add an extra "FF" in front of an html color code). 
+#### ViewModel
+```ts
+export class MyExample {
+  prepareGrid() {
+    this.columnDefinitions = [];
+
+    this.gridOptions = {
+      registerExternalResources: [new ExcelExportService()],
+      excelExportOptions: {
+        // optionally pass a custom header to the Excel Sheet
+        // a lot of the info can be found on Web Archive of Excel-Builder
+        // http://web.archive.org/web/20160907052007/http://excelbuilderjs.com/cookbook/fontsAndColors.html
+        customExcelHeader: (workbook, sheet) => {
+          const customTitle = this.translate.currentLang === 'fr' ? 'Titre qui est suffisament long pour être coupé' : 'My header that is long enough to wrap';
+          const stylesheet = workbook.getStyleSheet();
+          const aFormatDefn = {
+            'font': { 'size': 12, 'fontName': 'Calibri', 'bold': true, color: 'FF0000FF' }, // every color starts with FF, then regular HTML color
+            'alignment': { 'wrapText': true }
+          };
+          const formatterId = stylesheet.createFormat(aFormatDefn);
+          sheet.setRowInstructions(0, { height: 30 }); // change height of row 0
+
+          // excel cells start with A1 which is upper left corner
+          sheet.mergeCells('B1', 'D1');
+          const cols = [];
+          // push empty data on A1
+          cols.push({ value: '' });
+          // push data in B1 cell with metadata formatter
+          cols.push({ value: customTitle, metadata: { style: formatterId.id } });
+          sheet.data.push(cols);
+        }
+      },
+    }
+  }
+```
+
+
+### Export from a Button Click Event
+You can use the export from the Grid Menu and/or you can simply create your own buttons to export. 
+#### View
+```html
+<button class="btn btn-default btn-sm" click.delegate="exportToExcel()">
+   Download to Excel
+</button>
+```
+
+##### ViewModel
+The code below is just an example and it can be configured in many ways, see the `excelExportOptions`. 
+```ts
+import { ExcelExportService } from '@slickgrid-universal/excel-export';
+
+export class MySample {
+  excelExportService = new ExcelExportService();
+
+  initializeGrid() {
+    this.gridOptions = {
+      enableExcelExport: true,
+      registerExternalResources: [this.excelExportService],
+    };
+  }
+
+  exportToFile() {
+    this.excelExportService.exportToExcel({
+      filename: 'myExport',
+      format: FileType.xlsx
+    });
+  }
+}
+```
+
+### Show Loading Process Spinner
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `asg:onBeforeExportToFile` to start your spinner and then `asg:onAfterExportToFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example13) demo which has this feature enabled. 
+
+##### View
+```html
+<span if.bind="!processing">
+   <i class="fa fa-refresh fa-spin fa-lg fa-fw"></i>
+</span>
+
+<aurelia-slickgrid 
+    grid-id="gridId" 
+    column-definitions.bind="columnDefs" 
+    grid-options.bind="gridOptions" 
+    dataset.bind="myDataset">
+  </aurelia-slickgrid>
+```
+##### ViewModel
+```ts
+export class MyExample() {
+  processing = false;
+
+  constructor() {
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid7`);
+    gridContainerElm.addEventListener('onbeforeexporttoexcel', () => processing = true);
+    gridContainerElm.addEventListener('onafterexporttoexcel', () => processing = false);
+  }
+}
+```
+
+### UI Sample
+The Export to Excel handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo 
+
+![image](https://user-images.githubusercontent.com/643976/67049215-b1b2ed00-f103-11e9-8119-04f84d3e45c2.png)
