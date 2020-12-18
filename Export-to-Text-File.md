@@ -1,12 +1,10 @@
-##### updated for version `3.0.0`
-
 #### index
-- [Grid Options](/ghiscoding/slickgrid-universal/wiki/Export-to-File#grid-options)
-- [Column Definition & Options](/ghiscoding/slickgrid-universal/wiki/Export-to-File#column-definition-and-options)
-- [Export from Button Click](/ghiscoding/slickgrid-universal/wiki/Export-to-File#export-from-a-button-click-event)
-- [Event Aggregators](/ghiscoding/slickgrid-universal/wiki/Export-to-File#event-aggregators)
-- [Show Loading Process Spinner](/ghiscoding/slickgrid-universal/wiki/Export-to-File#show-loading-process-spinner)
-- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-File#ui-sample)
+- [Grid Options](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#grid-options)
+- [Column Definition & Options](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#column-definition-and-options)
+- [Export from Button Click](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#export-from-a-button-click-event)
+- [Event Aggregators](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#event-aggregators)
+- [Show Loading Process Spinner](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#show-loading-process-spinner)
+- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#ui-sample)
 
 ### Description
 You can Export to File in 2 formats (csv/txt), the following formats are currently supported
@@ -57,7 +55,7 @@ Inside the column definition there are couple of flags you can set and also some
 
 #### Behaviors
 - If you have a `headerKey` defined (for Translate (i18n)), it will use the translated value as the Header Title
-- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-File#ui-sample).
+- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#ui-sample).
 > The UTF-8 BOM is a sequence of bytes (EF BB BF) that allows the reader to identify a file as being encoded in UTF-8.
 
 ```ts
