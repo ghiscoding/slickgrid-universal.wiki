@@ -1,5 +1,3 @@
-##### updated for version `3.0.0`
-
 The implementation of a GraphQL Service requires a certain structure to follow for `Slickgrid-Universal` to work correctly (it will fail if your GraphQL Schema is any different than what is shown below).
 
 ### Implementation
@@ -15,7 +13,7 @@ The sorting uses `orderBy` as per this [GitHub Suggestion](https://github.com/gr
 **Note:** the `orderBy` order is following the order of how the filter objects were entered in the array.
  
 For example
-```javascript
+```ts
   users (first: 20, offset: 10, orderBy: [{field: lastName, direction: ASC}, {field: firstName, direction: DESC}]) {
     totalCount
     nodes {
@@ -58,7 +56,7 @@ export class Sample {
 
 ```
 ##### GraphQL Query
-```javascript
+```ts
 // the orderBy/filterBy fields will keep the dot notation while nodes are exploded
 {
   users(first: 20, offset: 0, orderBy: [{field: "billing.address.street", direction: ASC}]) {
