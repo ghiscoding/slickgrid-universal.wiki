@@ -65,7 +65,7 @@ For a [UI sample](/ghiscoding/slickgrid-universal/wiki/Formatters#ui-sample), sc
 - `progressBar`: Takes a cell value number (between 0-100) and displays Bootstrap "progress-bar" a red (<30), silver (>30 & <70) or green (>=70) bar
 - `translate`: Takes a cell value and translates it (i18n). Requires an instance of the Translate Service:: `i18n: this.translate
 - `translateBoolean`: Takes a boolean value, cast it to upperCase string and finally translates it (i18n).
-- `tree`: Formatter that must be use with a Tree Data column
+- `tree`: Formatter that must be used when the column is a Tree Data column
 - `uppercase`: Takes a value and displays it all uppercase
 - `yesNo` : Takes a boolean value and display a string 'Yes' or 'No'
 
