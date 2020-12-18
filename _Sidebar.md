@@ -20,7 +20,7 @@
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
 * Grid Functionalities
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
-    * [Export to File (CSV/Txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-File)
+    * [Export to File (CSV/Txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
     * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
 ---
