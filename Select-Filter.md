@@ -15,6 +15,7 @@
    - [Collection Label Prefix/Suffix](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-label-prefixsuffix)
    - [Collection Label Render HTML](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-label-render-html)
    - [Collection Async Load](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-async-load)
+   - [Collection Watch](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-watch)
 - Installation
   - [CLI](/ghiscoding/slickgrid-universal/wiki/Select-Filter#cli)
   - [WebPack](/ghiscoding/slickgrid-universal/wiki/Select-Filter#webpack)
