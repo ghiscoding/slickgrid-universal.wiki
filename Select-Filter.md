@@ -450,7 +450,7 @@ You can also load the collection asynchronously, but for that you will have to u
 
 #### Load the collection through an Http call
 
-```javascript
+```ts
 this.columnDefinitions = [
     {
     id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
@@ -466,7 +466,7 @@ this.columnDefinitions = [
 #### Using Async Load when Collection is inside an Object Property
 What if my collection is nested under the response object? For that you can use `collectionInsideObjectProperty` to let the filter know how to get the collection.
 
-```javascript
+```ts
 this.columnDefinitions = [
     {
     id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
@@ -489,7 +489,7 @@ this.columnDefinitions = [
 If you want to modify the `collection` afterward, you simply need to find the associated Column reference from the Column Definition and modify the `collection` property (not `collectionAsync` since that is only meant to be used on page load).
 
 For example
-```javascript
+```ts
   addItem() {
     const lastRowIndex = this.dataset.length;
     const newRows = this.mockData(1, lastRowIndex);
@@ -515,6 +515,23 @@ For example
       }
     }, 250);
   }
+```
+
+### Collection Watch
+We can enable the collection watch via the column filter `enableCollectionWatch` flag, or if you use a `collectionAsync` then this will be enabled by default. The collection watch will basically watch for any changes applied to the collection (any mutation changes like `push`, `pop`, `unshift`, ...) and will also watch for the `filter.collection` array replace, when any changes happens then it will re-render the Select Filter with the updated collection list.
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'title', name: 'Title', field: 'title',
+    filterable: true,
+    filter: {
+      collection: [ /* ... */ ],
+      model: Filters.singleSelect,
+      enableCollectionWatch: true,
+    }
+  }
+];
 ```
 
 ### Filter Options (`MultipleSelectOption` interface)
