@@ -32,6 +32,8 @@
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
     * [Header Menu & Header Buttons](/ghiscoding/slickgrid-universal/wiki/Header-Menu-&-Header-Buttons)
     * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
+    * [Pinning (frozen) of Columns/Rows](/ghiscoding/slickgrid-universal/wiki/Pinned-(aka-Frozen)-Columns-Rows)
+    * [Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection)
 * Backend Services
     * [Custom Backend Service](/ghiscoding/slickgrid-universal/wiki/Custom-Backend-Service)
     * [OData](/ghiscoding/slickgrid-universal/wiki/OData)
