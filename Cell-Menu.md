@@ -1,21 +1,21 @@
 #### index
-- [Default Usage](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#default-usage)
-- [Action Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#action-callback-methods)
-- [Override Callback Methods](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#override-callback-methods)
-- [How to add Translations](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-add-translations)
-- [How to Disable Cell Menu](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#how-to-disable-the-cell-menu)
-- [UI Sample](/ghiscoding/aurelia-slickgrid/wiki/Cell-Menu#ui-sample)
+- [Default Usage](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#default-usage)
+- [Action Callback Methods](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#action-callback-methods)
+- [Override Callback Methods](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#override-callback-methods)
+- [How to add Translations](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#how-to-add-translations)
+- [How to Disable Cell Menu](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#how-to-disable-the-cell-menu)
+- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#ui-sample)
 
 ### Demo
-[Demo](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example24) / [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example24.ts)
+[Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
 
 ### Description
-A Cell Menu, most often used as an Action Menu and is more oriented on a row action (e.g. delete current row), it could be defined on 1 or more columns (defined in a column definition) and is triggered by a cell click or touch. The menu can show a list of Commands (to execute an action) and/or Options (to change the value of a field). Also note that the Commands list is following the same structure used in the [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu), [Header Menu](/ghiscoding/aurelia-slickgrid/wiki/Header-Menu-&-Header-Buttons) & [Grid Menu](/ghiscoding/aurelia-slickgrid/wiki/Grid-Menu). The Cell Menu is very similar to the [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu), both were create as SlickGrid plugins during the same period, their main difference is that they get triggered differently (cell click vs mouse right+click) and they serve different purposes. The Cell Menu is more oriented on a row action (e.g. delete current row) while the Context Menu is all about actions for the entire grid (e.g. export to Excel).
+A Cell Menu, most often used as an Action Menu and is more oriented on a row action (e.g. delete current row), it could be defined on 1 or more columns (defined in a column definition) and is triggered by a cell click or touch. The menu can show a list of Commands (to execute an action) and/or Options (to change the value of a field). Also note that the Commands list is following the same structure used in the [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu), [Header Menu](/ghiscoding/slickgrid-universal/wiki/Header-Menu-&-Header-Buttons) & [Grid Menu](/ghiscoding/slickgrid-universal/wiki/Grid-Menu). The Cell Menu is very similar to the [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu), both were create as SlickGrid plugins during the same period, their main difference is that they get triggered differently (cell click vs mouse right+click) and they serve different purposes. The Cell Menu is more oriented on a row action (e.g. delete current row) while the Context Menu is all about actions for the entire grid (e.g. export to Excel).
 
 This extensions is wrapped around the new SlickGrid Plugin **Slick.Plugins.CellMenu**
 
 ### Default Usage
-To use the Cell Menu, you will need to enable it in the Grid Options and also define its structure in the chose column. You can customize the menu with 2 different lists, Commands and/or Options, they can be used separately or at the same time (same as [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu)). However please note that you will also need to use a Custom Formatter to display the Action button/text, it's easy enough as you can see below. Also note that even though the code shown below makes a separation between the Commands and Options, you can mix them in the same Cell Menu.
+To use the Cell Menu, you will need to enable it in the Grid Options and also define its structure in the chose column. You can customize the menu with 2 different lists, Commands and/or Options, they can be used separately or at the same time (same as [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)). However please note that you will also need to use a Custom Formatter to display the Action button/text, it's easy enough as you can see below. Also note that even though the code shown below makes a separation between the Commands and Options, you can mix them in the same Cell Menu.
 
 #### with Commands 
 ```ts
@@ -73,7 +73,7 @@ this.columnDefinitions = [
 ```
 
 ### Action Callback Methods (preferred approach)
-There are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well, the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) is more of a global subscriber which gets triggered every time any of the Command/Option is clicked/selected, so for that, you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Cell Menu with the [Context Menu](/ghiscoding/aurelia-slickgrid/wiki/Context-Menu) and some of the commands are the same, well, in that case, it might be better to use the `onCommand` and centralize your commands in that callback, while in most other cases if you wish to do only 1 thing with a command, then using the `action` might be better. Also, note that they could also both be used if you wish. 
+There are 2 ways to execute an action after a Command is clicked (or an Option is selected), you could do it via the `action` callback or via the `onCommand` callback. You might be wondering why 2 and what's the difference? Well, the `action` would have to be defined on every single Command/Option while the `onCommand` (or `onOptionSelected`) is more of a global subscriber which gets triggered every time any of the Command/Option is clicked/selected, so for that, you would typically need to use `if/else` or a `switch/case`... hmm ok but I still don't understand when would I use the `onCommand`? Let say you combine the Cell Menu with the [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu) and some of the commands are the same, well, in that case, it might be better to use the `onCommand` and centralize your commands in that callback, while in most other cases if you wish to do only 1 thing with a command, then using the `action` might be better. Also, note that they could also both be used if you wish. 
 
 So if you decide to use the `action` callback, then your code would look like this
 ##### with `action` callback
