@@ -1,0 +1,170 @@
+#### index
+- [Single Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection#single-row-selection)
+- [Multiple Row Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#multiple-row-selections)
+- [Change Dynamically Single/Multiple Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
+- [Mixing Single & Multiple Row Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#mixing-single--multiple-row-selections)
+
+### Description
+For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
+
+**Note:** `enableCheckboxSelector` and `enableExcelCopyBuffer` do not work well together, this is because they both share the same `Row.SelectionModel` and one cancels the other. It is recommended to not use `enableExcelCopyBuffer` in that case.
+
+### Demo
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example07) / [Demo ViewModel](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example07.ts)
+
+## Single Row Selection
+For a single row selection, you need to have `enableCellNavigation: true`, `enableRowSelection: true` and `multiSelect: false` and as described earlier, subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). There are 2 ways to choose for the implementation of a row selection, option **1.** is the most common option and is the recommend way of doing it.
+
+### 1. with Delegate (preferred way)
+You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
+
+#### ViewModel
+```ts
+export class Example1 {
+  attached() {
+    this.initializeGrid();
+    this.dataset = this.loadData(500);
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid3`);
+
+    gridContainerElm.addEventListener('onSelectedRows', this.handleOnClick.bind(this));
+    this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, { ...ExampleGridOptions, ...this.gridOptions }, this.dataset);
+  }
+
+  initializeGrid() {
+    // define columns
+    ...
+
+    // grid options
+    this.gridOptions = {
+      enableAutoResize: true,
+      enableCellNavigation: true,
+      enableCheckboxSelector: true,
+      enableRowSelection: true,
+      multiSelect: false,
+    }
+  }
+
+  handleRowSelection(event, args) {
+    console.log(event, args);
+  }
+}
+```
+
+### 2. with SlickGrid object & onEvent
+It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
+#### ViewModel
+```ts
+this.gridOptions = {
+  enableAutoResize: true,
+  enableCellNavigation: true,
+  enableRowSelection: true
+}
+
+gridObjChanged(grid) {
+  grid.onSelectedRowsChanged.subscribe((e, args) => {
+    if (Array.isArray(args.rows)) {
+      this.selectedObjects = args.rows.map(idx => {
+        const item = grid.getDataItem(idx);
+        return item.title || '';
+      });
+    }
+  });
+}
+```
+
+## Multiple Row Selections
+As for multiple row selections, you need to disable `enableCellNavigation` and enable `enableCheckboxSelector` and `enableRowSelection`. Then as describe earlier, you will subscribe to `onSelectedRowsChanged` (for that you need to bind to `(gridChanged)`). There are 2 ways to choose for the implementation of a row selection, option **1.** is the most common option and is the recommend way of doing it.
+
+### 1. with Delegate (preferred way)
+You can also do it through a `delegate` since all SlickGrid events are exposed as `delegate`. For more info see [Wiki - OnEvents - `3. delegate`](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
+
+#### ViewModel
+```ts
+export class Example1 {
+  attached() {
+    this.initializeGrid();
+    this.dataset = this.loadData(500);
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid3`);
+
+    gridContainerElm.addEventListener('onSelectedRows', this.handleOnClick.bind(this));
+    this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, { ...ExampleGridOptions, ...this.gridOptions }, this.dataset);
+  }
+
+  initializeGrid() {
+    // define columns
+    ...
+
+    // grid options
+    this.gridOptions = {
+      enableAutoResize: true,
+      enableCellNavigation: true,
+      enableCheckboxSelector: true,
+      enableRowSelection: true,
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        selectActiveRow: false
+      },
+    }
+  }
+
+  handleRowSelection(event, args) {
+    console.log(event, args);
+  }
+}
+```
+
+### 2. with SlickGrid object & onEvent
+It's preferable to use the `with delegate`, but if you really wish, you can also use directly the SlickGrid event that you can subscribe to. However, don't forget to unsubscribe to a SlickGrid event.
+#### ViewModel
+```ts
+export class Example1 {
+  defineGrid() {
+    this.gridOptions = {
+      enableAutoResize: true,
+      enableCellNavigation: true,
+      enableCheckboxSelector: true,
+      enableRowSelection: true,
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        selectActiveRow: false
+      },
+    }
+  }
+
+  gridObjChanged(grid) {
+    grid.onSelectedRowsChanged.subscribe((e, args) => {
+      if (Array.isArray(args.rows)) {
+        this.selectedObjects = args.rows.map(idx => {
+          const item = grid.getDataItem(idx);
+          return item.title || '';
+        });
+      }
+    });
+  }
+}
+```
+
+## Changing Dynamically from Single to Multiple Selections (and vice-versa)
+If you want to change from Multiple Selections to Single Selection (and vice-versa), you could toggle the grid options `enableCellNavigation` flag (`False` when you want Single Selection), however this is not possible when using Inline Editors since this flag is required. Note that there is currently no other ways of toggling dynamically without re-creating the grid.
+
+## Mixing Single & Multiple Row Selections
+SlickGrid is so powerful and customizable, you could if you wish mix the multiple row selections (cell column 1) and single row selection (any other cell click). For that though, you will need to use 2 SlickGrid Events (`onClick` and `onSelectedRowsChanged`). For example with a `delegate` we can do it this way:
+
+#### ViewModel
+```ts
+export class Example1 {
+  handleMultipleRowSelections(event, args) {
+    console.log('multiple row checkbox selected', event, args);
+  }
+
+  handleSingleRowClick(event, args) {
+    console.log('multiple row checkbox selected', event, args);
+
+    // when clicking on any cell, we will make it the new selected row
+    // however, we don't want to interfere with multiple row selection checkbox which is on 1st column cell
+    if (args.cell !== 0) {
+      grid.setSelectedRows([args.row]);
+    }
+  }
+}
+```
