@@ -11,6 +11,7 @@
     * [Slick Grid Object](/slickgrid-universal/blob/master/packages/common/src/interfaces/slickGrid.interface.ts)
     * [SlickGrid DataView](/slickgrid-universal/blob/master/packages/common/src/interfaces/slickDataView.interface.ts)
 * Column Functionalities
+    * [Cell Menu (Action Menu)](/ghiscoding/slickgrid-universal/wiki/Cell-Menu)
     * [Editors](/ghiscoding/slickgrid-universal/wiki/Editors)
       * [AutoComplete](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor)
       * [LongText (textarea)](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea))
