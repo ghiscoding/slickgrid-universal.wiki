@@ -17,6 +17,7 @@
       * [LongText (textarea)](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea))
       * [Select Dropdown Editor (single/multiple)](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple))
     * Filters
+        * [Input Filter (default)](/ghiscoding/slickgrid-universal/wiki/Input-Filter)
         * [Select Filter (dropdown)](/ghiscoding/slickgrid-universal/wiki/Select-Filter)
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
 * Grid Functionalities
