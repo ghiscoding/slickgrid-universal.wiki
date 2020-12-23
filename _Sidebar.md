@@ -19,9 +19,12 @@
         * [Select Filter (dropdown)](/ghiscoding/slickgrid-universal/wiki/Select-Filter)
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
 * Grid Functionalities
+    * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
     * [Export to File (CSV/Txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
+    * [Grid Menu](/ghiscoding/slickgrid-universal/wiki/Grid-Menu)
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
+    * [Header Menu & Header Buttons](/ghiscoding/slickgrid-universal/wiki/Header-Menu-&-Header-Buttons)
     * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
 * Backend Services
     * [Custom Backend Service](/ghiscoding/slickgrid-universal/wiki/Custom-Backend-Service)
