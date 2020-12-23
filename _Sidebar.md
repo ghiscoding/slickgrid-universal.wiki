@@ -19,6 +19,11 @@
     * Filters
         * [Input Filter (default)](/ghiscoding/slickgrid-universal/wiki/Input-Filter)
         * [Select Filter (dropdown)](/ghiscoding/slickgrid-universal/wiki/Select-Filter)
+        * [Compound Filters](/ghiscoding/slickgrid-universal/wiki/Compound-Filters)
+        * [Range Filters](/ghiscoding/slickgrid-universal/wiki/Range-Filters)
+        * [Custom Filter](/ghiscoding/slickgrid-universal/wiki/Custom-Filter)
+        * [Styling Filled Filters](/ghiscoding/slickgrid-universal/wiki/Styling-Filled-Filters)
+        * [Single Search Filter](/ghiscoding/slickgrid-universal/wiki/Single-Search-Filter)
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
 * Grid Functionalities
     * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
