@@ -1,54 +1,41 @@
-##### updated for version `3.x`
-
 ##### index
-- [Global Options](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#global-autoresize-options)
-- [Delay a Grid Resize](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#delay-a-grid-resize)
-- [Last Resize Dimension](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#last-resize-dimensions)
-- [Pause Resizer](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
-- [Add Grid Min/Max Height/Width](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#add-grid-minmax-heightwidth)
-- [Add some Padding to the Calculation](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#add-some-padding-to-the-calculation)
-- [Calculate Size by Container or Window Element](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window-element)
-- [Resize Grid with Fixed Dimensions](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#resize-the-grid-with-fixed-dimensions)
-- [Troubleshooting](/ghiscoding/aurelia-slickgrid/wiki/Grid-Auto-Resize#troubleshooting)
+- [Global Options](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#global-autoresize-options)
+- [Delay a Grid Resize](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#delay-a-grid-resize)
+- [Last Resize Dimension](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#last-resize-dimensions)
+- [Pause Resizer](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
+- [Add Grid Min/Max Height/Width](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#add-grid-minmax-heightwidth)
+- [Add some Padding to the Calculation](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#add-some-padding-to-the-calculation)
+- [Calculate Size by Container or Window Element](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window-element)
+- [Resize Grid with Fixed Dimensions](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#resize-the-grid-with-fixed-dimensions)
+- [Troubleshooting](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#troubleshooting)
 
 ### Description
 Almost all grids from the demos are using the auto-resize feature, and the feature does what its name suggest, it resizes the grid to fill entirely within the container it is contained. It also automatically resizes when the user changes its browser size. 
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example2) / [Demo ViewModel](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example2.ts)
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example02) / [Demo ViewModel](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
 
 ### Usage
-All you need to do is enable the Grid Option `enableAutoResize: true` and provide necessary information in the `autoResize`, at minimum you should provide your container name. 
+All you need to do is enable the Grid Option `enableAutoResize: true` and provide necessary information in the `autoResize`, at minimum you should provide your container an id or class name. 
 ##### View
 ```html
-<div id="demo-container">
-    <aurelia-slickgrid 
-        grid-id="gridId" 
-        column-definitions.bind="columnDefinitions" 
-        grid-options.bind="gridOptions" 
-        dataset.bind="dataset"
-    </aurelia-slickgrid>
+<div class="demo-container">
 </div>
 ```
 
 ```ts
-this.columnDefinitions = [
-  // ... 
-];
+this.columnDefinitions = [/*...*/];
 
 this.gridOptions = {
   autoResize: {
-    containerId: 'demo-container'
+    container: '.demo-container'
   },
   enableAutoResize: true
 };
 ```
 
 #### AutoResize Options
-There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](/ghiscoding/aurelia-slickgrid/blob/master/src/aurelia-slickgrid/models/autoResizeOption.interface.ts)
-
-### Global `autoResize` options
-If you always use the same configuration over and over (for example your container is always the same name), then I suggest you to look at the [Global Options](/ghiscoding/aurelia-slickgrid/wiki/Global-Options). This is the recommended way of using the auto-resize. 
+There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/resizerOption.interface.ts)
 
 ### Delay a Grid Resize
 Note that you can also delay the resize via the 1st argument to the `resizeGrid()` call.
@@ -56,7 +43,7 @@ Note that you can also delay the resize via the 1st argument to the `resizeGrid(
   openSidebar() {
     this.isSidebarOpen = true;
     const delay = 100; // delay in milliseconds
-    this.aureliaGrid.resizerService.resizeGrid(delay);
+    this.sgb.resizerService.resizeGrid(delay);
   }
 ```
 
@@ -67,7 +54,7 @@ async openSidebar() {
   this.isSidebarOpen = true;
 
   // resize the CPA list grid and resize the sidebar to the same height as the grid with it's pagination
-  const lastDimensions = await this.aureliaGrid.resizerService.resizeGrid();
+  const lastDimensions = await this.sgb.resizerService.resizeGrid();
   if (lastDimensions && lastDimensions.heightWithPagination) {
     this.sidebarMaxHeight = `${lastDimensions.heightWithPagination}px`;
   }
@@ -82,29 +69,23 @@ User can pause the resizer at any time and later resume the auto-resize. This mi
     click.delegate="togglePauseResizer()">
     Pause auto-resize: <b>${resizerPaused}</b>
   </button>
-
-    <aurelia-slickgrid 
-        grid-id="gridId" 
-        column-definitions.bind="columnDefinitions" 
-        grid-options.bind="gridOptions" 
-        dataset.bind="dataset"
-        on-aurelia-grid-created.delegate="aureliaGridReady($event.detail)"
-    </aurelia-slickgrid>
 ```
 
 ##### Component
 ```ts
 export class MyComponent {
-  aureliaGrid: AureliaGridInstance;
   resizerPaused = false;
+  sgb: SlickVanillaGridBundle;
 
-  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
-    this.aureliaGrid = aureliaGrid;
+  attached() {
+    this.initializeGrid();
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid2`);
+    this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, this.dataset);
   }
 
   togglePauseResizer() {
     this.resizerPaused = !this.resizerPaused;
-    this.aureliaGrid.resizerService.pauseResizer(this.resizerPaused);
+    this.sgb.resizerService.pauseResizer(this.resizerPaused);
   }
 }
 ```
@@ -156,15 +137,17 @@ You can call `resizeGrid()` method at any point in time by passing dimensions as
 ##### Component
 ```ts
 export class MyComponent {
-  aureliaGrid: AureliaGridInstance;
+  sgb: SlickVanillaGridBundle;
 
-  aureliaGridReady(aureliaGrid: AureliaGridInstance) {
-    this.aureliaGrid = aureliaGrid;
+  attached() {
+    this.initializeGrid();
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid2`);
+    this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, this.dataset);
   }
 
   togglePauseResizer() {
     const delay = 0;
-    this.aureliaGrid.resizerService.gridResize(delay, { height: 800: width: 600 });
+    this.sgb.resizerService.gridResize(delay, { height: 800: width: 600 });
   }
 }
 ```
