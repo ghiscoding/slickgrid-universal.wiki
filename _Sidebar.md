@@ -25,6 +25,7 @@
         * [Single Search Filter](/ghiscoding/slickgrid-universal/wiki/Single-Search-Filter)
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
 * Grid Functionalities
+    * [Auto-Resize / Resizer Service](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize)
     * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
     * [Export to File (CSV/Txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
