@@ -2,6 +2,7 @@
   - [Editor Options (multipleSelectOption interface)](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#editor-options-multipleselectoption-interface)
   - [Complex Object](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#complex-object)
   - [Collection Async Load](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-async-load)
+  - [Collection Override](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple)#collection-override)
   - [Collection Label Prefix/Suffix](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-render-html)
   - [`multiple-select.js` Options](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#multiple-selectjs-options)
@@ -12,7 +13,7 @@ The library ships with two select editors: `singleSelectEditor` and the `multipl
 
 Here's an example with a `collection`, `collectionFilterBy` and `collectionSortBy`
 
-```javascript
+```ts
 this.columnDefinitions = [
   {
     id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
@@ -28,6 +29,28 @@ this.columnDefinitions = [
         property: 'label',
         value: 'Task 2'
       }
+    }
+  }
+];
+```
+
+### Collection Override
+In some cases you might want to provide a custom collection based on the current item data context, you can do that via the collection override. Also note that this override is processed **after** `collectionFilterBy` and `collectionSortBy` but **before** the `customStructure` (if you have any), in other words make sure that the collection returned by the override does have the properties defined in the "customStructure". 
+
+Let take this example, let say that we want to allow collection values lower than or greater than 50 depending on its item Id, we could do the following
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
+    type: FieldType.string,
+    editor: {
+      model: Editors.multipleSelect,
+      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
+      collectionOverride: (updatedCollection, args) => {
+        console.log(args);
+        return updatedCollection.filter((col) => args.dataContext.id % 2 ? col.value < 50 : col.value > 50);
+      },
     }
   }
 ];
