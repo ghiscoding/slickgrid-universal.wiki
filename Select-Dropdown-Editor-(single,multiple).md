@@ -34,28 +34,6 @@ this.columnDefinitions = [
 ];
 ```
 
-### Collection Override
-In some cases you might want to provide a custom collection based on the current item data context, you can do that via the collection override. Also note that this override is processed **after** `collectionFilterBy` and `collectionSortBy` but **before** the `customStructure` (if you have any), in other words make sure that the collection returned by the override does have the properties defined in the "customStructure". 
-
-Let take this example, let say that we want to allow collection values lower than or greater than 50 depending on its item Id, we could do the following
-
-```ts
-this.columnDefinitions = [
-  {
-    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
-    type: FieldType.string,
-    editor: {
-      model: Editors.multipleSelect,
-      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
-      collectionOverride: (updatedCollection, args) => {
-        console.log(args);
-        return updatedCollection.filter((col) => args.dataContext.id % 2 ? col.value < 50 : col.value > 50);
-      },
-    }
-  }
-];
-```
-
 ### Editor Options (`MultipleSelectOption` interface)
 All the available options that can be provided as `editorOptions` to your column definitions can be found under this [multipleSelectOption interface](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/multipleSelectOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
 
@@ -95,6 +73,28 @@ this.columnDefinitions = [{
     serializeComplexValueFormat: 'flat' // (flat) will return 'Bob', (object) will return { label: 'Bob', value: 'Bob' }
   }
 }];
+```
+
+### Collection Override
+In some cases you might want to provide a custom collection based on the current item data context, you can do that via the collection override. Also note that this override is processed **after** `collectionFilterBy` and `collectionSortBy` but **before** the `customStructure` (if you have any), in other words make sure that the collection returned by the override does have the properties defined in the "customStructure". 
+
+Let take this example, let say that we want to allow collection values lower than or greater than 50 depending on its item Id, we could do the following
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'prerequisites', name: 'Prerequisites', field: 'prerequisites',
+    type: FieldType.string,
+    editor: {
+      model: Editors.multipleSelect,
+      collection: Array.from(Array(12).keys()).map(k => ({ value: `Task ${k}`, label: `Task ${k}` })),
+      collectionOverride: (updatedCollection, args) => {
+        console.log(args);
+        return updatedCollection.filter((col) => args.dataContext.id % 2 ? col.value < 50 : col.value > 50);
+      },
+    }
+  }
+];
 ```
 
 ### Collection Label Prefix/Suffix
