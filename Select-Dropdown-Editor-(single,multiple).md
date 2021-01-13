@@ -76,7 +76,7 @@ this.columnDefinitions = [{
 ```
 
 ### Collection Override
-In some cases you might want to provide a custom collection based on the current item data context, you can do that via the collection override. Also note that this override is processed **after** `collectionFilterBy` and `collectionSortBy` but **before** the `customStructure` (if you have any), in other words make sure that the collection returned by the override does have the properties defined in the "customStructure". 
+In some cases you might want to provide a custom collection based on the current item data context (or any other logic), you can do that via the collection override. Also note that this override is processed **after** `collectionFilterBy` and `collectionSortBy` but **before** the `customStructure` (if you have any), in other words make sure that the collection returned by the override does have the properties defined in the "customStructure".
 
 Let take this example, let say that we want to allow collection values lower than or greater than 50 depending on its item Id, we could do the following
 
