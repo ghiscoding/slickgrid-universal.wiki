@@ -27,8 +27,10 @@ For a [UI sample](/ghiscoding/slickgrid-universal/wiki/Formatters#ui-sample), sc
 - `checkmark` : uses Font-Awesome [(fa-check)](http://fontawesome.io/icon/check/)
 - `checkmarkMaterial` use Material Design to display a checkmark icon
 - `collection`: Looks up values from the columnDefinition.params.collection property and displays the label in CSV or string format
-- `complexObject`: takes a complex object (with a `field` that has a `.` notation) and pull correct value
-  - e.g.: `field: 'user.firstName', formatter: Formatters.complexObject`, will display the user's first name
+- `complexObject`: takes a complex object (with a `field` that has a `.` notation) and pull correct value, there are multiple ways to use it
+  1. `this.columnDefs = [{ id: 'firstName', field: 'user.firstName', formatter: Formatters.complexObject}]`, will display the user's first name
+  2. `this.columnDefs = [{ id: 'firstName', field: 'user', labelKey: 'firstName', params: { complexField: 'user' }, ... }]`
+  3. `this.columnDefs = [{ id: 'firstName', field: 'user', params: { complexField: 'user.firstName' }, ... }]`
 - `dateEuro`: Takes a Date object and displays it as an Euro Date format (DD/MM/YYYY)
 - `dateTimeEuro`: Takes a Date object and displays it as an Euro Date+Time format (DD/MM/YYYY HH:mm:ss)
 - `dateTimeShortEuro`: Takes a Date object and displays it as an Euro Date+Time (without seconds) format (DD/MM/YYYY HH:mm)
