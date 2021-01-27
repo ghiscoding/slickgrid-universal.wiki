@@ -228,6 +228,50 @@ Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor
 
 `auto-mass` option: If you decide to use Mass Update and Mass Selection and wish to only expose 1 button to do the action and let the system decide if it's doing a Mass Update or a Mass Selection change, you can use the modal type `auto-mass` (if it detect that some rows are selected it will use Mass Selection or else Mass Update). From our experience, user prefer to expose the 2 separate action buttons (less confusion), but this for you to decide, you have the option.
 
+## Callback Functions
+
+### onClose
+The `onClose` callback function allows you to show a warning or confirm dialog to the user if there's any form input that were left unsaved. For example, when the user opens the modal window and start changing a few inputs in the form but then decides to the form, this is when the `onClose` gets executed (and to be clear, it only gets executed when there's changes in the form and a close action is clicked, it won't execute when there's no changes).
+
+You can return a synchronous or asynchronous (typically the latter) function, for example we could display an alert when leaving with unsaved data.
+```ts
+this.compositeEditorInstance?.openDetails({
+  headerTitle: 'Create Item',
+  modalType: 'create',
+  onClose: () => Promise.resolve(confirm('You have unsaved changes, are you sure you want to close this window?')),
+});
+```
+
+### onError
+The `onError` callback function will execute anytime an error is thrown by the modal window.
+You can return a synchronous or asynchronous (typically the latter) function, for example we could display an alert when leaving with unsaved data.
+```ts
+this.compositeEditorInstance?.openDetails({
+  headerTitle: 'Create Item',
+  modalType: 'create',
+  onError: (error) => alert(error.message),
+});
+```
+
+The `onError` error follows the `OnErrorOption` which includes the interface shown below (and if you want to customize the text or use translation, you will want to use the `code`)
+```ts
+export type OnErrorOption = {
+  code?: string;                      // Error code (typically an uppercase error code key like: "NO_RECORD_FOUND")
+  message: string;                    // Error Message
+  type: 'error' | 'info' | 'warning'; // Error Type (info, error, warning)
+};
+```
+The available error `code` are the following:
+- `EDITABLE_GRID_REQUIRED`: with default text of "Your grid must be editable in order to use the Composite Editor Modal."
+- `ENABLE_ADD_ROW_REQUIRED`: with default text of "Composite Editor requires the flag "enableAddRow" to be set to True in your Grid Options when cloning/creating a new item."
+- `ENABLE_CELL_NAVIGATION_REQUIRED`: with default text of "Composite Editor requires the flag "enableCellNavigation" to be set to True in your Grid Options."
+- `ITEM_ALREADY_EXIST`: with default text of "The item object which you are trying to add already exist with the same Id:: ${newId}"
+- `NO_CHANGES_DETECTED`: with default text of "Sorry we could not detect any changes."
+- `NO_EDITOR_FOUND`: with default text of "We could not find any Editor in your Column Definition"
+- `NO_RECORD_FOUND`: with default text of "No records selected for edit or clone operation."
+- `ROW_NOT_EDITABLE`: with default text of "Current row is not editable."
+- `ROW_SELECTION_REQUIRED`: with default text of "You must select some rows before trying to apply new value(s)."
+
 ## Customize Text Labels
 You can customize many of the text labels used in the modal window, they are all regrouped under the `labels` options
 
