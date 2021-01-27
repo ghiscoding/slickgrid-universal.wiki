@@ -3,7 +3,9 @@
 - [Clone Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#clone-item)
 - [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update)
 - [Mass Selection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update) _(similar to Mass Update but apply changes only to selected rows)_
-- [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
+- Options
+  - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
+  - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
 
 ### Introduction
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
