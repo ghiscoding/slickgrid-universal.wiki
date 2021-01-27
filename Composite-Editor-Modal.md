@@ -103,7 +103,9 @@ Refer to the [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor
 Similar to the Clone Item, a good way to use this composite editor feature is probably with a Cell Menu (aka action menu)
 
 ### Mass Update
-Mass Update allows you to apply changes (from the modal form) to the entire dataset, internally it will apply the changes to all the data via the DataVie. You could also choose to refresh the grid yourself after calling the backend and if you choose to do that then you'll want to do that via the `onSave` async callback. Note however that there is a subtle difference compare to the Create Item action, you need to specifically tag which column to show in the Mass Update and you need to do that by passing `massUpdate: true` inside the `editor` property of each column definition that you wish to be included.
+Mass Update allows you to apply changes (from the modal form) to the entire dataset, internally it will apply the changes to all the items in the grid via the DataView. However, you could also choose to refresh the grid yourself after calling the backend and if you choose to do that then you'll want to do that via the `onSave` async callback (once backend is done, refresh the grid). 
+
+Note however that there is a subtle difference compare to the Create Item action, you need to specifically tag which column will show up in the Mass Update and you need to do that by adding `massUpdate: true` flag inside the `editor` property of each column definition that you wish to be included in the form.
 
 ##### with TypeScript
 ```ts
