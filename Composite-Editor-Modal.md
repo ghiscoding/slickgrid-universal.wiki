@@ -306,23 +306,23 @@ When adding a backend API to the `onSave` you can (and should) wrap your code in
 You can customize many of the text labels used in the modal window, they are all regrouped under the `labels` options
 
 #### Regular text labels (without translations)
-- `cancelButton`: defaults to "Cancel", override the Cancel button label
-- `cloneButton`: defaults to "Clone", override the Clone button label used by a modal type of "clone"
-- `massSelectionButton`: defaults to "Update Selection", override the Mass Selection button label
-- `massSelectionStatus`: defaults to "{{selectedRowCount}} of {{totalItems}} selected", override the Mass Selection status text on the footer left side
-- `massUpdateButton`: defaults to "Mass Update", override the Mass Update button label
-- `massUpdateStatus`: defaults to "all {{totalItems}} items", override the Mass Update status text on the footer left side
-- `saveButton`: defaults to "Save", override the Save button label used by a modal type of "create" or "edit"
+- `cancelButton`: defaults to `"Cancel"`, override the Cancel button label
+- `cloneButton`: defaults to `"Clone"`, override the Clone button label used by a modal type of "clone"
+- `massSelectionButton`: defaults to `"Update Selection"`, override the Mass Selection button label
+- `massSelectionStatus`: defaults to `"{{selectedRowCount}} of {{totalItems}} selected"`, override the Mass Selection status text on the footer left side
+- `massUpdateButton`: defaults to `"Mass Update"`, override the Mass Update button label
+- `massUpdateStatus`: defaults to `"all {{totalItems}} items"`, override the Mass Update status text on the footer left side
+- `saveButton`: defaults to `"Save"`, override the Save button label used by a modal type of "create" or "edit"
 
 #### with a Translation Service (I18N)
 As all other features using translation in this library, you can provide a translation key with the `Key` suffix and the available keys are the following
-- `cancelButtonKey`: defaults to "CANCEL", translation key used for the Cancel button label.
-- `cloneButtonKey`: defaults to "CLONE", translation key used for the Clone button label used by a modal type of "clone"
-- `massSelectionButtonKey`: defaults to "APPLY_TO_SELECTION", translation key used for the Mass Selection button label.
-- `massSelectionStatusKey`: defaults to "X_OF_Y_MASS_SELECTED", translation key used for the Mass Selection status text on the footer left side
-- `massUpdateButtonKey`: defaults to "APPLY_MASS_UPDATE", translation key used for the Mass Update button label.
-- `massUpdateStatusKey`: defaults to "ALL_X_RECORDS_SELECTED", translation key used for the Mass Update status text on the footer left side
-- `saveButtonKey`: defaults to "SAVE", translation key used for the Save button label used by a modal type of "create" or "edit"
+- `cancelButtonKey`: defaults to `"CANCEL"`, translation key used for the Cancel button label.
+- `cloneButtonKey`: defaults to `"CLONE"`, translation key used for the Clone button label used by a modal type of "clone"
+- `massSelectionButtonKey`: defaults to `"APPLY_TO_SELECTION"`, translation key used for the Mass Selection button label.
+- `massSelectionStatusKey`: defaults to `"X_OF_Y_MASS_SELECTED"`, translation key used for the Mass Selection status text on the footer left side
+- `massUpdateButtonKey`: defaults to `"APPLY_MASS_UPDATE"`, translation key used for the Mass Update button label.
+- `massUpdateStatusKey`: defaults to `"ALL_X_RECORDS_SELECTED"`, translation key used for the Mass Update status text on the footer left side
+- `saveButtonKey`: defaults to `"SAVE"`, translation key used for the Save button label used by a modal type of "create" or "edit"
 
 For example
 ```ts
