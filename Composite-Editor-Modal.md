@@ -19,6 +19,8 @@ The following modal types are available (via `CompositeEditorModalType` interfac
 ## Create New Item
 You can Create a new row/item via the composite editor modal window, it will display all editors as blank input field. Also note that this feature requires the `enableAddRow` grid option to be enabled or else it will throw an error. 
 
+Note: the new item will be added to the top of the grid by default, if you wish to change that you can use `insertOptions`. The options are the same as calling `addItem()` from the Grid Service, so if you wish to add the new item to the bottom then you use this `insertOptions: { position: 'bottom' }`
+
 ##### with TypeScript
 ```ts
 import { Column, CompositeEditorModalType } from '@slickgrid-universal/common';
@@ -51,6 +53,7 @@ example class MyCompositeDemo {
       this.compositeEditorInstance?.openDetails({
         headerTitle: modalTitle,
         modalType,
+        // insertOptions: { position: 'bottom' }, // if you wish to add the item to the bottom (defaults to top of the grid) 
         onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
         // you can optionally provide an async callback method when dealing with a backend server
@@ -213,3 +216,10 @@ Similar to the Mass Update but apply changes only on the selected rows. The setu
 Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update) section for code sample.
 
 `auto-mass` option: If you decide to use Mass Update and Mass Selection and wish to only expose 1 button to do the action and let the system decide if it's doing a Mass Update or a Mass Selection change, you can use the modal type `auto-mass` (if it detect that some rows are selected it will use Mass Selection or else Mass Update). From our experience, user prefer to expose the 2 separate action buttons (less confusion), but this for you to decide, you have the option.
+
+## UI Options & Responsive Design
+There are multiple options that you can change to change the UI design a bit, here's a lit of things you can change with their defaults
+- `backdrop` - allows you add/remove the modal backdrop (options are `'static' | null`, default is `static`)
+- `showCloseButtonOutside` - boolean value to show the close (icon) button inside or outside the modal window (defaults to `true`)
+   - note that the modal has some minimal responsive design styling and will automatically show the close icon inside the modal when available space is small
+- 
