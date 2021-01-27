@@ -279,6 +279,8 @@ The `onSave` callback function is optional and is very useful whenever you have 
 3. `dataContext`: item data context object (commonly used with Create/Clone/Edit)
 
 You can return a synchronous or asynchronous function (typically the latter), we can take the example below when creating an item
+
+##### Create Item demo
 ```ts
 this.compositeEditorInstance.openDetails({
   headerTitle: 'Create Item',
@@ -287,6 +289,25 @@ this.compositeEditorInstance.openDetails({
     return new Promise(async (resolve, reject) => {
       try {
         const success = await this.createUser(dataContext);
+        resolve(success);
+      } catch (backendError) {
+        reject(backendError); // when your backend API throws an error, we can reject it and that will show as a validation summary on top of the modal
+      }
+    });
+  }
+```
+
+##### Mass Selection changes demo
+Note that the `formValues` is an object with a very simple structure, the object properties are the column `id` with their new values. For example if we changed the column id of `percentCompleted` with a value of 100% and we also changed another column id `isCompleted` to `true`, then our `formValues` will be: `const formValues = { percentCompleted: 100, isCompleted: true };`
+
+```ts
+this.compositeEditorInstance.openDetails({
+  headerTitle: 'Update Selected Items',
+  modalType: 'mass-selection',
+  onSave: (formValues, selection, dataContext) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const success = await this.updateUsers(selection.dataContextIds, formValues);
         resolve(success);
       } catch (backendError) {
         reject(backendError); // when your backend API throws an error, we can reject it and that will show as a validation summary on top of the modal
