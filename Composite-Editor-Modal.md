@@ -355,7 +355,7 @@ this.compositeEditorInstance?.openDetails({
   labels: {
     // without translations
     cancelButton: 'Leave',
-    saveButton: 'Create Item'
+    saveButton: 'Create Item',
 
     // with translations
     cancelButtonKey: 'CANCEL',
