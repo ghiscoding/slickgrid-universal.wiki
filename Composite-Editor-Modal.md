@@ -11,7 +11,10 @@
   - [onError]() - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
   - [onSave]() - typically used with a backend API
 
-### Introduction
+### Demo
+[Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
+
+### Description
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
 
 The following modal types are available (via `CompositeEditorModalType` interface):
