@@ -296,7 +296,8 @@ this.compositeEditorInstance.openDetails({
 ```
 
 #### onSave validation error/rejection
-When add a backend API to the `onSave` you can (and should) wrap your code in a try/catch and use the Promise rejection to send it back to the modal. If the modal finds any errors, it will keep the modal open and display the error as a validation summary on top of the modal as shown below
+When adding a backend API to the `onSave` you can (and should) wrap your code in a try/catch and use the Promise rejection to send it back to the modal. If the modal finds any errors when saving, it will keep the modal window open and display the error as a validation summary on top of the modal as shown below (as you can see below the backend rejected the save because the value is below 50%)
+
 ![image](https://user-images.githubusercontent.com/643976/106039582-477b4d00-60a7-11eb-88e1-269790a77852.png)
 
 
