@@ -5,6 +5,15 @@
 ### Introduction
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
 
+The following modal types are available:
+- `create` - create a new row/item
+- `clone` - clone allows to copy & possibly edit some inputs before cloning
+- `edit` - edit a row/item
+- `mass-update` - apply changes on the entire dataset
+- `mass-selection` - apply changes on all the selected row (similar to mass update but only on the selection)
+- `auto-mass` - will auto-detect if it should do a Mass Update (no row selected) or a Mass Selection Changes (with rows selected)
+    - most user find this one approach confusing, our users prefer to have 2 separate buttons (which is a lot less confusing)
+
 ### Create New Item
 You can Create a new row/item via the composite editor modal window, it will display all editors as blank input field. Also note that this feature requires the `enableAddRow` grid option to be enabled or else it will throw an error. 
 
@@ -106,6 +115,8 @@ Similar to the Clone Item, a good way to use this composite editor feature is pr
 Mass Update allows you to apply changes (from the modal form) to the entire dataset, internally it will apply the changes to all the items in the grid via the DataView. However, you could also choose to refresh the grid yourself after calling the backend and if you choose to do that then you'll want to do that via the `onSave` async callback (once backend is done, refresh the grid). 
 
 Note however that there is a subtle difference compare to the Create Item action, you need to specifically tag which column will show up in the Mass Update and you need to do that by adding `massUpdate: true` flag inside the `editor` property of each column definition that you wish to be included in the form.
+
+Note 2: If you decide to use Mass Update and Mass Selection and wish to only expose 1 button to do the action and let the system decide if it's doing a Mass Update or a Mass Selection change, you can use the modal type `auto-mass` (the auto-detection is simply looking if there's any row selection then that must be a Mass Selection or when there's no selection then it assumes a Mass Update). Personally I prefer to expose the 2 actions in 2 separate buttons (less confusion), but this for you to decide, you have the option.
 
 ##### with TypeScript
 ```ts
