@@ -262,15 +262,15 @@ export type OnErrorOption = {
 };
 ```
 The available error `code` are the following:
-- `EDITABLE_GRID_REQUIRED`: with default text of "Your grid must be editable in order to use the Composite Editor Modal."
-- `ENABLE_ADD_ROW_REQUIRED`: with default text of "Composite Editor requires the flag "enableAddRow" to be set to True in your Grid Options when cloning/creating a new item."
-- `ENABLE_CELL_NAVIGATION_REQUIRED`: with default text of "Composite Editor requires the flag "enableCellNavigation" to be set to True in your Grid Options."
-- `ITEM_ALREADY_EXIST`: with default text of "The item object which you are trying to add already exist with the same Id:: ${newId}"
-- `NO_CHANGES_DETECTED`: with default text of "Sorry we could not detect any changes."
-- `NO_EDITOR_FOUND`: with default text of "We could not find any Editor in your Column Definition"
-- `NO_RECORD_FOUND`: with default text of "No records selected for edit or clone operation."
-- `ROW_NOT_EDITABLE`: with default text of "Current row is not editable."
-- `ROW_SELECTION_REQUIRED`: with default text of "You must select some rows before trying to apply new value(s)."
+- `EDITABLE_GRID_REQUIRED`: with default text of `"Your grid must be editable in order to use the Composite Editor Modal."`
+- `ENABLE_ADD_ROW_REQUIRED`: with default text of `"Composite Editor requires the flag "enableAddRow" to be set to True in your Grid Options when cloning/creating a new item."`
+- `ENABLE_CELL_NAVIGATION_REQUIRED`: with default text of `"Composite Editor requires the flag "enableCellNavigation" to be set to True in your Grid Options."`
+- `ITEM_ALREADY_EXIST`: with default text of `"The item object which you are trying to add already exist with the same Id:: ${newId}"`
+- `NO_CHANGES_DETECTED`: with default text of `"Sorry we could not detect any changes."`
+- `NO_EDITOR_FOUND`: with default text of `"We could not find any Editor in your Column Definition"`
+- `NO_RECORD_FOUND`: with default text of `"No records selected for edit or clone operation."`
+- `ROW_NOT_EDITABLE`: with default text of `"Current row is not editable."`
+- `ROW_SELECTION_REQUIRED`: with default text of `"You must select some rows before trying to apply new value(s)."`
 
 ### onSave
 The `onSave` callback function is optional and is very useful whenever you have a backend API (which I assume is most of the time). This callback will provide you with 3 arguments (formValues, _selection, dataContext) 
