@@ -6,6 +6,10 @@
 - Options
   - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
   - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
+- Callback Functions
+  - [onClose]() - allows to warn/confirm with the user when leaving the form with unsaved data
+  - [onError]() - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
+  - [onSave]() - typically used with a backend API
 
 ### Introduction
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
