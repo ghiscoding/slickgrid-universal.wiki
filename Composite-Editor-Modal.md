@@ -3,6 +3,7 @@
 - [Clone Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#clone-item)
 - [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update)
 - [Mass Selection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update) _(similar to Mass Update but apply changes only to selected rows)_
+- [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
 
 ### Introduction
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
@@ -226,3 +227,34 @@ There are multiple options that you can change to change the UI design a bit, he
 - `viewColumnLayout`: how many columns do we want to show in the view layout (options are `1 | 2 | 3 | 'auto'`, defaults to `auto`)
    - for example if you wish to see your form split in a 2 columns layout (split view) then use `2`
    - the `auto` mode will display a 1 column layout for 8 or less Editors, 2 columns layout for less than 15 Editors or 3 columns when more than 15 Editors
+
+## with Translation Service (I18N)
+As all other features using translation in this library, you can provide a translation key with the `Key` suffix. All the customizable texts are regrouped under the `labels` option and the available text/keys are the following
+
+- `cancelButton`: defaults to "Cancel", override the Cancel button label
+- `cancelButtonKey`: defaults to "CANCEL", translation key used for the Cancel button label.
+- `cloneButton`: defaults to "Clone", override the Clone button label used by a modal type of "clone"
+- `cloneButtonKey`: defaults to "CLONE", translation key used for the Clone button label used by a modal type of "clone"
+- `massSelectionButton`: defaults to "Update Selection", override the Mass Selection button label
+- `massSelectionButtonKey`: defaults to "APPLY_TO_SELECTION", translation key used for the Mass Selection button label.
+- `massSelectionStatus`: defaults to "{{selectedRowCount}} of {{totalItems}} selected", override the Mass Selection status text on the footer left side
+- `massSelectionStatusKey`: defaults to "X_OF_Y_MASS_SELECTED", translation key used for the Mass Selection status text on the footer left side
+- `massUpdateButton`: defaults to "Mass Update", override the Mass Update button label
+- `massUpdateButtonKey`: defaults to "APPLY_MASS_UPDATE", translation key used for the Mass Update button label.
+- `massUpdateStatus`: defaults to "all {{totalItems}} items", override the Mass Update status text on the footer left side
+- `massUpdateStatusKey`: defaults to "ALL_X_RECORDS_SELECTED", translation key used for the Mass Update status text on the footer left side
+- `saveButton`: defaults to "Save", override the Save button label used by a modal type of "create" or "edit"
+- `saveButtonKey`: defaults to "SAVE", translation key used for the Save button label used by a modal type of "create" or "edit"
+
+For example
+```ts
+this.compositeEditorInstance?.openDetails({
+  headerTitle: 'Create New Item',
+  modalType: 'create',
+  labels: {
+    cancelButtonKey: 'CANCEL',
+    saveButtonKey: 'SAVE'
+  },
+  // ...
+});
+```
