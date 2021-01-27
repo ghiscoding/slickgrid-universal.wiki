@@ -7,9 +7,9 @@
   - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
   - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
 - Callback Functions
-  - [onClose]() - allows to warn/confirm with the user when leaving the form with unsaved data
-  - [onError]() - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
-  - [onSave]() - typically used with a backend API
+  - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
+  - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
+  - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
 
 ### Demo
 [Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
@@ -233,7 +233,7 @@ Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor
 ### onClose
 The `onClose` callback function allows you to show a warning or confirm dialog to the user if there's any form input that were left unsaved. For example, when the user opens the modal window and start changing a few inputs in the form but then decides to the form, this is when the `onClose` gets executed (and to be clear, it only gets executed when there's changes in the form and a close action is clicked, it won't execute when there's no changes).
 
-You can return a synchronous or asynchronous (typically the latter) function, for example we could display an alert when leaving with unsaved data.
+You can return a synchronous or asynchronous function (typically the latter), for example we could display an alert when leaving with unsaved data.
 ```ts
 this.compositeEditorInstance?.openDetails({
   headerTitle: 'Create Item',
@@ -244,7 +244,7 @@ this.compositeEditorInstance?.openDetails({
 
 ### onError
 The `onError` callback function will execute anytime an error is thrown by the modal window.
-You can return a synchronous or asynchronous (typically the latter) function, for example we could display an alert when leaving with unsaved data.
+You can return a synchronous or asynchronous function (typically the latter), for example we could display an alert when leaving with unsaved data.
 ```ts
 this.compositeEditorInstance?.openDetails({
   headerTitle: 'Create Item',
@@ -271,6 +271,35 @@ The available error `code` are the following:
 - `NO_RECORD_FOUND`: with default text of "No records selected for edit or clone operation."
 - `ROW_NOT_EDITABLE`: with default text of "Current row is not editable."
 - `ROW_SELECTION_REQUIRED`: with default text of "You must select some rows before trying to apply new value(s)."
+
+### onSave
+The `onSave` callback function is optional and is very useful whenever you have a backend API (which I assume is most of the time). This callback will provide you with 3 arguments (formValues, _selection, dataContext) 
+1. `formValues`: all the input values changed in the modal window form
+2. `selection`: selected rows (commonly used with Mass Update/Mass Selection)
+3. `dataContext`: item data context object (commonly used with Create/Clone/Edit)
+
+You can return a synchronous or asynchronous function (typically the latter), we can take the example below when creating an item
+```ts
+this.compositeEditorInstance.openDetails({
+  headerTitle: 'Create Item',
+  modalType: 'create',
+  onSave: (formValues, selection, dataContext) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const success = await this.createUser(dataContext);
+        resolve(success);
+      } catch (backendError) {
+        reject(backendError); // when your backend API throws an error, we can reject it and that will show as a validation summary on top of the modal
+      }
+    });
+  }
+```
+
+#### onSave validation error/rejection
+When add a backend API to the `onSave` you can (and should) wrap your code in a try/catch and use the Promise rejection to send it back to the modal. If the modal finds any errors, it will keep the modal open and display the error as a validation summary on top of the modal as shown below
+![image](https://user-images.githubusercontent.com/643976/106039582-477b4d00-60a7-11eb-88e1-269790a77852.png)
+
+
 
 ## Customize Text Labels
 You can customize many of the text labels used in the modal window, they are all regrouped under the `labels` options
