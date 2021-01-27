@@ -221,15 +221,6 @@ Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor
 
 `auto-mass` option: If you decide to use Mass Update and Mass Selection and wish to only expose 1 button to do the action and let the system decide if it's doing a Mass Update or a Mass Selection change, you can use the modal type `auto-mass` (if it detect that some rows are selected it will use Mass Selection or else Mass Update). From our experience, user prefer to expose the 2 separate action buttons (less confusion), but this for you to decide, you have the option.
 
-## UI Options & Responsive Design
-There are multiple options that you can change to change the UI design a bit, here's a lit of things you can change with their defaults
-- `backdrop`: allows you add/remove the modal backdrop (options are `'static' | null`, default is `static`)
-- `showCloseButtonOutside`: boolean value to show the close (icon) button inside or outside the modal window (defaults to `true`)
-   - note that the modal has some minimal responsive design styling and will automatically show the close icon inside the modal when available space is small
-- `viewColumnLayout`: how many columns do we want to show in the view layout (options are `1 | 2 | 3 | 'auto'`, defaults to `auto`)
-   - for example if you wish to see your form split in a 2 columns layout (split view) then use `2`
-   - the `auto` mode will display a 1 column layout for 8 or less Editors, 2 columns layout for less than 15 Editors or 3 columns when more than 15 Editors
-
 ## Customize Text Labels
 You can customize many of the text labels used in the modal window, they are all regrouped under the `labels` options
 
@@ -269,3 +260,12 @@ this.compositeEditorInstance?.openDetails({
   // ...
 });
 ```
+
+## UI Options & Responsive Design
+There are multiple options that you can change to change the UI design a bit, here's a lit of things you can change with their defaults
+- `backdrop`: allows you add/remove the modal backdrop (options are `'static' | null`, default is `static`)
+- `showCloseButtonOutside`: boolean value to show the close (icon) button inside or outside the modal window (defaults to `true`)
+   - note that the modal has some minimal responsive design styling and will automatically show the close icon inside the modal when available space is small
+- `viewColumnLayout`: how many columns do we want to show in the view layout (options are `1 | 2 | 3 | 'auto'`, defaults to `auto`)
+   - for example if you wish to see your form split in a 2 columns layout (split view) then use `2`
+   - the `auto` mode will display a 1 column layout for 8 or less Editors, 2 columns layout for less than 15 Editors or 3 columns when more than 15 Editors
