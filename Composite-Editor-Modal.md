@@ -298,7 +298,9 @@ this.compositeEditorInstance.openDetails({
 ```
 
 ##### Mass Selection changes demo
-Note that the `formValues` is an object with a very simple structure, the object properties are the column `id` with their new values. For example if we changed the column id of `percentCompleted` with a value of 100% and we also changed another column id `isCompleted` to `true`, then our `formValues` will be: `const formValues = { percentCompleted: 100, isCompleted: true };`
+Note that the `formValues` is an object with a very simple structure, the object properties are the column `id` with their new values. For example if we changed the column id of `percentCompleted` with a value of 100% and we also changed another column id `isCompleted` to `true`, then our `formValues` will be: 
+
+`const formValues = { percentCompleted: 100, isCompleted: true };`
 
 ```ts
 this.compositeEditorInstance.openDetails({
