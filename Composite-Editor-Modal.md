@@ -1,3 +1,7 @@
+##### index
+- [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item)
+- [Clone Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#clone-item)
+
 ### Introduction
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
 
@@ -84,4 +88,14 @@ example class MyCompositeDemo {
 ### Clone Item
 You can Clone an existing row/item via the composite editor modal window (basically allows you to copy a row but also to make edits before cloning it). The setup is nearly identical to the Create Item, just make sure to display appropriate modal title. Also note that this feature requires the `enableAddRow` grid option to be enabled or else it will throw an error. 
 
-Refer to the Create example for code sample
+Refer to the [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item) section for code sample
+
+Just a side note on the UI, a good way to use this composite editor feature is probably with a Cell Menu (aka action menu)
+
+![image](https://user-images.githubusercontent.com/643976/106016610-a03dec00-608d-11eb-80bd-1f6e0a404eb5.png)
+
+
+### Edit Item
+You can Edit an existing row/item via the composite editor modal window (basically allows you to copy a row but also to make edits before cloning it). The setup is nearly identical to the Create Item, just make sure to display appropriate modal title. Also note that this feature requires the `enableAddRow` grid option to be enabled or else it will throw an error. 
+
+Refer to the [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item) section for code sample
