@@ -4,7 +4,7 @@
   - [Edit Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#edit-item)
   - [Clone Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#clone-item)
   - [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update)
-  - [Mass Selection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update) _(similar to Mass Update but apply changes only to selected rows)_
+  - [Mass Selection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-selection) _(similar to Mass Update but apply changes only to selected rows)_
 - Modal Options
   - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
   - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
