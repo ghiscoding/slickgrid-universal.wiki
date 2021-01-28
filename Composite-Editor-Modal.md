@@ -10,6 +10,8 @@
   - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
   - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
   - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
+- Dynamic Methods
+  - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
 
 ### Demo
 [Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
