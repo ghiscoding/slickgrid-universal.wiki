@@ -291,7 +291,8 @@ this.compositeEditorInstance.openDetails({
         const success = await this.createUser(dataContext);
         resolve(success);
       } catch (backendError) {
-        reject(backendError); // when your backend API throws an error, we can reject it and that will show as a validation summary on top of the modal
+        // when your backend API throws an error, we can reject the promise and that will show as a validation summary on top of the modal
+        reject(backendError); 
       }
     });
   }
@@ -312,7 +313,8 @@ this.compositeEditorInstance.openDetails({
         const success = await this.updateUsers(selection.dataContextIds, formValues);
         resolve(success);
       } catch (backendError) {
-        reject(backendError); // when your backend API throws an error, we can reject it and that will show as a validation summary on top of the modal
+        // when your backend API throws an error, we can reject the promise and that will show as a validation summary on top of the modal
+        reject(backendError);
       }
     });
   }
