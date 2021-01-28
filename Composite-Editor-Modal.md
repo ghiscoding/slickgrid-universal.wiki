@@ -68,7 +68,7 @@ example class MyCompositeDemo {
         onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
         // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, _selection, dataContext) => {
+        onSave: (formValues, selection, dataContext) => {
           // simulate a backend server call which returns true (successful) after 30sec
           return new Promise(resolve => setTimeout(() => resolve(true), 500));
       });
@@ -102,7 +102,7 @@ example class MyCompositeDemo {
         onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
         // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, _selection, dataContext) => {
+        onSave: (formValues, selection, dataContext) => {
           // simulate a backend server call which returns true (successful) after 30sec
           return new Promise(resolve => setTimeout(() => resolve(true), 500));
       });
@@ -179,7 +179,7 @@ example class MyCompositeDemo {
         onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
         // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, _selection, dataContext) => {
+        onSave: (formValues, selection, dataContext) => {
           // simulate a backend server call which returns true (successful) after 30sec
           return new Promise(resolve => setTimeout(() => resolve(true), 500));
       });
@@ -213,7 +213,7 @@ example class MyCompositeDemo {
         onError: (error) => alert(error.message), // you should define how to deal with error coming from the modal
 
         // you can optionally provide an async callback method when dealing with a backend server
-        onSave: (formValues, _selection, dataContext) => {
+        onSave: (formValues, selection, dataContext) => {
           // simulate a backend server call which returns true (successful) after 30sec
           return new Promise(resolve => setTimeout(() => resolve(true), 500));
       });
@@ -273,7 +273,7 @@ The available error `code` are the following:
 - `ROW_SELECTION_REQUIRED`: with default text of `"You must select some rows before trying to apply new value(s)."`
 
 ### onSave
-The `onSave` callback function is optional and is very useful whenever you have a backend API (which I assume is most of the time). This callback will provide you with 3 arguments (formValues, _selection, dataContext) 
+The `onSave` callback function is optional and is very useful whenever you have a backend API (which I assume is most of the time). This callback will provide you with 3 arguments `(formValues, selection, dataContext)` 
 1. `formValues`: all the input values changed in the modal window form
 2. `selection`: selected rows (commonly used with Mass Update/Mass Selection)
 3. `dataContext`: item data context object (commonly used with Create/Clone/Edit)
