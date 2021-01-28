@@ -10,8 +10,9 @@
   - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
   - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
   - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
-- Dynamic Methods
+- Dynamic Events/Methods
   - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
+  - [Dynamically Update Select Editor Collection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
@@ -392,18 +393,11 @@ export class GridExample {
     gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
   }
 
+  /** Composite Editor on change handler */
   handleOnCompositeEditorChange(event) {
     const args = event.detail.args as OnCompositeEditorChangeEventArgs;
     const columnDef = args.column as Column;
     const formValues = args.formValues;
-
-    // you can dynamically change a select dropdown collection,
-    // if you need to re-render the editor for the list to be reflected
-    // if (columnDef.id === 'duration') {
-    //   const editor = this.compositeEditorInstance.editors['percentComplete2'] as SelectEditor;
-    //   const newCollection = editor.finalCollection;
-    //   editor.renderDomElement(newCollection);
-    // }
 
     // you can change any other form input values when certain conditions are met
     if (columnDef.id === 'percentComplete' && formValues.percentComplete === 100) {
@@ -411,18 +405,47 @@ export class GridExample {
       this.compositeEditorInstance.changeFormInputValue('finish', new Date());
       // this.compositeEditorInstance.changeFormInputValue('product', { id: 0, itemName: 'Sleek Metal Computer' });
 
-      // you can even change a value that is not part of the form (but is part of the grid)
-      // but you will have to bypass the error thrown by providing `true` as the 3rd argument
+      // you can even change a value that is not part of the form values (but is part of the grid)
+      // BUT you will have to bypass the error that will be thrown, you can provide `true` as the 3rd argument to bypass any error
       // this.compositeEditorInstance.changeFormInputValue('cost', 9999.99, true);
     }
 
     // you can also change some editor options (not all Editors supports this functionality, so far only these Editors AutoComplete, Date MultipleSelect & SingleSelect)
-    /*
     if (columnDef.id === 'completed') {
       this.compositeEditorInstance.changeFormEditorOption('percentComplete', 'filter', formValues.completed);
       this.compositeEditorInstance.changeFormEditorOption('product', 'minLength', 3);
     }
-    */
+  }
+```
+
+### Dynamically Change Editor Options (like `minDate` on a date picker)
+For example, say that you have a Date1 and that when the user changes the Date1 to let say "2020-02-02" and you wish to use this new date as the `minDate` of the Date2, you can do it via the `changeFormEditorOption()` method as shown below.
+
+The example below shows code sample for all 3 supported editors AutoComplete, Date (picker), Single/Multiple Select (dropdown)
+
+```ts
+export class GridExample {
+  compositeEditorInstance: SlickCompositeEditorComponent;
+
+  attached() {
+    const dataset = this.initializeGrid();
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
+    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
+  }
+
+  /** Composite Editor on change handler */
+  handleOnCompositeEditorChange(event) {
+    const args = event.detail.args as OnCompositeEditorChangeEventArgs;
+    const columnDef = args.column as Column;
+    const formValues = args.formValues;
+
+    // you can also change some editor options 
+    // not all Editors supports this functionality, so far only these Editors are supported: AutoComplete, Date, Single/Multiple Select
+    if (columnDef.id === 'completed') {
+      this.compositeEditorInstance.changeFormEditorOption('percentComplete', 'filter', true); // multiple-select.js, show filter in dropdown
+      this.compositeEditorInstance.changeFormEditorOption('product', 'minLength', 3);         // autocomplete, change minLength char to type
+      this.compositeEditorInstance.changeFormEditorOption('finish', 'minDate', 'today');      // flatpickr date picker, change minDate to today
+    }
   }
 ```
 
