@@ -222,7 +222,7 @@ example class MyCompositeDemo {
 ```
 
 ## Mass Selection
-Similar to the Mass Update but apply changes only on the selected rows. The setup is nearly identical to the Mass Update, just make sure to display appropriate modal title. 
+Similar to the Mass Update but apply changes only on the selected rows. The setup is nearly identical to the Mass Update, just make sure to display appropriate modal title. Also note that you also need to add `massUpdate: true` flag inside the `editor` property of each column definition that you wish to be included in the Mass Selection changes form.
 
 Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update) section for code sample.
 
@@ -375,3 +375,158 @@ There are multiple options that you can change to change the UI design a bit, he
 - `viewColumnLayout`: how many columns do we want to show in the view layout (options are `1 | 2 | 3 | 'auto'`, defaults to `auto`)
    - for example if you wish to see your form split in a 2 columns layout (split view) then use `2`
    - the `auto` mode will display a 1 column layout for 8 or less Editors, 2 columns layout for less than 15 Editors or 3 columns when more than 15 Editors
+
+## Dynamic Methods
+
+### Dynamically Change Form Input
+
+```ts
+export class GridExample {
+  compositeEditorInstance: SlickCompositeEditorComponent;
+
+  attached() {
+    const dataset = this.initializeGrid();
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
+    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
+  }
+
+  handleOnCompositeEditorChange(event) {
+    const args = event.detail.args as OnCompositeEditorChangeEventArgs;
+    const columnDef = args.column as Column;
+    const formValues = args.formValues;
+
+    // you can dynamically change a select dropdown collection,
+    // if you need to re-render the editor for the list to be reflected
+    // if (columnDef.id === 'duration') {
+    //   const editor = this.compositeEditorInstance.editors['percentComplete2'] as SelectEditor;
+    //   const newCollection = editor.finalCollection;
+    //   editor.renderDomElement(newCollection);
+    // }
+
+    // you can change any other form input values when certain conditions are met
+    if (columnDef.id === 'percentComplete' && formValues.percentComplete === 100) {
+      this.compositeEditorInstance.changeFormInputValue('completed', true);
+      this.compositeEditorInstance.changeFormInputValue('finish', new Date());
+      // this.compositeEditorInstance.changeFormInputValue('product', { id: 0, itemName: 'Sleek Metal Computer' });
+
+      // you can even change a value that is not part of the form (but is part of the grid)
+      // but you will have to bypass the error thrown by providing `true` as the 3rd argument
+      // this.compositeEditorInstance.changeFormInputValue('cost', 9999.99, true);
+    }
+
+    // you can also change some editor options (not all Editors supports this functionality, so far only these Editors AutoComplete, Date MultipleSelect & SingleSelect)
+    /*
+    if (columnDef.id === 'completed') {
+      this.compositeEditorInstance.changeFormEditorOption('percentComplete', 'filter', formValues.completed);
+      this.compositeEditorInstance.changeFormEditorOption('product', 'minLength', 3);
+    }
+    */
+  }
+```
+
+### Dynamically Update Select Editor Collection
+What if you need to change the collection array of a single/multiple select editor but based on another field input in the form?
+
+There are 2 ways to do it
+
+1. When you use `collectionOverride` (this will work in both the grid and the modal window)
+   - _the important thing to know is that the `collectionOverride` defined in the column definition below will return `finalCollection` and that is what we refer to as `editor.finalCollection` inside the `handleOnCompositeEditorChange` event handler_
+
+```ts
+export class GridExample {
+  compositeEditorInstance: SlickCompositeEditorComponent;
+
+  attached() {
+    const dataset = this.initializeGrid();
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
+    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
+  }
+
+  prepareGrid() {
+    this.columnDefinitions = [
+      {
+        id: 'duration', name: 'Duration', field: 'duration', sortable: true, filterable: true, type: FieldType.number, 
+        editor: { model: Editors.float, massUpdate: true, decimal: 2, required: true },
+      },
+      {
+        id: 'percentComplete', name: '% Complete', field: 'percentComplete', type: FieldType.number,
+        editor: {
+          model: Editors.singleSelect,
+          collection: [ /*...*/ ],
+          collectionOverride: (_collectionInput, args) => {
+            const originalCollection = args.originalCollections || [];
+            const duration = args.dataContext.duration || args.compositeEditorOptions.formValues.duration;
+            if (duration === 10) {
+              // a simple filter, when "duration" is 10, we'll remove value "1" from the final collection
+              return originalCollection.filter(itemCollection => +itemCollection.value !== 1);
+            }
+            return originalCollection;
+          },
+          minValue: 0, maxValue: 100,
+        }
+      },
+    ];
+  }
+
+  /** Composite Editor on change handler */
+  handleOnCompositeEditorChange(event) {
+    const args = event.detail.args as OnCompositeEditorChangeEventArgs;
+    const columnDef = args.column as Column;
+    const formValues = args.formValues;
+
+    // you can dynamically change a select dropdown collection,
+    // if the collection already got changed but you just need to re-render the editor 
+    // you can just call the `renderDomElement()` method to refresh the dropdown list
+    if (columnDef.id === 'duration') {
+      const editor = this.compositeEditorInstance.editors['percentComplete'] as SelectEditor;
+      const newCollection = editor.finalCollection; // the finalCollection is what is return by the collectionOverride
+      editor.renderDomElement(newCollection);
+    }
+  }
+```
+
+2. When you simply want to replace the entire collection (this will NOT work in the grid, this will only work in the modal window)
+   - this is not recommended unless you only care about what happens in the modal window and not in the grid (editing), so option (1) with `collectionOverride` is preferable
+
+```ts
+export class GridExample {
+  compositeEditorInstance: SlickCompositeEditorComponent;
+
+  attached() {
+    const dataset = this.initializeGrid();
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
+    gridContainerElm.addEventListener('oncompositeeditorchange', this.handleOnCompositeEditorChange.bind(this));
+  }
+
+  prepareGrid() {
+    this.columnDefinitions = [
+      {
+        id: 'duration', name: 'Duration', field: 'duration', sortable: true, filterable: true, type: FieldType.number, 
+        editor: { model: Editors.float, massUpdate: true, decimal: 2, required: true },
+      },
+      {
+        id: 'percentComplete', name: '% Complete', field: 'percentComplete', type: FieldType.number,
+        editor: {
+          model: Editors.singleSelect,
+          collection: [ /*...*/ ],
+          minValue: 0, maxValue: 100,
+        }
+      },
+    ];
+  }
+
+  /** Composite Editor on change handler */
+  handleOnCompositeEditorChange(event) {
+    const args = event.detail.args as OnCompositeEditorChangeEventArgs;
+    const columnDef = args.column as Column;
+    const formValues = args.formValues;
+
+    // you can dynamically change a select dropdown collection with a completely new collection
+    // you still need to call the `renderDomElement()` method to refresh the dropdown list
+    if (columnDef.id === 'duration') {
+      const editor = this.compositeEditorInstance.editors['percentComplete'] as SelectEditor;
+      const newCollection = [ /*... */ ];
+      editor.renderDomElement(newCollection);
+    }
+  }
+```
