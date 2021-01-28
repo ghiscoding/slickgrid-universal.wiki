@@ -29,7 +29,7 @@
     * [Composite Editor Modal](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal)
     * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
-    * [Export to File (CSV/Txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
+    * [Export to File (csv/txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
     * [Grid Menu](/ghiscoding/slickgrid-universal/wiki/Grid-Menu)
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
     * [Header Menu & Header Buttons](/ghiscoding/slickgrid-universal/wiki/Header-Menu-&-Header-Buttons)
