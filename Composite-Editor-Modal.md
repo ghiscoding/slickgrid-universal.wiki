@@ -14,7 +14,7 @@
   - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
 - Dynamic Events/Methods
   - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
-  - [Dynamically Change `editorOptions`](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other fields
+  - [Dynamically Change `editorOptions`](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
   - [Dynamically Update Select Editor Collection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
 
 ### Demo
