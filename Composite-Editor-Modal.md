@@ -23,7 +23,7 @@
 ### Description
 The Composite Editor Modal allows you to (create, clone, edit, mass update & mass selection changes). I believe the SlickGrid author names it as Composite Editor because it loops through each editor of all the column definitions and displays them in one composed form, hence the name Composite Editors. Also note that each editor are pulled directly from the column definition itself (their column title as well), so for example if you use `Editors.longText` then you will have a text area input associated to that field with the appropriate input label.
 
-The following 5 modal types (6 including the `auto-mass`) are available (via `CompositeEditorModalType` interface):
+The following 5 modal types (6 if we include the `auto-mass`) are available (via `CompositeEditorModalType` interface):
 - `create` - create a new row/item
 - `clone` - clone allows to copy & possibly edit some inputs before cloning
 - `edit` - edit a row/item
