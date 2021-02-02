@@ -168,3 +168,28 @@ export class Example1 {
   }
 }
 ```
+
+## Disable Custom Rows Selections via `selectableOverride`
+You can use `selectableOverride` to provide custom logic to disable certain rows selections, for example the code below will remove the row selection on every second row.
+
+#### Component
+```javascript
+export class Example1 implements OnInit {
+  prepareGrid() {
+    this.gridOptions = {
+      enableRowSelection: true,
+      enableCheckboxSelector: true,
+      checkboxSelector: {
+        // you can override the logic for showing (or not) the expand icon
+        // for example, display the expand icon only on every 2nd row
+        // selectableOverride: (row: number, dataContext: any, grid: any) => (dataContext.id % 2 === 1)
+      },
+      multiSelect: false,
+      rowSelectionOptions: {
+        // True (Single Selection), False (Multiple Selections)
+        selectActiveRow: true,
+      },
+    };
+  }
+}
+```
