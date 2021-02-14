@@ -24,6 +24,7 @@
         * [Styling Filled Filters](/ghiscoding/slickgrid-universal/wiki/Styling-Filled-Filters)
         * [Single Search Filter](/ghiscoding/slickgrid-universal/wiki/Single-Search-Filter)
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
+    * [Sorting](/ghiscoding/slickgrid-universal/wiki/Sorting)
 * Grid Functionalities
     * [Auto-Resize / Resizer Service](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize)
     * [Composite Editor Modal](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal)
