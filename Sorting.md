@@ -69,7 +69,15 @@ If the builtin sort comparer methods are not sufficient for your use case, you c
 this.columnDefinitions = [{ 
   id: 'myField', name: 'My Field',
   sorter: (a, b) => a > b ? 1 : -1,
-  formatter: myCustomFormatter
+}];
+```
+similarly with a complex object
+```ts
+// data = { user: { firstName: 'John', lastName: 'Doe', fullName: 'John Doe' }, address: { zip: 123456 } }};
+
+this.columnDefinitions = [{ 
+  id: 'firstName', name: 'First Name', field: 'user.firstName',
+  sorter: (a, b) => a.fullName > b.fullName ? 1 : -1,
 }];
 ```
 
