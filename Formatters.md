@@ -181,7 +181,7 @@ export type Formatter = (row: number, cell: number, value: any, columnDef: Colum
 ```
 
 ### FormatterResultObject
-The most common return result of a Formatter is a `string` but you could also use the `FormatterResultObject` which is an object with the following signature
+The most common return result of a Formatter is a `string` but you could also use the `FormatterResultObject` which is an object with the interface signature shown below. The main difference is that it will allow to add CSS classes directly to the cell container instead of having to create an extra `<div>` container and since that is the main cell container, you can add multiple Formatters to add/remove multiple CSS classes on that same container.
 ```ts
 export interface FormatterResultObject {
   addClasses?: string;
