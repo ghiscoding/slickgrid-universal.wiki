@@ -2,6 +2,7 @@
 
 #### index
 - [Inline Editors](/ghiscoding/slickgrid-universal/wiki/Editors#how-to-use-inline-editors)
+   - [Demo with Float Editor & Dollar Formatter](/ghiscoding/slickgrid-universal/wiki/Editors#demo-with-float-editor-and-dollar-currency-formatter)
    - [Editor `outputType` and `saveOutputType`](/ghiscoding/slickgrid-universal/wiki/Editors#editor-output-type--save-output-type)
    - [Custom Editor](/ghiscoding/slickgrid-universal/wiki/Editors#custom-inline-editor)
 - [Perform an Action after Inline Edit](/ghiscoding/slickgrid-universal/wiki/Editors#perform-an-action-after-inline-edit)
@@ -16,7 +17,7 @@
 ## Description
 `Slickgrid-Universal` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/slickgrid-universal/tree/master/packages/common/src/editors).
 
-**Note:** For the Float Editor, you can provide decimal places with `params: { decimalPlaces: 2 }` to your column definition else it will be 0 decimal places by default.
+**Note:** For the Float Editor, you can provide decimal places with `params: { decimals: 2 }` to your column definition else it will be 0 decimal places by default.
 
 ### Required Grid Option
 Editors won't work without the flag `enableCellNavigation: true` set in your Grid Options, so make sure to always add that enabled.
@@ -77,6 +78,23 @@ this.columnDefinitions = [
     id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven', formatter: Slicker.Formatters.checkmark, 
     type: Slicker.FieldType.number, editor: { model: Slicker.Editors.checkbox } 
   }
+];
+```
+
+### Demo with Float Editor and Dollar Currency Formatter
+This probably comes often, so here's all the setting you would need for displaying & editing a dollar currency value with 2 decimal places.
+```ts
+this.columnDefinitions = [
+  { 
+    id: 'cost', name: 'Cost', field: 'cost', 
+    type: FieldType.float, 
+    formatter: Formatters.dollar, // the Dollar Formatter will default to 2 decimals unless you provide a minDecimal/maxDecimal
+    // params: { minDecimal: 2, maxDecimal: 4, }, // optionally provide different decimal places
+
+    // the float editor has its own settings, `decimal` that will be used only in the editor 
+    // note: that it has nothing to do with the Dollar Formatter
+    editor: { model: Editors.float, decimal: 2 },
+  },
 ];
 ```
 
