@@ -4,6 +4,7 @@
 - [Change Dynamically Single/Multiple Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
 - [Mixing Single & Multiple Row Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#mixing-single--multiple-row-selections)
 - [Disable Custom Rows Selections via `selectableOverride`](/ghiscoding/slickgrid-universal/wiki/Row-Selection#disable-custom-rows-selections-via-selectableoverride)
+- [Clear Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection#clear-row-selection)
 
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
@@ -191,6 +192,24 @@ export class Example1 implements OnInit {
         selectActiveRow: true,
       },
     };
+  }
+}
+```
+
+### Clear Row Selection 
+You can clear the row selection by simply calling the SlickGrid object with `setSelectedRows` with an empty array
+
+```ts
+export class Example1 {
+  attached() {
+    this.initializeGrid();
+    this.dataset = this.loadData(500);
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid3`);
+    this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, { ...ExampleGridOptions, ...this.gridOptions }, this.dataset);
+  }
+
+  clearRowSelection() {
+    this.sgb.slickGrid.setSelectedRows([]); // empty array will clear the row selection
   }
 }
 ```
