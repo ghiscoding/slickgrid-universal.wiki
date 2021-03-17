@@ -1,6 +1,6 @@
 #### Index
 - [Using fixed `collection` or `collectionAsync`](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#using-collection-or-collectionasync)
-- [Filter Options (`AutocompleteOption` interface)](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#filter-options-autocompleteoption-interface)
+- [Editor Options (`AutocompleteOption` interface)](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#editor-options-autocompleteoption-interface)
 - [Using Remote API](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#using-external-remote-api)
   - [Basic Usage](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#remote-api-basic)
   - [Basic Usage with Object Result (**preferred way**)](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#remote-api-basic-with-object-result)
@@ -8,6 +8,7 @@
   - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
   - [Custom Styling - SASS variables](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L141)
 - [Force User Input](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#autocomplete---force-user-input)
+- [`onSelect` callback](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#use-onselect-callback)
 - [Animated Gif Demo](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#animated-gif-demo)
   - See the [Editors - Wiki](https://github.com/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
@@ -15,10 +16,10 @@
 [Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example11) | [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example11.ts)
 
 ### Introduction
-AutoComplete is a functionality that let the user start typing characters and the autocomplete will try to give suggestions according to the characters entered. The collection can be a fxied JSON files (collection of strings or objects) or can also be an external remote resource to an external API. For a demo of what that could look like, take a look at the [animated gif demo](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#animated-gif-demo) below.
+AutoComplete is a functionality that let the user start typing characters and the autocomplete will try to give suggestions according to the characters entered. The collection can be a fixed JSON files (collection of strings or objects) or can also be an external remote resource to an external API. For a demo of what that could look like, take a look at the [animated gif demo](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor#animated-gif-demo) below.
 
 ## Using `collection` or `collectionAsync`
-If you want to pass the entire list to the AutoComplete (like a JSON file or a Web API call), you can do so using the `collection` or the `collectionAsync` (the latter will load it asynchronously). You can also see that the Editor and Filter have almost the exact same configuration (apart from the `model` that is obviously different).
+If you want to pass the entire list to the AutoComplete (like a JSON file or a Web API call), you can do so using the `collection` or the `collectionAsync` (the latter will load it asynchronously). You can also see that the Editor and Editor have almost the exact same configuration (apart from the `model` that is obviously different).
 
 ##### Component
 ```javascript
@@ -72,12 +73,12 @@ this.columnDefinitions = [
     formatter: Formatters.checkmark,
     type: FieldType.boolean,
     editor: {
-      model: Filters.autoComplete,
+      model: Editors.autoComplete,
       placeholder: '&#128269; search city',
       type: FieldType.string,
 
       // example with a fixed Collection (or collectionAsync)
-      filterOptions: {
+      editorOptions: {
         openSearchListOnFocus: true, // display the list on focus of the autocomplete (without the need to type anything)
       },
       enableRenderHtml: true, // this flag only works with a fixed Collection
@@ -92,13 +93,13 @@ this.columnDefinitions = [
 ];
 ```
 
-### Filter Options (`AutocompleteOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/Angular-Slickgrid/blob/master/src/app/modules/angular-slickgrid/models/autocompleteOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
+### Editor Options (`AutocompleteOption` interface)
+All the available options that can be provided as `editorOptions` to your column definitions can be found under this [AutocompleteOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/autocompleteOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
 
 ```ts
-filter: {
-  model: Filters.autoComplete,
-  filterOptions: {
+editor: {
+  model: Editors.autoComplete,
+  editorOptions: {
     minLength: 3,
   } as AutocompleteOption
 }
@@ -373,7 +374,7 @@ export class GridBasicComponent {
 
           // use your own autocomplete options, instead of $.ajax, use http
           // here we use $.ajax just because I'm not sure how to configure http with JSONP and CORS
-          filterOptions: {
+          editorOptions: {
             minLength: 3, // minimum count of character that the user needs to type before it queries to the remote
             source: (request, response) => {
               $.ajax({
@@ -408,9 +409,9 @@ If you want to add the autocomplete functionality but want the user to be able t
         name: 'Area',
         field: 'area',
         type: FieldType.string,
-        filter: {
-          model: Filters.autoComplete,
-          filterOptions: {
+        editor: {
+          model: Editors.autoComplete,
+          editorOptions: {
             minLength: 0,
             forceUserInput: true,
             source: this.areas, // add here the array
@@ -420,6 +421,33 @@ If you want to add the autocomplete functionality but want the user to be able t
   ];
 ```
 You can also use the `minLength` to limit the autocomplete text to `0` characters or more, the default number is `3`.
+
+## use `onSelect` callback
+The `onSelect` will give you the item that was selected from the autocomplete list, it will return it as a label/value pair.
+
+**NOTE**: you might be tempted to use directly the `select` callback method from jQueryUI AutoComplete, however doing so will break the internal code of Slickgrid-Universal. So the `onSelect` was really added to still give the user callback with the item selected without overriding and breaking Slickgrid-Universal internals.
+
+```ts
+  this.columnDefinitions = [{
+        id: 'area',
+        name: 'Area',
+        field: 'area',
+        type: FieldType.string,
+        editor: {
+          model: Editors.autoComplete,
+          editorOptions: {
+            minLength: 0,
+            source: this.areas, // add here the array
+            onSelect: (e, ui) => {
+              // the ui object will typically be a `label` and `value` pair
+              console.log(ui.label, ui.value),
+            }
+          }
+        }
+      },
+  ];
+```
+
 
 ## Animated Gif Demo
 ### Basic (default jQuery UI layout)
