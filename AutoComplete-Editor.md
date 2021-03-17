@@ -425,7 +425,7 @@ You can also use the `minLength` to limit the autocomplete text to `0` character
 ## use `onSelect` callback
 The `onSelect` will give you the item that was selected from the autocomplete list, it will return it as a label/value pair.
 
-**NOTE**: you might be tempted to use directly the `select` callback method from jQueryUI AutoComplete, however doing so will break the internal code of Slickgrid-Universal. So the `onSelect` was really added to still give the user callback with the item selected without overriding and breaking Slickgrid-Universal internals.
+**NOTE**: you might be tempted to use directly the `select` callback method from jQueryUI AutoComplete, however doing so will break the internal code of Slickgrid-Universal. So the `onSelect` was really added to still give the user callback with the item selected without overriding and breaking Slickgrid-Universal internals and it also includes some extra arguments (row, cell, columnDef, dataContext).
 
 ```ts
   this.columnDefinitions = [{
