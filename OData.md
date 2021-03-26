@@ -16,6 +16,14 @@ To connect a backend service into `Slickgrid-Universal`, you simply need to modi
 ### Demo
 [Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example09) / [Demo ViewModel](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example09.ts)
 
+### IMPORTANT NOTE
+All the code below assumes that your Backend Server (probably in C#) will return the data into an `items` property. You could return the array directly **but it is strongly discouraged to do that**. The best approach is to return your data into a property, like `items` or any property name you wish to use, on your backend server side. Your result should have this kind of structure
+```ts
+{ 
+  items: [ /* your data */ ]
+}
+```
+
 ### TypeScript Signature
 ```javascript
 backendServiceApi: {
