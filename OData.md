@@ -1,7 +1,7 @@
 ##### index
 - [TypeScript signature](/ghiscoding/slickgrid-universal/wiki/OData#typescript-signature)
 - [Usage](/ghiscoding/slickgrid-universal/wiki/OData#grid-definition--call-of-backendserviceapi)
-- [Passing Extra Arguments](/ghiscoding/Angular-Slickgrid/wiki/OData#passing-extra-arguments-to-the-query)
+- [Passing Extra Arguments](/ghiscoding/slickgrid-universal/wiki/OData#passing-extra-arguments-to-the-query)
 - [OData v4](/ghiscoding/slickgrid-universal/wiki/OData#odata-v4)
 
 ### Description
