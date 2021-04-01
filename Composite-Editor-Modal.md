@@ -9,6 +9,7 @@
   - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
   - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
 - Callback Functions
+  - [onBeforeOpen](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onBeforeOpen) - allows the user to optionally execute something before opening the modal
   - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
   - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
   - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a backend API
@@ -235,6 +236,17 @@ Refer to the [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor
 `auto-mass` option: If you decide to use Mass Update and Mass Selection and wish to only expose 1 button to do the action and let the system decide if it's doing a Mass Update or a Mass Selection change, you can use the modal type `auto-mass` (if it detect that some rows are selected it will use Mass Selection or else Mass Update). From our experience, user prefer to expose the 2 separate action buttons (less confusion), but this for you to decide, you have the option.
 
 ## Callback Functions
+
+### onBeforeOpen
+The `onBeforeOpen` callback function allows the user to optionally execute something before opening the modal. This is synchronous call and it won't wait until proceeding to opening the modal, it just allows you to possibly do something before opening the modal (for example cancel any batch edits, or change/reset some validations in column definitions).
+
+```ts
+this.compositeEditorInstance?.openDetails({
+  headerTitle: 'Create Item',
+  modalType: 'create',
+  onBeforeOpen: () => this.rollbackAllUnsavedEdits(), // for example if we have any unsaved editors in the grids, we can roll them back before doing a Mass Update
+});
+```
 
 ### onClose
 The `onClose` callback function allows you to show a warning or confirm dialog to the user if there's any form input that were left unsaved. For example, when the user opens the modal window and start changing a few inputs in the form but then decides to the form, this is when the `onClose` gets executed (and to be clear, it only gets executed when there's changes in the form and a close action is clicked, it won't execute when there's no changes).
