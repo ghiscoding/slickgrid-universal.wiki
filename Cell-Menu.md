@@ -1,6 +1,6 @@
 #### index
 - [Default Usage](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#default-usage)
-- [Action Callback Methods](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#action-callback-methods)
+- [Action Callback Methods](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#action-callback-methods-preferred-approach)
 - [Override Callback Methods](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#override-callback-methods)
 - [How to add Translations](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#how-to-add-translations)
 - [How to Disable Cell Menu](/ghiscoding/slickgrid-universal/wiki/Cell-Menu#how-to-disable-the-cell-menu)
