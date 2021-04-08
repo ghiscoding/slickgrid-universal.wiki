@@ -1,5 +1,3 @@
-##### updated doc to `2.x` version
-
 #### index
 - [Inline Editors](/ghiscoding/slickgrid-universal/wiki/Editors#how-to-use-inline-editors)
    - [Demo with Float Editor & Dollar Formatter](/ghiscoding/slickgrid-universal/wiki/Editors#demo-with-float-editor-and-dollar-currency-formatter)
