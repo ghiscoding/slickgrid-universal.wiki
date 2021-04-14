@@ -16,9 +16,6 @@
    - [Collection Label Render HTML](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-label-render-html)
    - [Collection Async Load](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-async-load)
    - [Collection Watch](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-watch)
-- Installation
-  - [CLI](/ghiscoding/slickgrid-universal/wiki/Select-Filter#cli)
-  - [WebPack](/ghiscoding/slickgrid-universal/wiki/Select-Filter#webpack)
 - [`multiple-select.js` Options](/ghiscoding/slickgrid-universal/wiki/Select-Filter#multiple-selectjs-options)
   - [Filter Options (`MultipleSelectOption` interface)](/ghiscoding/slickgrid-universal/wiki/Select-Filter#filter-options-multipleselectoption-interface)
   - [Display shorter selected label text](/ghiscoding/slickgrid-universal/wiki/Select-Filter#display-shorter-selected-label-text)
