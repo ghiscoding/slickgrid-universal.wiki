@@ -6,6 +6,7 @@
 - [How to use Select Filter](/ghiscoding/slickgrid-universal/wiki/Select-Filter#how-to-use-select-filter)
 - [Default Search Terms](/ghiscoding/slickgrid-universal/wiki/Select-Filter#default-search-terms)
 - [How to add Translation](/ghiscoding/slickgrid-universal/wiki/Select-Filter#how-to-add-translation)
+- [How to filter empty values](/ghiscoding/slickgrid-universal/wiki/Select-Filter#how-to-filter-empty-values)
 - Collection Options
    - [Add Blank Entry](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-add-blank-entry)
    - [Add Custom Entry at Beginning/End of Collection](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-add-custom-entry-at-the-beginningend-of-the-collection)
@@ -188,6 +189,28 @@ this.columnDefinitions = [
        },
        enableTranslateLabel: true,
        model: Filters.multipleSelect,
+   }
+];
+```
+
+### How to filter empty values?
+By default you cannot filter empty dataset values (unless you use a `multipleSelect` Filter). You might be wondering, why though? By default an empty value in a `singleSelect` Filter is equal to returning **all values**. You could however use this option `emptySearchTermReturnAllValues` set to `false` to add the ability to really search only empty values. 
+
+Note: the defaults for single & multiple select filters are different
+- single select filter default is `emptySearchTermReturnAllValues: true`
+- multiple select filter default is `emptySearchTermReturnAllValues: false`
+
+```ts
+// define you columns, in this demo Effort Driven will use a Select Filter
+this.columnDefinitions = [
+  { id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
+    type: FieldType.boolean,
+    filterable: true,
+    filter: {
+       collection: [ { value: '', label: '' }, { value: true, labelKey: 'TRUE' }, { value: false, label: 'FALSE' } ],
+       model: Filters.singleSelect,
+       emptySearchTermReturnAllValues: false, // False when we really want to filter empty values
    }
 ];
 ```
