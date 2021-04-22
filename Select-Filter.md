@@ -1,5 +1,3 @@
-##### updated doc to `2.x` version
-
 ### index
 - [demo](/ghiscoding/slickgrid-universal/wiki/Select-Filter#demo)
 - [SASS styling](/ghiscoding/slickgrid-universal/wiki/Select-Filter#sass-styling)
