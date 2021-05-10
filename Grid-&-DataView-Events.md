@@ -37,7 +37,7 @@ export class GridExample {
 For SalesForce it's nearly the same, the only difference is that we add our events in the View instead of in the ViewModel
 
 ```html
-<div class="grid-container slds-p-horizontal">
+<div class="grid-container">
     <div class="grid1" 
             onvalidationerror={handleOnValidationError} 
             oncellchange={handleOnCellChange}
