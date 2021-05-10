@@ -11,7 +11,7 @@ Hook yourself to the Changed event of the bindable grid object.
 
 ```javascript
 export class GridExample {
-  slickerGridInstance;
+  sgb;
   gridObj: any;
   dataViewObj: any;
 
@@ -26,9 +26,9 @@ export class GridExample {
   }
 
   handleOnSlickerGridCreated(event) {
-    this.slickerGridInstance = event && event.detail;
-    this.gridObj = this.slickerGridInstance && this.slickerGridInstance.slickGrid;
-    this.dataViewObj = this.slickerGridInstance && this.slickerGridInstance.dataView;
+    this.sgb = event && event.detail;
+    this.gridObj = this.sgb && this.sgb.slickGrid;
+    this.dataViewObj = this.sgb && this.sgb.dataView;
   }
 
   handleOnCellClicked(e, args) {
@@ -37,7 +37,7 @@ export class GridExample {
 
   handleOnCellChanged(e, args) {
     this.updatedObject = args.item;
-    this.slickerGridInstance.resizerService.resizeGrid(10);
+    this.sgb.resizerService.resizeGrid(10);
   }
 }
 ```
