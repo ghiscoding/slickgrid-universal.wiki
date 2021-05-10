@@ -32,6 +32,7 @@
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
     * [Export to File (csv/txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
     * [Grid Menu](/ghiscoding/slickgrid-universal/wiki/Grid-Menu)
+    * [Grid State & Presets](/ghiscoding/slickgrid-universal/wiki/Grid-State-&-Preset)
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
     * [Header Menu & Header Buttons](/ghiscoding/slickgrid-universal/wiki/Header-Menu-&-Header-Buttons)
     * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
