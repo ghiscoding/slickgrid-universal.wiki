@@ -12,7 +12,6 @@ Hook yourself to the Changed event of the bindable grid object.
 ```javascript
 export class GridExample {
   sgb;
-  gridObj: any;
 
   attached() {
     const dataset = this.initializeGrid();
