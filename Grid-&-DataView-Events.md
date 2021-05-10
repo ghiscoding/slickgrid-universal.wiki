@@ -13,7 +13,6 @@ Hook yourself to the Changed event of the bindable grid object.
 export class GridExample {
   sgb;
   gridObj: any;
-  dataViewObj: any;
 
   attached() {
     const dataset = this.initializeGrid();
@@ -21,14 +20,7 @@ export class GridExample {
 
     gridContainerElm.addEventListener('oncellclicked', this.handleOnCellClicked.bind(this));
     gridContainerElm.addEventListener('oncellchanged', this.handleOnCellChanged.bind(this));
-    gridContainerElm.addEventListener('onslickergridcreated', this.handleOnSlickerGridCreated.bind(this));
-    this.slickgridLwc = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, dataset);
-  }
-
-  handleOnSlickerGridCreated(event) {
-    this.sgb = event && event.detail;
-    this.gridObj = this.sgb && this.sgb.slickGrid;
-    this.dataViewObj = this.sgb && this.sgb.dataView;
+    this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, dataset);
   }
 
   handleOnCellClicked(e, args) {
