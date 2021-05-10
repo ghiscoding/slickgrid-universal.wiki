@@ -15,7 +15,7 @@ export class GridExample {
 
   attached() {
     const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid4`);
+    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid1`);
 
     gridContainerElm.addEventListener('oncellclicked', this.handleOnCellClicked.bind(this));
     gridContainerElm.addEventListener('oncellchanged', this.handleOnCellChanged.bind(this));
