@@ -171,7 +171,7 @@ export class GridExample {
 }
 ```
 
-###### View - SalesForce (ES6)
+##### View - SalesForce (ES6)
 ```html
 <div class="grid-container">
     <div class="grid1" 
