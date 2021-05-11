@@ -1,6 +1,7 @@
 #### Index
 - [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
 - [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#hierarchical-tree-dataset)
+- [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
 
 ## Description
 Tree Data allows you to display a hierarchical (tree) dataset into the grid, it is visually very similar to Grouping but also very different in its implementation. A hierarchical dataset is commonly used for a parent/child relation and a great example is a Bill of Material (BOM), which you can't do with Grouping because parent/child relationship could be infinite tree level while Grouping is a defined and known level of Grouping.
@@ -28,6 +29,7 @@ const dataset = [
 ```
 
 ###### grid options configurations
+For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
 ```ts
 this.gridOptions = {
   enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
@@ -64,6 +66,7 @@ This is when your dataset is already in hierarchical (tree) structure, for examp
 For example, we can see below the children are in the `files` array and the entire dataset is already in a hierarchical (tree) structure.
 
 ###### dataset sample
+For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
 ```ts
 const dataset = [
   { id: 0, file: 'documents', files: [
