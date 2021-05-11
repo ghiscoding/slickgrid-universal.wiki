@@ -40,6 +40,7 @@ this.gridOptions = {
     parentPropName: 'parentId',  // the parent/child key relation in your dataset
     levelPropName: 'treeLevel',  // optionally, you can define the tree level property name, it nothing is provided it will use "__treeLevel"
     indentMarginLeft: 15,        // optionally provide the indent spacer width in pixel, for example if you provide 10 and your tree level is 2 then it will have 20px of indentation
+    exportIndentMarginLeft: 4,   // similar to `indentMarginLeft` but represent a space instead of pixels for the Export CSV/Excel
 
     // you can optionally sort by a different column and/or sort direction
     // this is the RECOMMENDED approach, unless you are 100% that your original array is already sorted (in most cases it's not)
