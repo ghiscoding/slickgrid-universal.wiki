@@ -14,6 +14,8 @@ Tree Data allows you to display a hierarchical (tree) dataset into the grid, it 
 This is the most common Tree Data to use, we only use that one in our projects, and requires you to provide a key representing the relation between the parent and children (typically a `parentId`, which the default key when nothing is provided).
 
 For example, we can see below that what we have is a regular flat dataset with items having a `parentId` defined which tells us the relationship between the parent and child.
+
+###### dataset sample
 ```ts
 const dataset = [
   { id: 0, file: 'documents', parentId: null, },
@@ -25,6 +27,7 @@ const dataset = [
 ];
 ```
 
+###### grid options configurations
 ```ts
 this.gridOptions = {
   enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
@@ -59,6 +62,8 @@ this.gridOptions = {
 This is when your dataset is already in hierarchical (tree) structure, for example your items already the tree and when a parent as children, then we assume it is in a defined children array. 
 
 For example, we can see below the children are in the `files` array and the entire dataset is already in a hierarchical (tree) structure.
+
+###### dataset sample
 ```ts
 const dataset = [
   { id: 0, file: 'documents', files: [
@@ -74,6 +79,7 @@ const dataset = [
 ];
 ```
 
+###### grid options configurations
 ```ts
 this.gridOptions = {
   enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
