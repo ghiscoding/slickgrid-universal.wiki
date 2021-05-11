@@ -28,8 +28,8 @@ const dataset = [
 ];
 ```
 
-###### grid options configurations
 For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
+###### grid options configurations
 ```ts
 this.gridOptions = {
   enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
@@ -65,8 +65,8 @@ This is when your dataset is already in hierarchical (tree) structure, for examp
 
 For example, we can see below the children are in the `files` array and the entire dataset is already in a hierarchical (tree) structure.
 
-###### dataset sample
 For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
+###### dataset sample
 ```ts
 const dataset = [
   { id: 0, file: 'documents', files: [
