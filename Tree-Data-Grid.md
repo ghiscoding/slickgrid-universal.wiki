@@ -32,8 +32,8 @@ For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgr
 ###### grid options configurations
 ```ts
 this.gridOptions = {
-  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
-  multiColumnSort: false, // <<-- this is REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
+  enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
+  multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
 
   treeDataOptions: {
     columnId: 'title',           // the column where you will have the Tree with collapse/expand icons
@@ -85,8 +85,8 @@ const dataset = [
 ###### grid options configurations
 ```ts
 this.gridOptions = {
-  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
-  multiColumnSort: false, // <<-- this is REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
+  enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
+  multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
 
   treeDataOptions: {
     columnId: 'file',
