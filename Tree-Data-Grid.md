@@ -101,3 +101,28 @@ this.gridOptions = {
   },
 };
 ```
+
+#### Tree Column Custom Formatter
+The column with the Tree already has a Formatter, so how can we add our own Formatter without impacting the Tree collapse/expand icons? You can use the `titleFormatter` in your `treeDataOptions`, it will style the text title but won't impact the collapsing icons.
+
+###### grid options configurations
+```ts
+this.gridOptions = {
+  enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
+  multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
+
+  treeDataOptions: {
+    columnId: 'title',           // the column where you will have the Tree with collapse/expand icons
+    // ...
+
+    // we can also add a Custom Formatter just for the title text portion
+    titleFormatter: (_row, _cell, value, _def, dataContext) => {
+      let prefix = '';
+      if (dataContext.treeLevel > 0) {
+        prefix = `<span class="mdi mdi-subdirectory-arrow-right"></span>`;
+      }
+      return `${prefix}<span class="bold">${value}</span><span style="font-size:11px; margin-left: 15px;">(parentId: ${dataContext.parentId})</span>`;
+    },
+  },
+};
+```
