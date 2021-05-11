@@ -1,6 +1,7 @@
 #### Index
 - [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
 - [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#hierarchical-tree-dataset)
+- [Tree Custom Title Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-custom-title-formatter)
 - [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
 
 ## Description
@@ -102,7 +103,7 @@ this.gridOptions = {
 };
 ```
 
-#### Tree Column Custom Formatter
+### Tree Custom Title Formatter
 The column with the Tree already has a Formatter, so how can we add our own Formatter without impacting the Tree collapse/expand icons? You can use the `titleFormatter` in your `treeDataOptions`, it will style the text title but won't impact the collapsing icons.
 
 ###### grid options configurations
