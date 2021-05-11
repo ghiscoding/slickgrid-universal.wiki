@@ -91,9 +91,9 @@ const dataset = [
 initializeGrid() {
   this.columnDefinitions = [
     {
-      id: 'title', name: 'Title', field: 'title', width: 220, cssClass: 'cell-title',
-      filterable: true, sortable: true, 
-      formatter: Formatters.tree, exportCustomFormatter: Formatters.treeExport
+      id: 'file', name: 'Files', field: 'file',
+      type: FieldType.string, width: 150, formatter: this.treeFormatter,
+      filterable: true, sortable: true,
     },
     // ...
   };
