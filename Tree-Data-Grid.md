@@ -30,36 +30,38 @@ const dataset = [
 ```
 
 For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
-###### grid options configurations
+###### define your grid
 ```ts
-this.gridOptions = {
-  enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
-  multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
-
-  treeDataOptions: {
-    columnId: 'title',           // the column where you will have the Tree with collapse/expand icons
-    parentPropName: 'parentId',  // the parent/child key relation in your dataset
-    levelPropName: 'treeLevel',  // optionally, you can define the tree level property name, it nothing is provided it will use "__treeLevel"
-    indentMarginLeft: 15,        // optionally provide the indent spacer width in pixel, for example if you provide 10 and your tree level is 2 then it will have 20px of indentation
-    exportIndentMarginLeft: 4,   // similar to `indentMarginLeft` but represent a space instead of pixels for the Export CSV/Excel
-
-    // you can optionally sort by a different column and/or sort direction
-    // this is the RECOMMENDED approach, unless you are 100% that your original array is already sorted (in most cases it's not)
-    initialSort: {
-      columnId: 'title',         // which column are we using to do the initial sort? it doesn't have to be the tree column, it could be any column
-      direction: 'ASC'
+initializeGrid() {
+  this.columnDefinitions = [
+    {
+      id: 'title', name: 'Title', field: 'title', width: 220, cssClass: 'cell-title',
+      filterable: true, sortable: true, 
+      formatter: Formatters.tree, exportCustomFormatter: Formatters.treeExport
     },
+    // ...
+  };
 
-    // we can also add a Custom Formatter just for the title text portion
-    titleFormatter: (_row, _cell, value, _def, dataContext) => {
-      let prefix = '';
-      if (dataContext.treeLevel > 0) {
-        prefix = `<span class="mdi mdi-subdirectory-arrow-right"></span>`;
-      }
-      return `${prefix}<span class="bold">${value}</span><span style="font-size:11px; margin-left: 15px;">(parentId: ${dataContext.parentId})</span>`;
+  this.gridOptions = {
+    enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
+    multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
+
+    treeDataOptions: {
+      columnId: 'title',           // the column where you will have the Tree with collapse/expand icons
+      parentPropName: 'parentId',  // the parent/child key relation in your dataset
+      levelPropName: 'treeLevel',  // optionally, you can define the tree level property name, it nothing is provided it will use "__treeLevel"
+      indentMarginLeft: 15,        // optionally provide the indent spacer width in pixel, for example if you provide 10 and your tree level is 2 then it will have 20px of indentation
+      exportIndentMarginLeft: 4,   // similar to `indentMarginLeft` but represent a space instead of pixels for the Export CSV/Excel
+
+      // you can optionally sort by a different column and/or sort direction
+      // this is the RECOMMENDED approach, unless you are 100% that your original array is already sorted (in most cases it's not)
+      initialSort: {
+        columnId: 'title',         // which column are we using to do the initial sort? it doesn't have to be the tree column, it could be any column
+        direction: 'ASC'
+      },
     },
-  },
-};
+  };
+}
 ```
 
 ## Hierarchical (Tree) Dataset
@@ -84,23 +86,36 @@ const dataset = [
 ];
 ```
 
-###### grid options configurations
+###### define your grid
 ```ts
-this.gridOptions = {
-  enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
-  multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
+initializeGrid() {
+  this.columnDefinitions = [
+    {
+      id: 'title', name: 'Title', field: 'title', width: 220, cssClass: 'cell-title',
+      filterable: true, sortable: true, 
+      formatter: Formatters.tree, exportCustomFormatter: Formatters.treeExport
+    },
+    // ...
+  };
 
-  treeDataOptions: {
-    columnId: 'file',
-    childrenPropName: 'files',
+  this.gridOptions = {
+    enableFiltering: true,  // <<-- REQUIRED, it won't work without filtering enabled
+    multiColumnSort: false, // <<-- REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
 
-    // you can optionally sort by a different column and/or sort direction
-    // initialSort: {
-    //   columnId: 'size',
-    //   direction: 'DESC'
-    // }
-  },
-};
+    treeDataOptions: {
+      columnId: 'file',           // the column where you will have the Tree with collapse/expand icons
+      parentPropName: 'files',  // the parent/child key relation in your dataset
+      levelPropName: 'treeLevel',  // optionally, you can define the tree level property name, it nothing is provided it will use "__treeLevel"
+      
+      // you can optionally sort by a different column and/or sort direction
+      // this is the RECOMMENDED approach, unless you are 100% that your original array is already sorted (in most cases it's not)
+      initialSort: {
+        columnId: 'size',         // which column are we using to do the initial sort? it doesn't have to be the tree column, it could be any column
+        direction: 'DESC'
+      },
+    },
+  };
+}
 ```
 
 ### Tree Custom Title Formatter
