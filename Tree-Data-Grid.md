@@ -1,6 +1,6 @@
 #### Index
 - [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
-- [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Pinned-(aka-Frozen)-Columns-Rows#rows-pinning-starting-from-bottom)
+- [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#hierarchical-tree-dataset)
 
 ## Description
 Tree Data allows you to display a hierarchical (tree) dataset into the grid, it is visually very similar to Grouping but also very different in its implementation. A hierarchical dataset is commonly used for a parent/child relation and a great example is a Bill of Material (BOM), which you can't do with Grouping because parent/child relationship could be infinite tree level while Grouping is a defined and known level of Grouping.
