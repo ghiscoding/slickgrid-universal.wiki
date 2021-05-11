@@ -16,7 +16,7 @@ Tree Data allows you to display a hierarchical (tree) dataset into the grid, it 
 ## Parent/Child Relation Dataset
 This is the most common Tree Data to use, we only use that one in our projects, and requires you to provide a key representing the relation between the parent and children (typically a `parentId`, which the default key when nothing is provided).
 
-For example, we can see below that what we have is a regular flat dataset with items having a `parentId` defined which tells us the relationship between the parent and child.
+For example, we can see below is that we have a regular flat dataset with items that have a `parentId` property which defines the relation between the parent and child.
 
 ###### dataset sample
 ```ts
