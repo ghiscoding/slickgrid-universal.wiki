@@ -1,5 +1,5 @@
 #### Index
-- [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Pinned-(aka-Frozen)-Columns-Rows#columnsrows-pinning-basic)
+- [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
 - [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Pinned-(aka-Frozen)-Columns-Rows#rows-pinning-starting-from-bottom)
 
 ## Description
