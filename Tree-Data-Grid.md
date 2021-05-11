@@ -145,9 +145,9 @@ this.gridOptions = {
 ```
 
 ### Tree Formatter
-You would typically use the built-in `Formatters.tree` to show the tree but in some cases you might want to use your own Formatter and that is fine, it's like any other Custom Formatter. Here's a demo of the Example 6 Custom Formatter which is specific for showing the collapsing icon and folder and files icons.
+You would typically use the built-in `Formatters.tree` to show the tree but in some cases you might want to use your own Formatter and that is fine, it's like any other Custom Formatter. Here's a demo of the [Example 6](https://ghiscoding.github.io/slickgrid-universal/#/example06) Custom Formatter which is specific for showing the collapsing icon and folder and files icons.
 ```ts
-  treeFormatter: Formatter = (row, cell, value, columnDef, dataContext, grid) => {
+treeFormatter: Formatter = (row, cell, value, columnDef, dataContext, grid) => {
     const gridOptions = grid.getOptions() as GridOption;
     const treeLevelPropName = gridOptions?.treeDataOptions?.levelPropName || '__treeLevel';
     if (value === null || value === undefined || dataContext === undefined) {
@@ -172,5 +172,5 @@ You would typically use the built-in `Formatters.tree` to show the tree but in s
     } else {
       return `${spacer} <span class="slick-group-toggle" level="${dataContext[treeLevelPropName]}"></span>${prefix}&nbsp;${value}`;
     }
-  }
+}
 ```
