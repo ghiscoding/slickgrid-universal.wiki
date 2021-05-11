@@ -23,7 +23,7 @@ const dataset = [
 
 ```ts
 this.gridOptions = {
-  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering
+  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
   multiColumnSort: false, // <<-- this is REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
 
   treeDataOptions: {
@@ -72,7 +72,7 @@ const dataset = [
 
 ```ts
 this.gridOptions = {
-  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering
+  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering enabled
   multiColumnSort: false, // <<-- this is REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
 
   treeDataOptions: {
