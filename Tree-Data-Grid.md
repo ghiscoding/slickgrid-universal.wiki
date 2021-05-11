@@ -6,8 +6,20 @@ Tree Data allows you to display a hierarchical (tree) dataset into the grid, it 
 
 [Hierarchial Dataset](https://ghiscoding.github.io/slickgrid-universal/#/example06) / [Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example06.ts)
 
-## Parent/Child Relation Tree Data
+## Parent/Child Relation Dataset
 This is the most common Tree Data to use, we only use that one in our projects, and requires you to provide a key representing the relation between the parent and children (typically a `parentId`, which the default key when nothing is provided).
+
+For example, we can see below that what we have is a regular flat dataset with items having a `parentId` defined which tells us the relationship between the parent and child.
+```ts
+const dataset = [
+  { id: 0, file: 'documents', parentId: null, },
+  { id: 1, file: 'vacation.txt', parentId: 0, }, 
+  { id: 2, file: 'bills.txt', parentId: 0, }, 
+  { id: 55: file: 'music', parentId: null, },
+  { id: 60, file: 'favorite-song.mp3', parentId: 55, }, 
+  { id: 61, file: 'blues.mp3', parentId: 61, }, 
+];
+```
 
 ```ts
 this.gridOptions = {
@@ -35,6 +47,43 @@ this.gridOptions = {
       }
       return `${prefix}<span class="bold">${value}</span><span style="font-size:11px; margin-left: 15px;">(parentId: ${dataContext.parentId})</span>`;
     },
+  },
+};
+```
+
+## Hierarchical (Tree) Dataset
+This is when your dataset is already in hierarchical (tree) structure, for example your items already the tree and when a parent as children, then we assume it is in a defined children array. 
+
+For example, we can see below the children are in the `files` array and the entire dataset is already in a hierarchical (tree) structure.
+```ts
+const dataset = [
+  { id: 0, file: 'documents', files: [
+      { id: 1, file: 'vacation.txt', size: 12 }, 
+      { id: 2, file: 'bills.txt', size: 0.5 }
+    ] 
+  },
+  { id: 55: file: 'music', files: [
+      { id: 60, file: 'favorite-song.mp3': size: 2.3 }, 
+      { id: 61, file: 'blues.mp3', size: 5.5 }
+    ] 
+  },
+];
+```
+
+```ts
+this.gridOptions = {
+  enableFiltering: true,  // <<-- this is REQUIRED, it won't work without filtering
+  multiColumnSort: false, // <<-- this is REQUIRED to be Disabled since multi-column sorting is not currently supported with Tree Data
+
+  treeDataOptions: {
+    columnId: 'file',
+    childrenPropName: 'files',
+
+    // you can optionally sort by a different column and/or sort direction
+    // initialSort: {
+    //   columnId: 'size',
+    //   direction: 'DESC'
+    // }
   },
 };
 ```
