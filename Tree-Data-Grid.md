@@ -6,7 +6,7 @@ Tree Data allows you to display a hierarchical (tree) dataset into the grid, it 
 
 [Hierarchial Dataset](https://ghiscoding.github.io/slickgrid-universal/#/example06) / [Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example06.ts)
 
-#### Parent/Child Relationship
+## Parent/Child Relation Tree Data
 This is the most common Tree Data to use, we only use that one in our projects, and requires you to provide a key representing the relation between the parent and children (typically a `parentId`, which the default key when nothing is provided).
 
 ```ts
