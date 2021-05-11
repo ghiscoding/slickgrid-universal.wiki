@@ -2,6 +2,7 @@
 - [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
 - [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#hierarchical-tree-dataset)
 - [Tree Custom Title Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-custom-title-formatter)
+- [Tree Formatter]()
 - [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
 
 ## Description
@@ -141,4 +142,35 @@ this.gridOptions = {
     },
   },
 };
+```
+
+### Tree Formatter
+You would typically use the built-in `Formatters.tree` to show the tree but in some cases you might want to use your own Formatter and that is fine, it's like any other Custom Formatter. Here's a demo of the Example 6 Custom Formatter which is specific for showing the collapsing icon and folder and files icons.
+```ts
+  treeFormatter: Formatter = (row, cell, value, columnDef, dataContext, grid) => {
+    const gridOptions = grid.getOptions() as GridOption;
+    const treeLevelPropName = gridOptions?.treeDataOptions?.levelPropName || '__treeLevel';
+    if (value === null || value === undefined || dataContext === undefined) {
+      return '';
+    }
+    const dataView = grid.getData() as SlickDataView;
+    const data = dataView.getItems();
+    const identifierPropName = dataView.getIdPropertyName() || 'id';
+    const idx = dataView.getIdxById(dataContext[identifierPropName]);
+    const prefix = this.getFileIcon(value);
+
+    value = value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const spacer = `<span style="display:inline-block; width:${(15 * dataContext[treeLevelPropName])}px;"></span>`;
+
+    if (data[idx + 1] && data[idx + 1][treeLevelPropName] > data[idx][treeLevelPropName]) {
+      const folderPrefix = `<i class="mdi icon ${dataContext.__collapsed ? 'mdi-folder' : 'mdi-folder-open'}"></i>`;
+      if (dataContext.__collapsed) {
+        return `${spacer} <span class="slick-group-toggle collapsed" level="${dataContext[treeLevelPropName]}"></span>${folderPrefix} ${prefix}&nbsp;${value}`;
+      } else {
+        return `${spacer} <span class="slick-group-toggle expanded" level="${dataContext[treeLevelPropName]}"></span>${folderPrefix} ${prefix}&nbsp;${value}`;
+      }
+    } else {
+      return `${spacer} <span class="slick-group-toggle" level="${dataContext[treeLevelPropName]}"></span>${prefix}&nbsp;${value}`;
+    }
+  }
 ```
