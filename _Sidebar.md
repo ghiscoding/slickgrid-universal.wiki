@@ -38,6 +38,7 @@
     * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
     * [Pinning (frozen) of Columns/Rows](/ghiscoding/slickgrid-universal/wiki/Pinned-(aka-Frozen)-Columns-Rows)
     * [Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection)
+    * [Tree Data Grid](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid)
 * [SlickGrid & DataView objects](/ghiscoding/slickgrid-universal/wiki/SlickGrid-&-DataView-Objects)
 * Backend Services
     * [Custom Backend Service](/ghiscoding/slickgrid-universal/wiki/Custom-Backend-Service)
