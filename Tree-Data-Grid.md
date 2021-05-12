@@ -1,8 +1,8 @@
 #### Index
 - [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
 - [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#hierarchical-tree-dataset)
+- [Tree Formatter (with Collapsing icons](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-formatter)
 - [Tree Custom Title Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-custom-title-formatter)
-- [Tree Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-formatter)
 - [Exporting Options (data export to Excel/Text File)](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#exporting-options-data-export-to-exceltext-file)
 - [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
 
