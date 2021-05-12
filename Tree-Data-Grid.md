@@ -9,6 +9,10 @@
 ## Description
 Tree Data allows you to display a hierarchical (tree) dataset into the grid, it is visually very similar to Grouping but also very different in its implementation. A hierarchical dataset is commonly used for a parent/child relation and a great example is a Bill of Material (BOM), which you can't do with Grouping because parent/child relationship could be infinite tree level while Grouping is a defined and known level of Grouping.
 
+## Important Note (data mutation)
+
+For Tree Data to work with SlickGrid we need to **mutate** the original dataset, we will add a couple of new properties to your data, these properties are: `__treeLevel`, `__parentId` and `children` (these key names could be changed via the `treeDataOptions`). Also note these properties become available in every Formatter (built-in and custom) which can be quite useful (especially the tree level) in some cases... You might be thinking, could we do it without mutating the data? Probably but that would require to do a deep copy of the data and that can be expensive on the performance side (no one stops you from doing a deep copy on your side though).
+
 ### Demo
 [Demo Parent/Child Relationship](https://ghiscoding.github.io/slickgrid-universal/#/example05) / [Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example05.ts)
 
