@@ -31,7 +31,8 @@ const dataset = [
 ];
 ```
 
-For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
+__For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface__
+
 ###### define your grid
 ```ts
 initializeGrid() {
@@ -71,7 +72,8 @@ This is when your dataset is already in hierarchical (tree) structure, for examp
 
 For example, we can see below the children are in the `files` array and the entire dataset is already in a hierarchical (tree) structure.
 
-For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
+__For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface__
+
 ###### dataset sample
 ```ts
 const dataset = [
@@ -177,7 +179,10 @@ treeFormatter: Formatter = (row, cell, value, columnDef, dataContext, grid) => {
 ```
 
 ### Exporting Options (data export to Excel/Text File)
-Exporting the data and keeping the tree level indentation requires a few little tricks and a few options were added to configure them. First off we need a leading character on the left because Excel will trim any spaces and so if our indentation is only spaces then everything gets trimmed and so for that we reason we have the character `·` at the start of every text and then the indentation spaces and that won't be trimmed. Here's a few of the options available
+Exporting the data and keeping the tree level indentation requires a few little tricks and a few options were added to configure them. First off we need a leading character on the left because Excel will trim any spaces and so if our indentation is only spaces then everything gets trimmed and so for that we reason we have the character `·` at the start of every text and then the indentation spaces and that won't be trimmed. Here's a few of the options available.
+
+__For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface__
+
 ```ts
 /**
  * Defaults to 5, indentation spaces to add from the left (calculated by the tree level multiplied by this number).
@@ -197,5 +202,3 @@ exportIndentationLeadingChar?: string;
  */
 exportIndentationLeadingSpaceCount?: number;
 ```
-
-For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
