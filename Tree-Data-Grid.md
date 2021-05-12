@@ -2,7 +2,7 @@
 - [Parent/Child Relation Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#parentchild-relation-dataset)
 - [Hierarchical (Tree) Dataset](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#hierarchical-tree-dataset)
 - [Tree Custom Title Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-custom-title-formatter)
-- [Tree Formatter]()
+- [Tree Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-formatter)
 - [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
 
 ## Description
@@ -174,3 +174,27 @@ treeFormatter: Formatter = (row, cell, value, columnDef, dataContext, grid) => {
     }
 }
 ```
+
+### Exporting Options (data export to Excel/Text File)
+Exporting the data and keeping the tree level indentation requires a few little tricks and a few options were added to configure them. First off we need a leading character on the left because Excel will trim any spaces and so if our indentation is only spaces then everything gets trimmed and so for that we reason we have the character `·` at the start of every text and then the indentation spaces and that won't be trimmed. Here's a few of the options available
+```ts
+/**
+ * Defaults to 5, indentation spaces to add from the left (calculated by the tree level multiplied by this number).
+ * For example if tree depth level is 2, the calculation will be (2 * 15 = 30), so the column will be displayed 30px from the left
+ */
+exportIndentMarginLeft?: number;
+
+/**
+ * Defaults to centered dot (·), we added this because Excel seems to trim spaces leading character
+ * and if we add a regular character like a dot then it keeps all tree level indentation spaces
+ */
+exportIndentationLeadingChar?: string;
+
+/**
+ * Defaults to 3, when using a collapsing icon then we need to add some extra spaces to compensate on parent level.
+ * If you don't want collapsing icon in your export then you probably want to put this option at 0.
+ */
+exportIndentationLeadingSpaceCount?: number;
+```
+
+For the full list of options, refer to the [treeDataOptions](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts) interface
