@@ -72,7 +72,7 @@ initializeGrid() {
 ```
 
 ## Hierarchical (Tree) Dataset
-This is when your dataset is already in hierarchical (tree) structure, for example your items already the tree and when a parent as children, then we assume it is in a defined children array. 
+This is when your dataset is already in hierarchical (tree) structure, for example your items array already has a tree where the parents have a children property array that contains other items.
 
 For example, we can see below the children are in the `files` array and the entire dataset is already in a hierarchical (tree) structure.
 
