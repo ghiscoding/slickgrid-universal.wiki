@@ -27,6 +27,7 @@
     * [Sorting](/ghiscoding/slickgrid-universal/wiki/Sorting)
 * Grid Functionalities
     * [Auto-Resize / Resizer Service](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize)
+    * [Resize by Cell Content](/ghiscoding/slickgrid-universal/wiki/Resize-by-Cell-Content)
     * [Composite Editor Modal](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal)
     * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
