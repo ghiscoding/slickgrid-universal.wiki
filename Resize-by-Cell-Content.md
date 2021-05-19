@@ -32,7 +32,7 @@ defineGrid() {
     // ...
   ];
 
-  this.gridOptions1 = {    
+  this.gridOptions = {    
     // ...
     enableAutoResize: true,
 
@@ -49,44 +49,60 @@ defineGrid() {
 ```
 
 ### Resize by Content - Grid Options
-There a few grid options that you can change to override the default resize options. We listed the grid options below for the resize and they should all be there but just in case, you should also check the [GridOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts) interface.
+There a few grid options that you can change to override the default resize options. We listed the grid options below for the resize and they should all be there but just in case, you should also check the [GridOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts) and [ResizeByContentOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/resizeByContentOption.interface.ts) interface.
 
 ```ts
 export interface GridOption {
   //...
 
-  /** defaults to false, if a column `width` is provided (or was previously calculated) should we recalculate it or not when resizing by cell content? */
-  resizeAlwaysRecalculateColumnWidth?: boolean;
-
-  /**
+    /**
    * defaults to true, do we want to resize the grid by content only on the first page or anytime the data changes?
    * Requires `enableAutoResizeColumnsByCellContent` to be set.
    * Also don't get confused with `autosizeColumnsByCellContentOnFirstLoad` that flag won't block resize by content after the first load while `resizeByContentOnlyOnFirstLoad`
    */
   resizeByContentOnlyOnFirstLoad?: boolean;
 
+  /** Resize by Content multiple options */
+  resizeByContentOptions?: ResizeByContentOption;
+}
+```
+and
+
+```ts
+export interface ResizeByContentOption {
+  /** defaults to false, if a column `width` is provided (or was previously calculated) should we recalculate it or not when resizing by cell content? */
+  alwaysRecalculateColumnWidth?: boolean;
+
   /**
    * Defaults to 7, width in pixels of a string character which is used by the resize columns by its content, this can vary depending on which font family/size is used & cell padding.
    * This is only used when resizing the columns width by their content, we need to know the width of a character in pixel to do all calculations.
    * Requires `enableAutoResizeColumnsByCellContent` to be set.
    */
-  resizeCellCharWidthInPx?: number;
+  cellCharWidthInPx?: number;
 
   /** Defaults to 6, cell padding width to add to the calculation when resizing columns by their cell text content (requires `enableAutoResizeColumnsByCellContent` to be set) */
-  resizeCellPaddingWidthInPx?: number;
+  cellPaddingWidthInPx?: number;
 
   /** Defaults to around ~0.9, what is the ratio to use (on field `type` "string" only) in the calculation when resizing columns by their cell text content (requires `enableAutoResizeColumnsByCellContent` to be set). */
-  resizeDefaultRatioForStringType?: number;
+  defaultRatioForStringType?: number;
 
   /** Defaults to 6, padding width to add to the calculation when using a Formatter and resizing columns by their cell text content (requires `enableAutoResizeColumnsByCellContent` to be set). */
-  resizeFormatterPaddingWidthInPx?: number;
+  formatterPaddingWidthInPx?: number;
 
   /**
-   * Defaults to 1000, width in pixels of a string character which is used by the resize columns by its content, this can vary depending on which font family/size is used & cell padding.
-   * This is only used when resizing the columns width by their content, we need to know the width of a character in pixel to do all calculations.
-   * Requires `enableAutoResizeColumnsByCellContent` to be set.
+   * Defaults to 1000, how many rows are we going to inspect cell content width?
+   * This is use when calculating all column width by their cell content, it requires `enableAutoResizeColumnsByCellContent` to be set.
    */
-  resizeMaxItemToInspectCellContentWidth?: number;
+  maxItemToInspectCellContentWidth?: number;
+
+  /**
+   * Defaults to 5000, how many rows (of a single column) are we going to inspect cell content width?
+   * This is use when calculating column width by their cell content when calling "Resize by Content" (from header menu and/or double-click to resize single column)
+   */
+  maxItemToInspectSingleColumnWidthByContent?: number;
+
+  /** Defaults to 50, what width to remove from new column width when the grid is a frozen (pinned) grid and its column width exceeds the viewport full width. */
+  widthToRemoveFromExceededWidthReadjustment?: number;
 }
 ```
 
