@@ -55,7 +55,7 @@ There a few grid options that you can change to override the default resize opti
 export interface GridOption {
   //...
 
-    /**
+  /**
    * defaults to true, do we want to resize the grid by content only on the first page or anytime the data changes?
    * Requires `enableAutoResizeColumnsByCellContent` to be set.
    * Also don't get confused with `autosizeColumnsByCellContentOnFirstLoad` that flag won't block resize by content after the first load while `resizeByContentOnlyOnFirstLoad`
