@@ -5,7 +5,7 @@
   - [Collection Override](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple)#collection-override)
   - [Collection Label Prefix/Suffix](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-prefixsuffix)
   - [Collection Label Render HTML](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-render-html)
-  - [`multiple-select.js` Options](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#multiple-selectjs-options)
+  - [`multiple-select.js` Options](/ghiscoding/slickgrid-universal/wiki/Select-Filter#multiple-selectjs-options)
   - See the [Editors - Wiki](/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
 ## Select Editors
