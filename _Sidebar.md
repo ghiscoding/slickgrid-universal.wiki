@@ -30,6 +30,7 @@
     * [Resize by Cell Content](/ghiscoding/slickgrid-universal/wiki/Resize-by-Cell-Content)
     * [Composite Editor Modal](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal)
     * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
+    * [Custom Footer](/ghiscoding/slickgrid-universal/wiki/Custom-Footer)
     * [Export to Excel](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel)
     * [Export to File (csv/txt)](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File)
     * [Grid Menu](/ghiscoding/slickgrid-universal/wiki/Grid-Menu)
