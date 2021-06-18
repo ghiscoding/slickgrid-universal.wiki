@@ -67,4 +67,17 @@
 - [x] See if we can get all the vanilla-grid-bundle `instances` and Services as `readonly` class members
 - [x] Convert dynamic loading of SlickGrid plugins/controls from `require(plugin)` to regular `import(plugin)` that is Tree Shackable
 - [ ] See if we can get `DOM Purify` to work in SF, else keep the custom sanitizer
-- [ ] Rewrite all Controls/Plugins to make them part of Slickgrid-Universal and also convert them from jQuery to native
+- [ ] Rewrite all Controls/Plugins to make them part of Slickgrid-Universal and also convert them from jQuery to native (1/13)
+  - [x] AutoTooltip
+  - [ ] Cell External Copy Manager
+  - [ ] Cell Menu
+  - [ ] Checkbox Selector
+  - [ ] Context Menu
+  - [ ] Draggable Grouping
+  - [ ] Grid Menu
+  - [ ] Header Button
+  - [ ] Header Menu
+  - [ ] Resizer
+  - [ ] Row Detail
+  - [ ] Row Move
+  - [ ] Row Selection
