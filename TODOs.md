@@ -72,7 +72,7 @@
   - [ ] Cell External Copy Manager
   - [ ] Cell Menu
   - [ ] Checkbox Selector
-  - [ ] Column Picker
+  - [x] Column Picker
   - [ ] Context Menu
   - [ ] Draggable Grouping
   - [ ] Grid Menu
