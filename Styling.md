@@ -1,7 +1,7 @@
 #### index
 - [Using built-in Themes](/ghiscoding/slickgrid-universal/wiki/SVG-Icons#using-built-in-themes)
 - [Using CSS Variables (CSS hooks in LWC](/ghiscoding/slickgrid-universal/wiki/SVG-Icons#using-css-variables-instead-of-sass)
-- [Using SVG with SASS](/ghiscoding/slickgrid-universal/wiki/SVG-Icons#using-custom-svgs-with-sass)
+- [Using SVG with SASS](/ghiscoding/slickgrid-universal/wiki/Styling#using-custom-svgs-with-sass)
 - [How to change SVG color?](/ghiscoding/slickgrid-universal/wiki/SVG-Icons#how-to-change-svg-color)
 - [List of included Material SVG Icons](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/material-svg-icons.scss)
   - We only included the most popular icons, about 100 out of the 5000+ available [Material Design icons](https://materialdesignicons.com/)
