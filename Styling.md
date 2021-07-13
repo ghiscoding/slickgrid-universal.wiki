@@ -1,6 +1,6 @@
 #### index
 - [Using built-in Themes](/ghiscoding/slickgrid-universal/wiki/Styling#using-built-in-themes)
-- [Using CSS Variables (CSS hooks in LWC](/ghiscoding/slickgrid-universal/wiki/Styling#using-css-variables-instead-of-sass)
+- [Using CSS Variables (CSS hooks in LWC)](/ghiscoding/slickgrid-universal/wiki/Styling#using-css-variables-instead-of-sass)
 - [Using SVG with SASS](/ghiscoding/slickgrid-universal/wiki/Styling#using-custom-svgs-with-sass)
 - [How to change SVG color?](/ghiscoding/slickgrid-universal/wiki/Styling#how-to-change-svg-color)
 - [List of included Material SVG Icons](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/material-svg-icons.scss)
