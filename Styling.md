@@ -49,12 +49,15 @@ You could change the SlickGrid styling with your own customization using [CSS Va
 For example, if we take the following 3 SASS variables (`$header-menu-display`, `$primary-color-dark` and `$header-filter-row-border-bottom`) we can use the CSS Variables equivalent as the following
 
 ```css
+/* use :host (local) or :root (global) */
 :root {
     --slick-header-menu-display: inline-block;
     --slick-primary-color-dark: pink;
     --slick-header-filter-row-border-bottom: 2px solid pink;
 }
 ```
+
+**NOTE:** you could use `:host` to only change current grid styling, **however** there are many DOM elements that are appended to the Document `body` (Grid Menu, Column Picker, Select Filter/Editor, Context Menu, ...) and the style **will not** be applied with `:host` and so in most cases you would want to use `:root` to make a global change which will also work with elements appended to the `body`. Also note that `:root` is not available in Salesforce LWC, so you won't be able to style everything in Salesforce.
 
 ### Using Custom SVGs with SASS
 You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Slickgrid-Universal has an associated SASS variables which allow you to override any one of them. All grid of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slick-bootstrap.scss#L322) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
