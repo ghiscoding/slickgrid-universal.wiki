@@ -2,7 +2,7 @@
     * [Salesforce (LWC)](/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC))
 * Styling
    * [Built-in Themes, CSS or SASS](/ghiscoding/slickgrid-universal/wiki/Styling#using-built-in-themes)
-   * [CSS Variables](/ghiscoding/slickgrid-universal/wiki/Styling#using-css-variables-instead-of-sass)
+   * [CSS Variables / CSS Hooks](/ghiscoding/slickgrid-universal/wiki/Styling#using-css-variables-instead-of-sass)
    * [SVG Icons](/ghiscoding/slickgrid-universal/wiki/Styling#using-custom-svgs-with-sass)
 * Interfaces/Models
     * [Column Options](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts)
