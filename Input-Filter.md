@@ -7,7 +7,7 @@
 - [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
 - [Dynamic Query Field](/ghiscoding/slickgrid-universal/wiki/Input-Filter#dynamic-query-field)
 - [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/slickgrid-universal/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
-
+- [Ignore Locale Accent in Text Filter](/ghiscoding/aurelia-slickgrid/wiki/Input-Filter#ignore-locale-accent-in-text-filter)
 
 ### Description
 Input filter is the default filter when enabling filters.
@@ -145,5 +145,13 @@ When having a large dataset, it might be useful to add a debounce delay so that 
 ```ts
 this.gridOptions = {
    filterTypingDebounce: 250,
+};
+```
+
+### Ignore Locale Accent in Text Filter
+You can ignore latin accent (or any other language accent) in text filter via the Grid Option `ignoreAccentOnStringFilter` flag (default is false)
+```ts
+this.gridOptions = {
+   ignoreAccentOnStringFilter: true,
 };
 ```
