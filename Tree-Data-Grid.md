@@ -5,6 +5,7 @@
 - [Tree Custom Title Formatter](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#tree-custom-title-formatter)
 - [Exporting Options (data export to Excel/Text File)](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#exporting-options-data-export-to-exceltext-file)
 - [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
+- Filtering Options
 
 ## Description
 Tree Data allows you to display a hierarchical (tree) dataset into the grid, it is visually very similar to Grouping but also very different in its implementation. A hierarchical dataset is commonly used for a parent/child relation and a great example is a Bill of Material (BOM), which you can't do with Grouping because parent/child relationship could be infinite tree level while Grouping is a defined and known level of Grouping.
@@ -206,3 +207,26 @@ exportIndentationLeadingChar?: string;
  */
 exportIndentationLeadingSpaceCount?: number;
 ```
+
+### Filtering Options
+#### `excludeChildrenWhenFilteringTree` boolean option
+##### (see animated gif below for a demo)
+When using Tree Data, in most cases we will want to see the content (children) of a parent item when filtering but in some cases we might actually want to exclude them and that is what this flag is for. 
+
+The full explanation of how filter works is the following
+by default (unless this feature is disabled) all child nodes of the tree will be included when a parent passes a filter and a group will be included if
+1- it has any children that passes the filter or
+2- current parent item passes the filter or
+3- current parent item filter is the Tree column and it passes that filter criteria regardless of other criteria (this is optional via the flag `autoApproveParentItemWhenTreeColumnIsValid: true`)
+   *    - even when the other columns don't pass the filter criteria, as use case described below
+   *    - for example if we take the Example with File Explorer (live demo) and we filter (Files = "music" and Size > 7),
+   *    - then the File "Music" will always show even if it doesn't have a Size because its tree column passes the filter (which was Files = "music")
+   *    - and the reason we do this is that we'll be able to show music files with "Size > 7" even though these files might not include the word "music"
+
+#### `autoApproveParentItemWhenTreeColumnIsValid` boolean option
+##### (see animated gif below for a demo)
+as described in previous paragraph on the number 3), we can auto-approve item if it's the column holding the Tree structure and is a Parent that passes the first filter criteria, in other words if we are on the column holding the Tree and its filter is valid (and is also a parent), then skip any other filter(s) that exist on the same line. 
+
+For demo purpose, let's take [Example 6](https://ghiscoding.github.io/slickgrid-universal/#/example06) live demo, if we filter with the word `music` on the "Files" column and also a Size that is `> 15` nothing will show up unless we have this flag enabled. The reason is because none of the files have both criteria passing at the same time, however the "Files" column (which is the Tree column) does pass the filter criteria of `music` and so this flag will work and show the folder "music" because we skipped all other criteria, in our case `> 15` on that line, note however that on the following lines (all children), it will require all filters to be valid (and so we are able to see any files under the "music" folder that have a size greater than 15Mb).
+
+![ub4bGMF8XR](https://user-images.githubusercontent.com/643976/135165158-c5111104-4578-4fa8-8a1c-53755aded53a.gif)
