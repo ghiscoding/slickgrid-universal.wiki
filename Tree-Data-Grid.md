@@ -6,8 +6,8 @@
 - [Exporting Options (data export to Excel/Text File)](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#exporting-options-data-export-to-exceltext-file)
 - [Full List of `treeDataOptions`](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/treeDataOption.interface.ts)
 - Filtering Options
-  - [`excludeChildrenWhenFilteringTree` boolean option](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#excludechildrenwhenfilteringtree-boolean-option)
-  - [`autoApproveParentItemWhenTreeColumnIsValid` boolean option](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#autoapproveparentitemwhentreecolumnisvalid-boolean-option)
+  - [`excludeChildrenWhenFilteringTree` option](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#excludechildrenwhenfilteringtree-boolean-option)
+  - [`autoApproveParentItemWhenTreeColumnIsValid` option](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid#autoapproveparentitemwhentreecolumnisvalid-boolean-option)
 
 ## Description
 Tree Data allows you to display a hierarchical (tree) dataset into the grid, it is visually very similar to Grouping but also very different in its implementation. A hierarchical dataset is commonly used for a parent/child relation and a great example is a Bill of Material (BOM), which you can't do with Grouping because parent/child relationship could be infinite tree level while Grouping is a defined and known level of Grouping.
