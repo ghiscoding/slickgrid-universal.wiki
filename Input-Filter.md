@@ -7,7 +7,7 @@
 - [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
 - [Dynamic Query Field](/ghiscoding/slickgrid-universal/wiki/Input-Filter#dynamic-query-field)
 - [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/slickgrid-universal/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
-- [Ignore Locale Accent in Text Filter](/ghiscoding/slickgrid-universal/wiki/Input-Filter#ignore-locale-accent-in-text-filtersorting)
+- [Ignore Locale Accent in Text Filter/Sorting](/ghiscoding/slickgrid-universal/wiki/Input-Filter#ignore-locale-accent-in-text-filtersorting)
 
 ### Description
 Input filter is the default filter when enabling filters.
