@@ -7,7 +7,7 @@
 - [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
 - [Dynamic Query Field](/ghiscoding/slickgrid-universal/wiki/Input-Filter#dynamic-query-field)
 - [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/slickgrid-universal/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
-- [Ignore Locale Accent in Text Filter](/ghiscoding/slickgrid-universal/wiki/Input-Filter#ignore-locale-accent-in-text-filter)
+- [Ignore Locale Accent in Text Filter](/ghiscoding/slickgrid-universal/wiki/Input-Filter#ignore-locale-accent-in-text-filtersorting)
 
 ### Description
 Input filter is the default filter when enabling filters.
@@ -148,10 +148,10 @@ this.gridOptions = {
 };
 ```
 
-### Ignore Locale Accent in Text Filter
-You can ignore latin accent (or any other language accent) in text filter via the Grid Option `ignoreAccentOnStringFilter` flag (default is false)
+### Ignore Locale Accent in Text Filter/Sorting
+You can ignore latin accent (or any other language accent) in text filter via the Grid Option `ignoreAccentOnStringFilterAndSort` flag (default is false)
 ```ts
 this.gridOptions = {
-   ignoreAccentOnStringFilter: true,
+   ignoreAccentOnStringFilterAndSort: true,
 };
 ```
