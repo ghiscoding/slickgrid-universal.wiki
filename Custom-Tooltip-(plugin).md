@@ -1,7 +1,7 @@
 #### index
 - [Column Definition - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition)
 - [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
-- [UI Sample]()
+- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample)
 
 ### Description
 A plugin to add Custom Tooltip when hovering a cell, it subscribes to the cell `onMouseEnter` and `onMouseLeave` events.
