@@ -1,6 +1,8 @@
 #### index
 - [Column Definition - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition)
 - [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
+- `customTooltip` options
+   - delay opening of a tooltip
 - [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample)
 
 ### Description
