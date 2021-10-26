@@ -1,4 +1,6 @@
 #### index
+- Column Definition - Custom Tooltip
+- Grid Options - Custom Tooltip
 
 ### Description
 A plugin to add Custom Tooltip when hovering a cell, it subscribes to the cell `onMouseEnter` and `onMouseLeave` events.
