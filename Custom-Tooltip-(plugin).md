@@ -91,7 +91,7 @@ customTooltip: {
   formatter: () => `loading...</div>`,
 
   // 2- post process formatter
-  asyncProcess: (row, cell, value, column, dataContext) => fetch(`/user/${dataContext.id}`), // could be a Promise/Observable
+  asyncProcess: (row, cell, val, column, dataContext) => fetch(`/user/${dataContext.id}`), // could be a Promise/Observable
   asyncPostFormatter: this.userFullDetailAsyncFormatter,
 },
 ```
@@ -158,6 +158,22 @@ customTooltip: {
 
   // if you wish to disable auto-tooltip creation when ellipsis (...) shows up, can use this flag
   // useRegularTooltipFromFormatterOnly: true,
+},
+```
+
+### How to delay the opening of a tooltip?
+There are no built-in option to delay a custom tooltip because it would add too much code complexity, however you can simply do that with an Async Custom Tooltip. The only thing you might want to do though is to have the first custom tooltip `formatter` to return an empty string (so it won't show a loading tooltip) and the rest is the same except that your final formatter will be an `asyncPostFormatter`
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  // 1- loading formatter
+  formatter: () => ``, // return empty so it won't show any pre-tooltip
+
+  // 2- delay the opening by a simple Promise and `setTimeout`
+  asyncProcess: () => new Promise(resolve => {
+    setTimeout(() => resolve({}), 500); // delayed by half a second
+  }),
+  asyncPostFormatter: this.userFullDetailAsyncFormatter,
 },
 ```
 
