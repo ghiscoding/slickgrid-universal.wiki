@@ -58,7 +58,7 @@ initializeGrid() {
 ```
 
 ### Cell Custom Tooltip with `formatter`
-You can create a Custom Tooltip which will show up when hovering a cell by simply providing a `formatter` in a Column Definition (per column) or in your Grid Options (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
+You can create a Custom Tooltip which will show up when hovering a cell by simply providing a `formatter` [via Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) or in your Grid Options (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
 customTooltip: {
