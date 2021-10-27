@@ -81,7 +81,7 @@ tooltipFormatter(row, cell, value, column, dataContext, grid) {
 }
 ```
 
-### Cell Async Custom Tooltip with `formatter` and `asyncPostFormatter`
+### Cell Async Custom Tooltip with `formatter` and `asyncPostFormatter` (Async API call)
 You can create an Async Custom Tooltip which is a delayed tooltip (for example when you call an API to fetch some info), will show up when hovering a cell it will require a bit more setup. The `formatter` will be use to show any form of "loading..." and your final tooltip will be shown via the `asyncPostFormatter` both formatters use the same structure as a regular formatter and accepts html string. It will also require you to provide an `asyncProcess` of your API call (it could be a Promise or Observable), it also provides the same arguments as a regular formatter.
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
