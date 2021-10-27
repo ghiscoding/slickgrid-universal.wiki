@@ -8,6 +8,7 @@
   - [on Column Header row (filter)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
   - [with regular `[title]` attribute](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#regular-tooltip-with-a-title-attribute)
 - [How to delay the opening of a tooltip?](https://github.com/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#how-to-delay-the-opening-of-a-tooltip)
+  - [delay a tooltip with Formatter](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#delay-a-tooltip-with-formatter)
 - `customTooltip` options
    - too many to list, consult the [CustomTooltipOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts) interface for all possible options
 - [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample)
