@@ -3,7 +3,7 @@
 - [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
 - Tooltip Type
   - [on Cell](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-custom-tooltip-with-formatter) with `formatter`
-  - [on Cell Async Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-async-custom-tooltip-with-formatter-and-asyncpostformatter-async-api-call)
+  - [on Cell Async Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-async-custom-tooltip-with-formatter-and-asyncpostformatter-async-api-call) (Async API call from Promise/Observable)
   - [on Column Header (title)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerformatter) with `headerFormatter`
   - [on Column Header row (filter)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
   - [with regular `[title]` attribute](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#regular-tooltip-with-a-title-attribute)
