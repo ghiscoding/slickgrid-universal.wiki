@@ -81,6 +81,34 @@ tooltipFormatter(row, cell, value, column, dataContext, grid) {
 }
 ```
 
+### Cell Async Custom Tooltip with `formatter` and `asyncPostFormatter`
+You can create an Async Custom Tooltip which is a delayed tooltip (for example when you call an API to fetch some info), will show up when hovering a cell it will require a bit more setup. The `formatter` will be use to show any form of "loading..." and your final tooltip will be shown via the `asyncPostFormatter` both formatters use the same structure as a regular formatter and accepts html string. It will also require you to provide an `asyncProcess` of your API call (it could be a Promise or Observable), it also provides the same arguments as a regular formatter.
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  // 1- loading formatter
+  formatter: () => `loading...</div>`,
+
+  // 2- post process formatter
+  asyncProcess: (row, cell, value, column, dataContext) => fetch(`/user/${dataContext.id}`), // could be a Promise/Observable
+  asyncPostFormatter: this.userFullDetailAsyncFormatter,
+},
+```
+here's the final post process async formatter
+```ts
+userFullDetailAsyncFormatter(row, cell, value, column, dataContext, grid) {
+    const tooltipTitle = 'User Detail - Async Tooltip';
+    return `<div class="header-tooltip-title">${tooltipTitle}</div>
+    <div class="tooltip-2cols-row"><div>Id:</div> <div>${dataContext.id}</div></div>
+    <div class="tooltip-2cols-row"><div>First Name:</div> <div>${dataContext.firstName}</div></div>
+    <div class="tooltip-2cols-row"><div>Last Name:</div> <div>${dataContext.lastName}</div></div>
+    <div class="tooltip-2cols-row"><div>Age:</div> <div>${dataContext.age}</div></div>
+    <div class="tooltip-2cols-row"><div>Gender:</div> <div>${dataContext.gender}</div></div>
+    <div class="tooltip-2cols-row"><div>Title:</div> <div>${dataContext.title}</div></div>
+    <div class="tooltip-2cols-row"><div>Seniority:</div> <div>${dataContext.seniority}</div></div>`;
+}
+```
+
 ### Column Header Custom Tooltip with `headerFormatter`
 You can create a Custom Tooltip which will show up when hovering a column header (title) by simply providing a `headerFormatter` [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
 ```ts
