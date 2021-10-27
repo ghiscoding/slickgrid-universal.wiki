@@ -1,6 +1,11 @@
 #### index
 - [Column Definition - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition)
 - [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
+- Tooltip Type
+  - on Cell with `formatter`
+  - on Column Header (title) with `headerFormatter`
+  - on Column Header row (filter) with `headerRowFormatter`
+  - with regular `[title]` attribute
 - `customTooltip` options
    - delay opening of a tooltip
 - [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample)
@@ -50,6 +55,47 @@ initializeGrid() {
     },
   };
 }
+```
+
+### Cell Custom Tooltip with `formatter`
+You can create a Custom Tooltip which will show up when hovering a cell by simply providing a `formatter` in a Column Definition (per column) or in your Grid Options (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  formatter: this.tooltipFormatter,
+},
+```
+
+### Column Header Custom Tooltip with `headerFormatter`
+You can create a Custom Tooltip which will show up when hovering a column header (title) by simply providing a `headerFormatter` in a Column Definition (per column) or in your Grid Options (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  headerFormatter: this.headerFormatter,
+},
+```
+here's a simple formatter 
+```ts
+tooltipFormatter(row, cell, value, column, dataContext, grid) {
+    const tooltipTitle = 'Custom Tooltip';
+    const effortDrivenHtml = Formatters.checkmarkMaterial(row, cell, dataContext.effortDriven, column, dataContext, grid);
+
+    return `<div class="header-tooltip-title">${tooltipTitle}</div>
+    <div class="tooltip-2cols-row"><div>Id:</div> <div>${dataContext.id}</div></div>
+    <div class="tooltip-2cols-row"><div>Title:</div> <div>${dataContext.title}</div></div>
+    <div class="tooltip-2cols-row"><div>Effort Driven:</div> <div>${effortDrivenHtml}</div></div>
+    <div class="tooltip-2cols-row"><div>Completion:</div> <div>${this.loadCompletionIcons(dataContext.percentComplete)}</div></div>
+    `;
+  }
+```
+
+### Column Header Custom Tooltip with `headerRowFormatter`
+You can create a Custom Tooltip which will show up when hovering a column header (title) by simply providing a `headerRowFormatter` in a Column Definition (per column) or in your Grid Options (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  headerRowFormatter: this.headerRowFormatter,
+},
 ```
 
 ### UI Sample
