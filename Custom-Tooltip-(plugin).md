@@ -2,9 +2,9 @@
 - [Column Definition - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition)
 - [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
 - Tooltip Type
-  - [on Cell with `formatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-custom-tooltip-with-formatter)
-  - [on Column Header (title) with `headerFormatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerformatter)
-  - [on Column Header row (filter) with `headerRowFormatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerrowformatter)
+  - [on Cell](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-custom-tooltip-with-formatter) with `formatter`
+  - [on Column Header (title)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerformatter) with `headerFormatter`
+  - [on Column Header row (filter)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
   - with regular `[title]` attribute
 - `customTooltip` options
    - delay opening of a tooltip
@@ -112,6 +112,17 @@ headerRowFormatter(row, cell, value, column) {
     return `<div class="headerrow-tooltip-title">${tooltipTitle}</div>
     <div class="tooltip-2cols-row"><div>Column:</div> <div>${column.field}</div></div>`;
   }
+```
+
+### Regular Tooltip with a `[title]` attribute
+You can create a regular tooltip simply by enabling `useRegularTooltip: true`, it will parse the regular cell formatter in search for a `title="..."` attribute (it won't work without a cell formatter) OR there is also 1 exception were it will create a regular tooltip even without a formatter when the cell text is larger than the cell width (it's basically the auto-tooltip feature when we see the text with ellipsis "some text..."). 
+
+This feature is very useful so you probably want to enable this flag globally, but you could also still choose to add only [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid). 
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  useRegularTooltip: true, // a regular tooltip will search for a "title" attribute in the cell formatter (it won't work without a cell formatter)
+},
 ```
 
 ### UI Sample
