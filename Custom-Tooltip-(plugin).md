@@ -53,7 +53,9 @@ initializeGrid() {
     registerExternalResources: [new SlickCustomTooltip()],
     customTooltip: {
       formatter: tooltipTaskFormatter,
-      // ...
+      
+      // optionally disable tooltip to show on some column (like 1st column when using row selection)
+      usabilityOverride: (args) => (args.cell !== 0 && args?.column?.id !== 'action'), // disable on 1st and also "action" column
     },
   };
 }
