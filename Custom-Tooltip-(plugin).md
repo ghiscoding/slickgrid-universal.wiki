@@ -164,8 +164,8 @@ customTooltip: {
 ```
 
 ### How to delay the opening of a tooltip?
-#### delay with a Formatter provided 
-There are no built-in option to delay a custom tooltip because it would add too much code complexity, however you can simply do that with an Async Custom Tooltip. The only thing you might want to do though is to have the first custom tooltip `formatter` to return an empty string (so it won't show a loading tooltip) and the rest is the same except that your final formatter will be an `asyncPostFormatter`
+#### delay a Tooltip with Formatter 
+There are no built-in option to delay a custom tooltip because it would add too much code complexity to the codebase, however you can simply do that by taking advantage of the Async Custom Tooltip. The only thing you might want to do though is to have the first custom tooltip `formatter` to return an empty string (so it won't show a loading tooltip) and then use the `asyncPostFormatter` for the tooltip (note that it will **not** read the cell formatter, if you have requirement for that then simply combined formatter into an external formatter function, see 2nd examples below).
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
 customTooltip: {
