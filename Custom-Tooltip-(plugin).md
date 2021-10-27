@@ -115,13 +115,19 @@ headerRowFormatter(row, cell, value, column) {
 ```
 
 ### Regular Tooltip with a `[title]` attribute
-You can create a regular tooltip simply by enabling `useRegularTooltip: true`, it will parse the regular cell formatter in search for a `title="..."` attribute (it won't work without a cell formatter) OR there is also 1 exception were it will create a regular tooltip even without a formatter when the cell text is larger than the cell width (it's basically the auto-tooltip feature when we see the text with ellipsis "some text..."). 
+You can create a regular tooltip simply by enabling `useRegularTooltip: true`, it will parse the regular cell formatter in search for a `title="..."` attribute (it won't work without a cell formatter, unless the cell text content is larger than the cell width when ellipsis shows up "some text..." and that will automatically create a tooltip, that could however be disabled if you wish). 
 
 This feature is very useful so you probably want to enable this flag globally, but you could also still choose to add only [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid). 
+
+NOTE: regular tooltip, as opposed to other type of custom tooltip, will be rendered as plain text. You could however change that by enabling this flag `renderRegularTooltipAsHtml: true`
+
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
 customTooltip: {
   useRegularTooltip: true, // a regular tooltip will search for a "title" attribute in the cell formatter (it won't work without a cell formatter)
+
+  // if you wish to disable auto-tooltip creation when ellipsis (...) shows up, can use this flag
+  // useRegularTooltipFromFormatterOnly: true,
 },
 ```
 
@@ -130,3 +136,5 @@ The Export to Excel handles all characters quite well, from Latin, to Unicode an
 
 ![image](https://user-images.githubusercontent.com/643976/138971279-b835b8f5-93f1-4e77-bd90-f86599e199e9.png)
 
+when cell text content is larger than the cell width (when we start to see ellipsis "some text..."), the tooltip will automatically be created as shown below
+![image](https://user-images.githubusercontent.com/643976/139088036-9168e632-1ae6-4c69-8302-f9df8510ec4b.png)
