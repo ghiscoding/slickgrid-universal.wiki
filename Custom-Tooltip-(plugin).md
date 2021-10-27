@@ -164,6 +164,7 @@ customTooltip: {
 ```
 
 ### How to delay the opening of a tooltip?
+#### delay with a Formatter provided 
 There are no built-in option to delay a custom tooltip because it would add too much code complexity, however you can simply do that with an Async Custom Tooltip. The only thing you might want to do though is to have the first custom tooltip `formatter` to return an empty string (so it won't show a loading tooltip) and the rest is the same except that your final formatter will be an `asyncPostFormatter`
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
@@ -178,7 +179,44 @@ customTooltip: {
   asyncPostFormatter: this.userFullDetailAsyncFormatter,
 },
 ```
+#### delay a Regular Tooltip
+It is possible to also delay a regular tooltip (when using `useRegularTooltip`) even when using the optional `useRegularTooltipFromFormatterOnly` but it requires a bit of code change. For example, let say you want to parse the `title` from a formatter but delay it, you could do it as shown below but please note that it will read the `asyncPostFormatter`, not the cell `formatter`, and so you should probably create an external formatter function to make simpler code.
 
+#### tooltip text output will be: "show this tooltip title text"
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+this.columnDefinitions = [{
+  id: 'firstName', field: 'firstName', name: 'First Name',
+  customTooltip: {
+    // 1- loading formatter
+    formatter: () => ``, // return empty so it won't show any pre-tooltip
+
+    // 2- delay the opening by a simple Promise and `setTimeout`
+    asyncProcess: () => new Promise(resolve => setTimeout(() => resolve(null), 500)), // delayed by half a second
+    asyncPostFormatter: `<span title="show this tooltip title text">cell value</span>`, // this will be read as tooltip
+  },
+  formatter: `<span title="another tooltip title text">cell value</span>`, // this won't be read as tooltip
+}];
+```
+the previous code could be refactored to have only 1 common formatter that is referenced in both cell `formatter` and tooltip `asyncPostFormatter`
+#### tooltip text output will be: "show this tooltip title text"
+```ts
+const myFormatter = () => `<span title="show this tooltip title text">cell value</span>`;
+
+// define your custom tooltip in a Column Definition OR Grid Options
+this.columnDefinitions = [{
+  id: 'firstName', field: 'firstName', name: 'First Name',
+  customTooltip: {
+    // 1- loading formatter
+    formatter: () => ``, // return empty so it won't show any pre-tooltip
+
+    // 2- delay the opening by a simple Promise and `setTimeout`
+    asyncProcess: () => new Promise(resolve => setTimeout(() => resolve(null), 500)), // delayed by half a second
+    asyncPostFormatter: myFormatter
+  },
+  formatter: myFormatter
+}];
+```
 ### UI Sample
 The Export to Excel handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo 
 
