@@ -57,21 +57,13 @@ initializeGrid() {
 }
 ```
 
+## Tooltip Types
 ### Cell Custom Tooltip with `formatter`
 You can create a Custom Tooltip which will show up when hovering a cell by simply providing a `formatter` [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
 customTooltip: {
   formatter: this.tooltipFormatter,
-},
-```
-
-### Column Header Custom Tooltip with `headerFormatter`
-You can create a Custom Tooltip which will show up when hovering a column header (title) by simply providing a `headerFormatter` [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
-```ts
-// define your custom tooltip in a Column Definition OR Grid Options
-customTooltip: {
-  headerFormatter: this.headerFormatter,
 },
 ```
 here's a simple formatter (you can see the result in the [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample) gif below)
@@ -88,6 +80,23 @@ tooltipFormatter(row, cell, value, column, dataContext, grid) {
 }
 ```
 
+### Column Header Custom Tooltip with `headerFormatter`
+You can create a Custom Tooltip which will show up when hovering a column header (title) by simply providing a `headerFormatter` [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  headerFormatter: this.headerFormatter,
+},
+```
+here's a simple formatter
+```ts
+headerFormatter(row, cell, value, column) {
+    const tooltipTitle = 'Custom Tooltip - Header';
+    return `<div class="header-tooltip-title">${tooltipTitle}</div>
+    <div class="tooltip-2cols-row"><div>Column:</div> <div>${column.name}</div></div>`;
+}
+```
+
 ### Column Header Custom Tooltip with `headerRowFormatter`
 You can create a Custom Tooltip which will show up when hovering a column header (title) by simply providing a `headerRowFormatter` [via a Column Definition](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition) (per column) OR [via Grid Options](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options) (all columns of the grid), the formatter is the same structure as a regular formatter and accepts html string.
 ```ts
@@ -96,6 +105,13 @@ customTooltip: {
   headerRowFormatter: this.headerRowFormatter,
 },
 ```
+here's a simple formatter
+```ts
+headerRowFormatter(row, cell, value, column) {
+    const tooltipTitle = 'Custom Tooltip - Header Row (filter)';
+    return `<div class="headerrow-tooltip-title">${tooltipTitle}</div>
+    <div class="tooltip-2cols-row"><div>Column:</div> <div>${column.field}</div></div>`;
+  }
 
 ### UI Sample
 The Export to Excel handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo 
