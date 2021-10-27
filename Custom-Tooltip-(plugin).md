@@ -74,7 +74,7 @@ customTooltip: {
   headerFormatter: this.headerFormatter,
 },
 ```
-here's a simple formatter 
+here's a simple formatter (you can see the result in the [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample) gif below)
 ```ts
 tooltipFormatter(row, cell, value, column, dataContext, grid) {
     const tooltipTitle = 'Custom Tooltip';
