@@ -4,7 +4,7 @@
 - Tooltip Type
   - [on Cell with `formatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-custom-tooltip-with-formatter)
   - [on Column Header (title) with `headerFormatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerformatter)
-  - on Column Header row (filter) with `headerRowFormatter`
+  - [on Column Header row (filter) with `headerRowFormatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerrowformatter)
   - with regular `[title]` attribute
 - `customTooltip` options
    - delay opening of a tooltip
