@@ -165,5 +165,10 @@ The Export to Excel handles all characters quite well, from Latin, to Unicode an
 
 ![image](https://user-images.githubusercontent.com/643976/138971279-b835b8f5-93f1-4e77-bd90-f86599e199e9.png)
 
-when cell text content is larger than the cell width (when we start to see ellipsis "some text..."), the tooltip will automatically be created as shown below
+auto tooltip on large text, that is when ellipsis (...) shows up on large text
+
 ![image](https://user-images.githubusercontent.com/643976/139088036-9168e632-1ae6-4c69-8302-f9df8510ec4b.png)
+
+Async Custom Tooltip (API call Promise/Observable)
+
+![ganSbcmm8v](https://user-images.githubusercontent.com/643976/139093922-987b953d-984f-4ec3-badb-941cc2ec78ec.gif)
