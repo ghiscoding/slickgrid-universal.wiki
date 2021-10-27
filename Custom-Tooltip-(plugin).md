@@ -3,7 +3,7 @@
 - [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
 - Tooltip Type
   - [on Cell with `formatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-custom-tooltip-with-formatter)
-  - on Column Header (title) with `headerFormatter`
+  - [on Column Header (title) with `headerFormatter`](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerformatter)
   - on Column Header row (filter) with `headerRowFormatter`
   - with regular `[title]` attribute
 - `customTooltip` options
