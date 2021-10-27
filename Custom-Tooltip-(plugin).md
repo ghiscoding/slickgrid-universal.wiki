@@ -182,7 +182,7 @@ customTooltip: {
 #### delay a Regular Tooltip
 It is possible to also delay a regular tooltip (when using `useRegularTooltip`) even when using the optional `useRegularTooltipFromFormatterOnly` but it requires a bit of code change. For example, let say you want to parse the `title` from a formatter but delay it, you could do it as shown below but please note that it will read the `asyncPostFormatter`, not the cell `formatter`, and so you should probably create an external formatter function to make simpler code.
 
-#### tooltip text output will be: "show this tooltip title text"
+##### tooltip text output will be: "show this tooltip title text"
 ```ts
 // define your custom tooltip in a Column Definition OR Grid Options
 this.columnDefinitions = [{
@@ -199,7 +199,7 @@ this.columnDefinitions = [{
 }];
 ```
 the previous code could be refactored to have only 1 common formatter that is referenced in both cell `formatter` and tooltip `asyncPostFormatter`
-#### tooltip text output will be: "show this tooltip title text"
+##### tooltip text output will be: "show this tooltip title text"
 ```ts
 const myFormatter = () => `<span title="show this tooltip title text">cell value</span>`;
 
