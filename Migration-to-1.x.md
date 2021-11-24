@@ -33,7 +33,7 @@ Replace all custom properties to command properties
 - replace `customTitleKey` by `commandTitleKey`
 
 #### Images are removed in favor of CSS classes
-Another change due to the rewrite, all images related code in favor of css classes.
+Another change due to the rewrite, all images related code were removed in favor of css classes that already existed.
 
 - removed `deleteIconImage`, use `deleteIconCssClass` instead.
 - removed `groupIconImage`, use `groupIconCssClass` instead.
