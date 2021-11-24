@@ -3,6 +3,9 @@
 - removed `columns` from Grid Menu option, use `visibleColumns` instead.
 - removed `findItemInHierarchicalStructure()` method, use `findItemInTreeStructure` instead.
 
+#### controls/plugins (extensions)... read below for more info
+
+
 ## Changes
 
 ### SlickGrid Controls/Plugins (Extensions)
@@ -21,3 +24,15 @@ Here's an example of the code change that you need to do
   }
 
 ```
+
+#### Images are removed in favor of CSS classes
+Another change due to the rewrite, all images related code in favor of css classes.
+
+- removed `deleteIconImage` use `deleteIconCssClass` instead.
+- removed `groupIconImage` use `groupIconCssClass` instead.
+- removed `buttonImage` use `buttonCssClass` instead.
+- removed `iconImage` use `iconCssClass` instead
+- removed `image` use `cssClass` instead
+
+##### What if you still want images?
+If you really want to use image, you can still do it but you'll have to create a css class with the following `background-image: url(images/my-image.gif);`
