@@ -42,4 +42,5 @@ Another change due to the rewrite, all images related code in favor of css class
 - removed `image`, use `cssClass` instead
 
 ##### What if you still want images?
-If you really want to use image, you can still do it but you'll have to create a css class with the following `background-image: url(images/my-image.gif);`
+If you really want to use image, you can still do it but you'll have to create a CSS class similar to this:
+`background-image: url(images/my-image.gif);`
