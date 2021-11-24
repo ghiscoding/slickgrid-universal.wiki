@@ -4,7 +4,8 @@
 - removed `findItemInHierarchicalStructure()` method, use `findItemInTreeStructure` instead.
 
 #### controls/plugins (extensions)... read below for more info
-- see them below or click [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
+- replace Grid Menu `customItems` by `commandItems`, see [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
+- remove all images in favor of css classes, see [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
 
 ## Changes
 
@@ -25,14 +26,20 @@ Here's an example of the code change that you need to do
 
 ```
 
+#### Grid Menu `customItems` replaced by `commandItems`
+Replace all custom properties to command properties
+- replace `customItems` by `commandItems`
+- replace `customTitle` by `commandTitle`
+- replace `customTitleKey` by `commandTitleKey`
+
 #### Images are removed in favor of CSS classes
 Another change due to the rewrite, all images related code in favor of css classes.
 
-- removed `deleteIconImage` use `deleteIconCssClass` instead.
-- removed `groupIconImage` use `groupIconCssClass` instead.
-- removed `buttonImage` use `buttonCssClass` instead.
-- removed `iconImage` use `iconCssClass` instead
-- removed `image` use `cssClass` instead
+- removed `deleteIconImage`, use `deleteIconCssClass` instead.
+- removed `groupIconImage`, use `groupIconCssClass` instead.
+- removed `buttonImage`, use `buttonCssClass` instead.
+- removed `iconImage`, use `iconCssClass` instead
+- removed `image`, use `cssClass` instead
 
 ##### What if you still want images?
 If you really want to use image, you can still do it but you'll have to create a css class with the following `background-image: url(images/my-image.gif);`
