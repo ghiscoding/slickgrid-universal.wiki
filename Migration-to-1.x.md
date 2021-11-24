@@ -4,7 +4,7 @@
 - removed `findItemInHierarchicalStructure()` method, use `findItemInTreeStructure` instead.
 
 #### controls/plugins (extensions)... read below for more info
-
+- see them below or click [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
 
 ## Changes
 
