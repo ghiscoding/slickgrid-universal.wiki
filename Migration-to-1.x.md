@@ -1,6 +1,6 @@
 ### @deprecated Code (removed)
-- removed `columns` from Column Picker option, use `visibleColumns` instead.
-- removed `columns` from Grid Menu option, use `visibleColumns` instead.
+- removed `columns` from Column Picker options, use `visibleColumns` instead.
+- removed `columns` from Grid Menu options, use `visibleColumns` instead.
 - removed `findItemInHierarchicalStructure()` method, use `findItemInTreeStructure` instead.
 
 #### controls/plugins (extensions)... read below for more info
