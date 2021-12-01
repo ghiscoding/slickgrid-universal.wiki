@@ -71,4 +71,4 @@ To simply and merge all menu styling together, all the following CSS class names
 - rename `slick-grid-menu-list` to `slick-column-picker-list`
 - rename `slick-columnpicker` to `slick-column-picker`
 - rename `slick-columnpicker-list` to `slick-column-picker-list`
-#### NOTE: for simplification, it also means all SASS/CSS variables got merged as well (e.g.: `$slick-cell-menu-item-disabled-color` got merged to common `$slick-menu-item-disabled-color`), another change is for all the Grid Menu column picker variables also got merged and we kept the (e.g.: `$slick-grid-menu-checkbox-icon-checked` is now `$slick-column-picker-checkbox-icon-checked` for both plugins)
+#### NOTE: for simplification, it also means all SASS/CSS variables got merged as well (e.g.: `$slick-cell-menu-item-disabled-color` got merged to common `$slick-menu-item-disabled-color`), another change is for all the Grid Menu column picker variables also got merged and we kept the (e.g.: `$slick-grid-menu-checkbox-icon-checked` is now `$slick-column-picker-checkbox-icon-checked` for both extensions)
