@@ -49,7 +49,8 @@ If you really want to use image, you can still do it but you'll have to create a
 
 ## CSS/SASS Styling Changes
 #### All SASS variables were renamed to add the `$slick-...` prefix
-- prefix to avoid conflicts with other frameworks (as for CSS variables they were already including this prefix, so no change there)
+- the prefix is to avoid conflicts with other frameworks (as for CSS variables they were already including this prefix, so no change there)
+- there is only 1 exception with `$primary-color` (to avoid too many styling changes) but even then there's also a new variable `$slick-primary-color` 
 
 #### Simplify CSS
 To simply and merge all menu styling together, all the following CSS class names got changed with what is shown below
