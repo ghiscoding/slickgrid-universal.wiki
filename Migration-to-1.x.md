@@ -7,6 +7,8 @@
 - replace Grid Menu `customItems` by `commandItems`, see [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#grid-menu-customitems-replaced-by-commanditems)
 - remove all images in favor of css classes, see [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
 
+#### CSS/SASS Styling Changes
+
 ## Changes
 
 ### SlickGrid Controls/Plugins (Extensions)
@@ -44,3 +46,24 @@ Another change due to the rewrite, all images related code were removed in favor
 ##### What if you still want images?
 If you really want to use image, you can still do it but you'll have to create a CSS class similar to this:
 `background-image: url(images/my-image.gif);`
+
+### CSS/SASS Styling Changes
+To simply and merge all menu styling together, all the following CSS class names got changed:
+- rename `title` to `slick-menu-title` (to avoid other framework conflicts)
+- rename `slick-cell-menu-command-list` to `slick-menu-command-list`
+- rename `slick-cell-menu-option-list` to `slick-menu-option-list`
+- rename `slick-cell-menu-item` to `slick-menu-item`
+- rename `slick-cell-menu-content` to `slick-menu-content`
+- rename `slick-context-menu-command-list` to `slick-menu-command-list`
+- rename `slick-context-menu-option-list` to `slick-menu-option-list`
+- rename `slick-context-menu-item` to `slick-menu-item`
+- rename `slick-context-menu-content` to `slick-menu-content`
+- rename `slick-header-menu-item` to `slick-menu-item`
+- rename `slick-header-menu-content` to `slick-menu-content`
+- rename `slick-grid-menu-item` to `slick-menu-item`
+- rename `slick-grid-menu-content` to `slick-menu-content`
+- rename `slick-grid-menu-command-list` to `slick-menu-command-list`
+- rename `slick-grid-menu-option-list` to `slick-menu-option-list`
+- rename `slick-grid-menu-list` to `slick-column-picker-list`
+- rename `slick-columnpicker` to `slick-column-picker`
+- rename `slick-columnpicker-list` to `slick-column-picker-list`
