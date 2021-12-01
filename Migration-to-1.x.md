@@ -28,14 +28,14 @@ Here's an example of the code change that you need to do
 
 ```
 
-#### Grid Menu `customItems` replaced by `commandItems`
-Replace all custom properties to command properties to align with all other menu plugins (CellMenu, ContextMenu, GridMenu, HeaderMenu all use commands)
+#### Grid Menu `customItems` renamed to `commandItems`
+Replace all `custom...` properties to `command...` properties to align with all other menu plugins (CellMenu, ContextMenu, GridMenu, HeaderMenu all use commands)
 - replace `customItems` by `commandItems`
 - replace `customTitle` by `commandTitle`
 - replace `customTitleKey` by `commandTitleKey`
 
 #### Images are removed in favor of CSS classes
-Another change due to the rewrite, all images related code were removed in favor of css classes that already existed.
+Another change possible the full plugin rewrite, all images related code were removed in favor of CSS classes only (that already existed and was always favored).
 
 - removed `deleteIconImage`, use `deleteIconCssClass` instead.
 - removed `groupIconImage`, use `groupIconCssClass` instead.
@@ -44,7 +44,7 @@ Another change due to the rewrite, all images related code were removed in favor
 - removed `image`, use `cssClass` instead
 
 ##### What if you still want images?
-If you really want to use image, you can still do it but you'll have to create a CSS class similar to this:
+If you really want to use image, you can still do it by adding a CSS class similar to this:
 `background-image: url(images/my-image.gif);`
 
 ## CSS/SASS Styling Changes
