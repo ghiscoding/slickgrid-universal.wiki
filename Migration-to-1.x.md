@@ -48,7 +48,7 @@ If you really want to use image, you can still do it but you'll have to create a
 `background-image: url(images/my-image.gif);`
 
 ## CSS/SASS Styling Changes
-#### SASS variables were all renamed to include the `$slick-...` 
+#### All SASS variables were renamed to add the `$slick-...` prefix
 - prefix to avoid conflicts with other frameworks (as for CSS variables they were already including this prefix, so no change there)
 
 #### Simplify CSS
