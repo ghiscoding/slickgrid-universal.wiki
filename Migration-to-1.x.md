@@ -47,7 +47,7 @@ Another change due to the rewrite, all images related code were removed in favor
 If you really want to use image, you can still do it but you'll have to create a CSS class similar to this:
 `background-image: url(images/my-image.gif);`
 
-### CSS/SASS Styling Changes
+## CSS/SASS Styling Changes
 #### SASS variables were all renamed to include the `$slick-...` 
 - prefix to avoid conflicts with other frameworks (as for CSS variables they were already including this prefix, so no change there)
 
