@@ -29,7 +29,7 @@ Here's an example of the code change that you need to do
 ```
 
 #### Grid Menu `customItems` replaced by `commandItems`
-Replace all custom properties to command properties
+Replace all custom properties to command properties to align with all other menu plugins (CellMenu, ContextMenu, GridMenu, HeaderMenu all use commands)
 - replace `customItems` by `commandItems`
 - replace `customTitle` by `commandTitle`
 - replace `customTitleKey` by `commandTitleKey`
