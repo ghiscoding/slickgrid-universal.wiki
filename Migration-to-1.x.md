@@ -48,7 +48,11 @@ If you really want to use image, you can still do it but you'll have to create a
 `background-image: url(images/my-image.gif);`
 
 ### CSS/SASS Styling Changes
-To simply and merge all menu styling together, all the following CSS class names got changed:
+#### SASS variables were all renamed to include the `$slick-...` 
+- prefix to avoid conflicts with other frameworks (CSS variables were already including this prefix
+
+#### Simplify CSS
+To simply and merge all menu styling together, all the following CSS class names got changed with what is shown below
 - rename `title` to `slick-menu-title` (to avoid other framework conflicts)
 - rename `slick-cell-menu-command-list` to `slick-menu-command-list`
 - rename `slick-cell-menu-option-list` to `slick-menu-option-list`
@@ -67,3 +71,4 @@ To simply and merge all menu styling together, all the following CSS class names
 - rename `slick-grid-menu-list` to `slick-column-picker-list`
 - rename `slick-columnpicker` to `slick-column-picker`
 - rename `slick-columnpicker-list` to `slick-column-picker-list`
+#### NOTE: for simplification, it also means all SASS/CSS variables got merged as well (e.g.: `$slick-cell-menu-item-disabled-color` got merged to common `$slick-menu-item-disabled-color`), another change is for all the Grid Menu column picker variables also got merged and we kept the (e.g.: `$slick-grid-menu-checkbox-icon-checked` is now `$slick-column-picker-checkbox-icon-checked` for both plugins)
