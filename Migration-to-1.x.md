@@ -1,8 +1,8 @@
 ### @deprecated Code (removed)
-#### Grid Menu
+##### Grid Menu
 - removed `columns` from Column Picker options, use `visibleColumns` instead.
 - removed `columns` from Grid Menu options, use `visibleColumns` instead.
-#### Tree Data
+##### Tree Data
 - removed `findItemInHierarchicalStructure()` method, use `findItemInTreeStructure` instead.
 
 - [controls/plugins (extensions)](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#slickgrid-controlsplugins-extensions)... read below for more info
