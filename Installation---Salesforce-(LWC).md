@@ -164,16 +164,9 @@ export async function loadResources(component) {
     GridBundle = Slicker.GridBundle;
 }
 ```
-and then it becomes easy for us to simply call the following (which also aligns with all the code Wikis)
+and then it becomes easy for us to simply call the following (this way our code now also align with all the Wikis)
 ```javascript
-import {
-    Editors,
-    Filters,
-    Formatters,
-    GridBundle,
-    Utilities,
-   loadResources,
-} from 'c/slickGridHelper';
+import { Editors, Filters, Formatters, GridBundle, loadResources } from 'c/slickGridHelper';
 
 export default class SlickGridDemo extends LightningElement {
   isResourceLoaded = false;
