@@ -7,8 +7,8 @@
 
 ### @deprecated Code (removed)
 ##### Grid Menu
-- removed `columns` from Column Picker options, use `visibleColumns` instead.
-- removed `columns` from Grid Menu options, use `visibleColumns` instead.
+- removed `columns` from Column Picker options, rename to `visibleColumns` instead.
+- removed `columns` from Grid Menu options, rename to `visibleColumns` instead.
 ##### Tree Data
 - removed `findItemInHierarchicalStructure()` method, use `findItemInTreeStructure` instead.
 
