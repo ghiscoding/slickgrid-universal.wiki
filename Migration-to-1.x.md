@@ -15,9 +15,9 @@
 ## Changes
 
 ### SlickGrid Controls/Plugins (Extensions)
-Since all SlickGrid controls/plugins were rewritten and moved into Slickgrid-Universal (prior to the new release, we were using them from SlickGrid repo and we had Extension bridges in Slickgrid-Universal but now all the code exist in Slickgrid-Universal), they were also rewritten as plain vanilla JS (basically there's no more jQuery code with exception of Draggable Grouping which still require jQueryUI).
+Every SlickGrid controls/plugins were rewritten and moved into Slickgrid-Universal (prior to this new release, we were using them directly from SlickGrid repo and we had Extension bridges/wrappers in Slickgrid-Universal but that is now thing of the past since their entire code exist in Slickgrid-Universal), they were also rewritten as plain vanilla JS (basically there's no more jQuery code with exception of Draggable Grouping which still require jQueryUI). It's also much easier to maintain (we no longer have to wait for the SlickGrid project to release a version) and we can also modify and add extra features, styling, etc...
 
-Because of all the rewriting, it makes sense to rename the method `getSlickgridAddonInstance` to `getExtensionInstanceByName` and it now return the instance directly and it also automatically infers the correct return instance class as well.
+Because of all the rewriting, it makes sense to rename the method `getSlickgridAddonInstance` to `getExtensionInstanceByName` and it now returns the instance directly **and** as a bonus it now also automatically infers the correct return instance class as well.
 
 Here's an example of the code change that you need to do
 ```diff
@@ -40,20 +40,20 @@ Replace all `custom...` properties to `command...` properties to align with all 
 #### Images are removed in favor of CSS classes
 Another change possible the full plugin rewrite, all images related code were removed in favor of CSS classes only (that already existed and was always favored).
 
-- removed `deleteIconImage`, use `deleteIconCssClass` instead.
-- removed `groupIconImage`, use `groupIconCssClass` instead.
-- removed `buttonImage`, use `buttonCssClass` instead.
-- removed `iconImage`, use `iconCssClass` instead
-- removed `image`, use `cssClass` instead
+- removed `deleteIconImage`, just use `deleteIconCssClass` instead.
+- removed `groupIconImage`, just use `groupIconCssClass` instead.
+- removed `buttonImage`, just use `buttonCssClass` instead.
+- removed `iconImage`, just use `iconCssClass` instead
+- removed `image`, just use `cssClass` instead
 
 ##### What if you still want images?
-If you really want to use image, you can still do it by adding a CSS class similar to this:
+If you really want to use image, you can still work around that the new limitation by adding a CSS class similar to this:
 `background-image: url(images/my-image.gif);`
 
 ## CSS/SASS Styling Changes
 #### All SASS variables were renamed to add the `$slick-...` prefix
-- the prefix is to avoid conflicts with other frameworks (as for CSS variables they were already including this prefix, so no change there)
-- there is only 1 exception with `$primary-color` (to avoid too many styling changes) but even then there's also a new variable `$slick-primary-color` 
+- the prefix is to avoid conflicts with other frameworks (CSS variables were already including this prefix, so no changes there)
+- there is only 1 small exception with `$primary-color` (to avoid too many styling changes) but even then there's also a new variable `$slick-primary-color` 
 
 #### Simplify CSS
 To simply and merge all menu styling together, all the following CSS class names got changed with what is shown below
@@ -75,4 +75,7 @@ To simply and merge all menu styling together, all the following CSS class names
 - rename `slick-grid-menu-list` to `slick-column-picker-list`
 - rename `slick-columnpicker` to `slick-column-picker`
 - rename `slick-columnpicker-list` to `slick-column-picker-list`
-#### NOTE: for simplification, it also means all SASS/CSS variables got merged as well (e.g.: `$slick-cell-menu-item-disabled-color` got merged to common `$slick-menu-item-disabled-color`), another change is for all the Grid Menu column picker variables also got merged and we kept the (e.g.: `$slick-grid-menu-checkbox-icon-checked` is now `$slick-column-picker-checkbox-icon-checked` for both extensions)
+- remove or rename `slick-gridmenu-list` to `slick-column-picker-list`
+   - we merge the Column Picker & Grid Menu column picker classes, read the note below
+
+#### NOTE: for simplification, it also means that all SASS/CSS variables got merged as well (e.g.: `$slick-cell-menu-item-disabled-color` got merged to a common `$slick-menu-item-disabled-color`), another change was to merge all the Grid Menu column picker & Column Picker variables with same styling (e.g.: `$slick-grid-menu-checkbox-icon-checked` is now `$slick-column-picker-checkbox-icon-checked` for both extensions)
