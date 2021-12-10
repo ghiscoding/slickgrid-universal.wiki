@@ -125,4 +125,65 @@ export default class YourComponent extends LightningElement {
 }
 ```
 
+### Easier Implementation
+**NOTE:** in our implementation, we moved all the common css/script loading into a `slickGridHelper` LWC component and we then use a much simpler import.
 
+```javascript
+import jQuery_bundle from '@salesforce/resourceUrl/jQuery3';
+import jQueryUI_bundle from '@salesforce/resourceUrl/jQueryUI';
+import sf_slickGrid_bundle from '@salesforce/resourceUrl/Sf_SlickGrid';
+import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
+
+export const Aggregators = {};
+export const BindingService = {};
+export const Editors = {};
+export const Enums = {};
+export const Filters = {};
+export const Formatters = {};
+export const GroupTotalFormatters = {};
+export const SortComparers = {};
+export const Utilities = {};
+export const GridBundle = {};
+
+/** Load all necessary SlickGrid resources (css/scripts) */
+export async function loadResources(component) {
+    await loadStyle(component, `${sf_slickGrid_bundle}/styles/css/slickgrid-theme-salesforce.css`);
+    await loadScript(component, `${jQuery_bundle}/jquery.min.js`);
+    await loadScript(component, `${jQueryUI_bundle}/jquery-ui.min.js`);
+    await loadScript(component, `${sf_slickGrid_bundle}/slickgrid-vanilla-bundle.js`);
+    Aggregators = Slicker.Aggregators;
+    BindingService = Slicker.BindingService;
+    Editors = Slicker.Editors;
+    Enums = Slicker.Enums;
+    Filters = Slicker.Filters;
+    Formatters = Slicker.Formatters;
+    GroupTotalFormatters = Slicker.GroupTotalFormatters;
+    SortComparers = Slicker.SortComparers;
+    Utilities = Slicker.Utilities;
+    GridBundle = Slicker.GridBundle;
+}
+```
+and then it becomes easy for us to simply call the following (which also aligns with all the code Wikis)
+```javascript
+import {
+    Editors,
+    Filters,
+    Formatters,
+    GridBundle,
+    Utilities,
+   loadResources,
+} from 'c/slickGridHelper';
+
+export default class SlickGridDemo extends LightningElement {
+  isResourceLoaded = false;
+
+  async connectedCallback() {
+    if (this.isResourceLoaded) {
+      return; // load only once
+    }
+    await loadResources(this);
+    this.initializeGrid();
+    this.isResourceLoaded = true;
+  }
+}
+        
