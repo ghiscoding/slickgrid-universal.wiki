@@ -56,7 +56,7 @@ If you really want to use image, you can still work around that the new limitati
 - there is only 1 small exception with `$primary-color` (to avoid too many styling changes) but even then there's also a new variable `$slick-primary-color` 
 
 #### Simplify CSS
-To simplify and merge all menu styling together (now doable because the lib now has all controls/plugins in his source code), all the following CSS class names got changed with what is shown below
+To simplify and merge all menu styling together (now doable since all controls/plugins now exists in the lib source code), all the following CSS class names got changed with what is shown below
 - rename `title` to `slick-menu-title` (to avoid other framework conflicts)
 - rename `slick-cell-menu-command-list` to `slick-menu-command-list`
 - rename `slick-cell-menu-option-list` to `slick-menu-option-list`
