@@ -15,6 +15,7 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 
 ### Step 2. load Slickgrid
 Create all the Static Resources that are required by Slickgrid as shown below (they could be different names in your org).
+**NOTE:** We now use the simpler [Easier Implementation](https://github.com/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC)#easier-implementation)
 
 ###### View
 ```html
