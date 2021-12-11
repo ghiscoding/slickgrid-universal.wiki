@@ -20,19 +20,19 @@ The Grid Menu also comes, by default, with a list of built-in custom commands (a
 - _Export to Text Delimited (you can hide it with `hideExportTextDelimitedCommand: true`)
 - _Refresh Dataset_, only shown when using Backend Service API (you can hide it with `hideRefreshDatasetCommand: true`)
 
-This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `customItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Slickgrid-Universal` is configured by default with these settings (you can overwrite any one of them):
+This section is called Custom Commands because you can also customize this section with your own commands. To do that, you need to fill in 2 properties (an array of `commandItems` and define `onGridMenuCommand` callback) in your Grid Options. For example, `Slickgrid-Universal` is configured by default with these settings (you can overwrite any one of them):
 ```ts
 this.gridOptions = {
    enableAutoResize: true,
    enableGridMenu: true,   // <<-- this will automatically add extra custom commands
    enableFiltering: true,
    gridMenu: {
-     customTitle: 'Custom Commands',
+     commandTitle: 'Custom Commands',
      columnTitle: 'Columns',
      iconCssClass: 'fa fa-ellipsis-v',
      menuWidth: 17,
      resizeOnShowHeaderRow: true,
-     customItems: [
+     commandItems: [
        {
          iconCssClass: 'fa fa-filter text-danger',
          title: 'Clear All Filters',
