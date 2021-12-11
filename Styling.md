@@ -33,7 +33,9 @@ The Material & Salesforce Themes are now using SVGs for the icons used by the gr
 ##### with SASS
 ```scss
 /* change any SASS variables before loading the theme */
-$primary-color: green;
+$slick-primary-color: green;
+$slick-cell-odd-background-color: lightyellow;
+$slick-row-mouse-hover-color: lightgreen;
 
 /* style.scss */
 @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
@@ -44,9 +46,9 @@ $primary-color: green;
 ```
 
 ### Using CSS Variables _(instead of SASS)_
-You could change the SlickGrid styling with your own customization using [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties). The variables that you can use (over 800 of them) are all predefined as SASS variables in the [_variables.scss](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file, you will simply have to rename the `$` prefix with a `--slick-` prefix to the variable name to use them as CSS Variables. To be clear, you don't need SASS but the variables names were all declared as SASS and that is what the lib will use internally but you can optionally use them all as plain CSS Variables.
+You could change the SlickGrid styling with your own customization using [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties). The variables that you can use (over 800 of them) are all predefined as SASS variables in the [_variables.scss](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file, you will simply have to rename the `$slick-` prefix with a `--slick-` prefix to the variable name to use them as CSS Variables. To be clear, you don't need SASS but the variables names were all declared as SASS and that is what the lib will use internally but you can optionally use them all as plain CSS Variables.
 
-For example, if we take the following 3 SASS variables (`$header-menu-display`, `$primary-color-dark` and `$header-filter-row-border-bottom`) we can use the CSS Variables equivalent as the following
+For example, if we take the following 3 SASS variables (`$slick-header-menu-display`, `$slick-primary-color-dark` and `$slick-header-filter-row-border-bottom`) we can use the CSS Variables equivalent as the following
 
 ```css
 /* use :host (local) or :root (global) */
@@ -64,12 +66,12 @@ You could use Custom SVGs and create your own Theme and/or a different set of SV
 
 ##### with Font
 ```scss
-$primary-color: blue;
-$icon-sort-color:       $primary-color
-$icon-sort-asc:         "\f0d8";
-$icon-sort-desc:        "\f0d7";
-$icon-sort-font-size:   13px;
-$icon-sort-width:       13px;
+$slick-primary-color: blue;
+$slick-icon-sort-color:       $slick-primary-color
+$slick-icon-sort-asc:         "\f0d8";
+$slick-icon-sort-desc:        "\f0d7";
+$slick-icon-sort-font-size:   13px;
+$slick-icon-sort-width:       13px;
 
 // then on the last line, import the Theme that you wish to override
 @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
@@ -81,13 +83,13 @@ $icon-sort-width:       13px;
 // you could also skip the use of this and simply manually change # symbol to %23
 @import '@slickgrid-universal/common/dist/styles/sass/sass-utilities';
 
-$primary-color: blue;
+$slick-primary-color: blue;
 
-$icon-sort-color:       $primary-color
-$icon-sort-asc:         url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="#{encodecolor($icon-sort-color)}" viewBox="0 0 24 24"><path d="M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z"></path></svg>');
-$icon-sort-desc:        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="#{encodecolor($icon-sort-color)}" viewBox="0 0 24 24"><path d="M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z"></path></svg>');
-$icon-sort-font-size:   13px;
-$icon-sort-width:       13px;
+$slick-icon-sort-color:       $slick-primary-color
+$slick-icon-sort-asc:         url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="#{encodecolor($slick-icon-sort-color)}" viewBox="0 0 24 24"><path d="M13,20H11V8L5.5,13.5L4.08,12.08L12,4.16L19.92,12.08L18.5,13.5L13,8V20Z"></path></svg>');
+$slick-icon-sort-desc:        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" fill="#{encodecolor($slick-icon-sort-color)}" viewBox="0 0 24 24"><path d="M11,4H13V16L18.5,10.5L19.92,11.92L12,19.84L4.08,11.92L5.5,10.5L11,16V4Z"></path></svg>');
+$slick-icon-sort-font-size:   13px;
+$slick-icon-sort-width:       13px;
 
 // then on the last line, import the Theme that you wish to override
 @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-material.scss';
@@ -95,7 +97,7 @@ $icon-sort-width:       13px;
 
 ### How to change SVG color?
 #### The following works for both CSS and SASS
-So there's a known caveat with using embedded SVG (which is what this lib does), you can only add color once with the `fill` property and for that I added SASS variables for each icon (for example `$icon-sort-color` for the Sort icon color, or `$icon-color` for all icons) but once you do that it will apply that same color across the document (want it or not).
+So there's a known caveat with using embedded SVG (which is what this lib does), you can only add color once with the `fill` property and for that I added SASS variables for each icon (for example `$slick-icon-sort-color` for the Sort icon color, or `$slick-icon-color` for all icons) but once you do that it will apply that same color across the document (want it or not).
 
 ##### for CSS and SASS
 After lot of research, I found a way to hack it via this SO answer [change any SVGs color via CSS `filter`](https://stackoverflow.com/a/53336754/1212166), for example if we wish to apply a red color on the `mdi-close` icon (for the Draggable Grouping feat), we'll have to do this `filter`
@@ -121,7 +123,7 @@ Note that even though the code looks smaller and more human readable, in reality
 `@include recolor(#ff0000, 0.8);` will in fact be converted to `filter: invert(32%) sepia(96%) saturate(7466%) hue-rotate(356deg) brightness(97%) contrast(120%);`
 
 ### SVG Colors - CSS Classes
-To help with all of this, we added a few icon colors (basically took the same colors used by Bootstrap [here](https://getbootstrap.com/docs/4.5/utilities/colors/) using CSS `filter` and we also added a `light` and `dark` shades for of each colors (except `color-light`, `color-dark` since there's no need), they both use a 6% lighter/darker shades (you can override the shade with `$color-lighten-percentage` and the same for darken). These colors can be used with the `color-X` (for example `color-primary`), also note that the primary color will follow your `$primary-color` that you might have override (it could also be different in each styling theme, shown below is the Salesforce theme colors). If you find that the colors are not exactly the colors you're looking for, we've also took some colors taken from [UiKit](https://getuikit.com/) and tagged them as `color-alt-X`.
+To help with all of this, we added a few icon colors (basically took the same colors used by Bootstrap [here](https://getbootstrap.com/docs/4.5/utilities/colors/) using CSS `filter` and we also added a `light` and `dark` shades for of each colors (except `color-light`, `color-dark` since there's no need), they both use a 6% lighter/darker shades (you can override the shade with `$color-lighten-percentage` and the same for darken). These colors can be used with the `color-X` (for example `color-primary`), also note that the primary color will follow your `$slick-primary-color` that you might have override (it could also be different in each styling theme, shown below is the Salesforce theme colors). If you find that the colors are not exactly the colors you're looking for, we've also took some colors taken from [UiKit](https://getuikit.com/) and tagged them as `color-alt-X`.
 
 **NOTE:** You can use these colors on Icon and/or Text **but** remember that we're using CSS `filter` here which is very different compare to using regular CSS `color` or `background-color`.
  
@@ -131,7 +133,7 @@ To help with all of this, we added a few icon colors (basically took the same co
 
 ```scss
 // SASS colors 
-$color-primary: $primary-color;
+$color-primary: $slick-primary-color;
 $color-secondary: #6c757d;
 $color-success: #28a745;
 $color-danger: #dc3545;
