@@ -1,3 +1,5 @@
+##### updated to version 1.x
+
 #### index
 - [Using built-in Themes](/ghiscoding/slickgrid-universal/wiki/Styling#using-built-in-themes)
 - [Using CSS Variables (CSS hooks in LWC)](/ghiscoding/slickgrid-universal/wiki/Styling#using-css-variables-instead-of-sass)
