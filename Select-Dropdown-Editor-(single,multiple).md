@@ -139,7 +139,7 @@ By default HTML is not rendered and the `label` will simply show HTML as text. B
 
 **NOTE:** this is currently only used by the Editors that have a `collection` which are the `MultipleSelect` & `SingleSelect` Editors.
 
-```javascript
+```typescript
 this.columnDefinitions = [
   {
     id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
@@ -149,6 +149,25 @@ this.columnDefinitions = [
       // display checkmark icon when True
       enableRenderHtml: true,
       collection: [{ value: '', label: '' }, { value: true, label: 'True', labelPrefix: `<i class="fa fa-check"></i> ` }, { value: false, label: 'False' }],
+      model: Editors.singleSelect
+    }
+  }
+];
+```
+
+### Collection Watch
+Sometime you wish that whenever you change your filter collection, you'd like the filter to be updated, it won't do that by default but you could use `enableCollectionWatch` for that purpose to add collection observers and re-render the Filter DOM element whenever the collection changes. Also note that using `collectionAsync` will automatically watch for changes, so there's no need to enable this flag for that particular use case.
+
+```typescript
+this.columnDefinitions = [
+  {
+    id: 'effort-driven', name: 'Effort Driven', field: 'effortDriven',
+    formatter: Formatters.checkmark,
+    type: FieldType.boolean,
+    editor: {
+      // watch for any changes in the collection and re-render when that happens
+      enableCollectionWatch: true,
+      collection: [{ value: '', label: '' }, { value: true, label: 'True' }, { value: false, label: 'False' }],
       model: Editors.singleSelect
     }
   }
