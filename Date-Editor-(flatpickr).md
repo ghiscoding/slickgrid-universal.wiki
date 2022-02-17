@@ -12,7 +12,7 @@ The Date Editor is provided through an external library named [Flatpickr](https:
 ### Editor Options
 You can use any of the Flatpickr [options](https://flatpickr.js.org/options/) by adding them to `editorOptions` as shown below.
 
-#### [LongTextEditorOption](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/longTextEditorOption.interface.ts) Interface.
+#### [FlatpickrOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/flatpickrOption.interface.ts) Interface.
 
 ```ts
 initializeGrid() {
