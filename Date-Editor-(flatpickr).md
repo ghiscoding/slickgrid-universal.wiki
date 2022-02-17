@@ -1,6 +1,6 @@
 ##### index
-- [Editor Options](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea)#editor-options) 
-- [Custom Validator](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea)#custom-validator) 
+- [Editor Options](/ghiscoding/slickgrid-universal/wiki/Date-Editor-(flatpickr)#editor-options) 
+- [Custom Validator](/ghiscoding/slickgrid-universal/wiki/Date-Editor-(flatpickr)#custom-validator) 
 - See the [Editors - Wiki](/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
 ### Information
