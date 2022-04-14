@@ -299,7 +299,7 @@ The `onSave` callback function is optional and is very useful whenever you have 
 2. `selection`: selected rows (commonly used with Mass Update/Mass Selection)
 3. `dataContext`: item data context object (commonly used with Create/Clone/Edit)
 
-**Note:** the `onSave` must return a `boolean` or a `Promise<boolean>` and after a `true` boolean will it apply the changes to the data in the grid. If it returns `false` then it assumes that an error occurred and will not apply the changes in the grid.
+**Note:** the `onSave` must return a `boolean` or a `Promise<boolean>` and if the returned result is `true` it will apply the changes to the data in the grid. However if it returns `false` then it assumes that an error occurred and no changes be applied in the grid.
 
 You can return a synchronous or asynchronous function (typically the latter), we can take the example below when creating an item
 
