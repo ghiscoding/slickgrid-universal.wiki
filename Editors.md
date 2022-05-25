@@ -286,6 +286,24 @@ This can be answered by searching on Stack Overflow Stack Overflow and this is t
         }
         return false;
   }
+
+  checkItemIsEditable(dataContext, columnDef, grid) {
+    const gridOptions = grid?.getOptions();
+    const hasEditor = columnDef.editor;
+    const isGridEditable = gridOptions.editable;
+    let isEditable = (isGridEditable && hasEditor);
+
+    if (dataContext && columnDef && gridOptions && gridOptions.editable) {
+      switch (columnDef.id) {
+        case 'finish':
+          isEditable = !!dataContext?.completed;
+          break;
+       // ... some other cases
+      }
+    }
+  }
+  return isEditable;
+}
 ```
 
 #### SalesForce (ES6)
