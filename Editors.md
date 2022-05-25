@@ -301,9 +301,9 @@ This can be answered by searching on Stack Overflow Stack Overflow and this is t
        // ... some other cases
       }
     }
+  
+    return isEditable;
   }
-  return isEditable;
-}
 ```
 
 #### SalesForce (ES6)
