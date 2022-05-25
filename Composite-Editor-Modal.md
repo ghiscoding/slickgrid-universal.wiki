@@ -17,6 +17,7 @@
   - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
   - [Dynamically Change `editorOptions`](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
   - [Dynamically Update Select Editor Collection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
+- [Disabling Form Inputs (readonly)](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#disabling-form-inputs-readonly)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
@@ -581,7 +582,7 @@ export class GridExample {
 ```
 
 ### Disabling Form Inputs (readonly)
-Disabling field(s) is done through the exact same wayt that you would do it in the grid, which is through the `onBeforeEditCell` SlickGrid event and you can find more in depth info at this other [Wiki - Disabling specific cell edit](https://github.com/ghiscoding/slickgrid-universal/wiki/Editors#disabling-specific-cell-edit)
+Disabling field(s) is done through the exact same way that you would do it in the grid, which is through the `onBeforeEditCell` SlickGrid event and you can find more in depth info at this other [Wiki - Disabling specific cell edit](/ghiscoding/slickgrid-universal/wiki/Editors#disabling-specific-cell-edit)
 
 ```ts
 handleOnBeforeEditCell(event) {
