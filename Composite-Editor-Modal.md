@@ -1,19 +1,20 @@
 ##### index
 - Composite Editor Modal Window Actions/Types
-  - [Create Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#create-new-item)
-  - [Edit Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#edit-item)
-  - [Clone Item](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#clone-item)
-  - [Mass Update](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-update)
-  - [Mass Selection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#mass-selection) _(similar to Mass Update but apply changes only to selected rows)_
+  - [Create Item](#create-new-item)
+  - [Edit Item](#edit-item)
+  - [Clone Item](#clone-item)
+  - [Mass Update](#mass-update)
+  - [Mass Selection](#mass-selection) _(similar to Mass Update but apply changes only to selected rows)_
 - Modal Options
-  - [Customize Text Labels](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#customize-text-labels)
-  - [UI Options & Responsive Design](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#ui-options--responsive-design)
+  - [Customize Text Labels](#customize-text-labels)
+  - [UI Options & Responsive Design](#ui-options--responsive-design)
 - Callback Functions
   - [onBeforeOpen](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onBeforeOpen) - allows the user to optionally execute something before opening the modal
   - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
   - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
   - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a Backend Service API
 - Dynamic Events/Methods
+- [How to Skip a Mass Change](#how-to-skip-a-mass-change)
   - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
   - [Dynamically Change `editorOptions`](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
   - [Dynamically Update Select Editor Collection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
