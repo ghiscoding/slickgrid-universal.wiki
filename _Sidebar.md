@@ -33,6 +33,7 @@
 * Grid Functionalities
     * [Auto-Resize / Resizer Service](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize)
     * [Resize by Cell Content](/ghiscoding/slickgrid-universal/wiki/Resize-by-Cell-Content)
+    * [Column Picker](/ghiscoding/slickgrid-universal/wiki/Column-Picker)
     * [Composite Editor Modal](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal)
     * [Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin))
     * [Context Menu](/ghiscoding/slickgrid-universal/wiki/Context-Menu)
