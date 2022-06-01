@@ -351,6 +351,37 @@ When adding a backend API to the `onSave` you can (and should) wrap your code in
 
 ![image](https://user-images.githubusercontent.com/643976/106039582-477b4d00-60a7-11eb-88e1-269790a77852.png)
 
+## How to Skip a Mass Change
+### Mass Change (Mass-Update / Mass-Selection) - Skipping according to certain condition(s)
+The use case would be to skip a change, in silent without any errors shown, if another column or property has value(s) that do not match our condition expectaation. A possible use case could be found under [Example 12](https://github.com/ghiscoding/slickgrid-universal/blob/eb1d5069e10b8b2cb2f14ac964f2c6e2b8f006a9/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts#L949-L956), the use case that we could do is the following: "Do not apply a mass change on the 'Duration' column that is below 5 days if its 'Complexity' column is set to 'Complex' or 'Very Complex'", the code do this use case is shown below. Also note that the 3rd argument of `onSave` (in our case `dataContextOrUpdatedDatasetPreview`) will have the updated dataset but without the change(s) that got skipped
+
+```ts
+this.compositeEditorInstance.openDetails({
+  headerTitle: 'My Modal',
+  modalType,
+
+  // you can validate each row item dataContext before applying a Mass Update/Selection changes 
+  // via this validation callback (returning false would skip the change)
+  validateMassUpdateChange: (fieldName, dataContext, formValues) => {
+    const levelComplex = this.complexityLevelList.find(level => level.label === 'Complex');
+    if (fieldName === 'duration' && (dataContext.complexity === levelComplex?.value || formValues.complexity === levelComplex?.value) && formValues.duration < 5) {
+      // below expectation (it's "Complex" and it doesn't have at least 5 days of work (duration))
+      return false;
+    }
+    return true; //expectation met, apply the mass change
+  },
+  
+  // you can optionally provide an async callback method when dealing with a backend server
+  onSave: (formValues, selection, dataContextOrUpdatedDatasetPreview) => {
+     // simulate a backend server call which returns true (successful) after 30sec
+     return new Promise(resolve => setTimeout(() => resolve(true), 500));
+  }
+});
+```
+With that same use case, let say that we try changing the first 4 rows with a "Duration" of 4 days, it will apply the changes to all the rows except the first row where the change is skipped because its complexity is set to "Complex" and we don't want a duration to be below 5 days for our use case.
+
+![image](https://user-images.githubusercontent.com/643976/171494716-60d32059-c212-4b13-b90d-1342d0999e38.png)
+
 ## Customize Text Labels
 You can customize many of the text labels used in the modal window, they are all regrouped under the `labels` options
 
