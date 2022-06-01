@@ -57,11 +57,35 @@ this.gridOptions = {
    }
 };
 ```
-#### Callback Hooks
-There are 3 callback hooks which are accessible in the Grid Options
-- `onGridMenuBeforeShow`
-- `onGridMenuCommand`
-- `onGridMenuClose`
+#### Events
+There are multiple events/callback hooks which are accessible from the Grid Options
+- `onBeforeMenuShow`
+- `onAfterMenuShow`
+- `onMenuClose`
+- `onColumnsChanged`
+- `onCommand`
+
+```ts
+gridMenu: {
+  // commandItems: [
+  //   { command: 'help', title: 'Help', positionOrder: 70, action: (e, args) => console.log(args) },
+  //   { command: '', divider: true, positionOrder: 72 },
+  //   { command: 'hello', title: 'Hello', positionOrder: 69, action: (e, args) => alert('Hello World'), cssClass: 'red', tooltip: 'Hello World', iconCssClass: 'mdi mdi-close' },
+  // ],
+  // menuUsabilityOverride: () => false,
+  onBeforeMenuShow: () => {
+    console.log('onGridMenuBeforeMenuShow');
+    // return false; // returning false would prevent the grid menu from opening
+  },
+  onAfterMenuShow: () => console.log('onGridMenuAfterMenuShow'),
+  onColumnsChanged: (_e, args) => console.log('onGridMenuColumnsChanged', args),
+  onCommand: (e, args) => {
+    // e.preventDefault(); // preventing default event would keep the menu open after the execution
+    console.log('onGridMenuCommand', args.command);
+  },
+  onMenuClose: (e, args) => console.log('onGridMenuMenuClose - visible columns count', args.visibleColumns.length),
+},
+```
 
 For more info on all the available properties of the custom commands, you can read refer to the doc written in the Grid Menu [implementation](https://github.com/6pac/SlickGrid/blob/master/controls/slick.gridmenu.js) itself.
 
