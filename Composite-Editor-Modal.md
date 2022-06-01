@@ -9,16 +9,16 @@
   - [Customize Text Labels](#customize-text-labels)
   - [UI Options & Responsive Design](#ui-options--responsive-design)
 - Callback Functions
-  - [onBeforeOpen](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onBeforeOpen) - allows the user to optionally execute something before opening the modal
-  - [onClose](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
-  - [onError](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
-  - [onSave](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#onsave) - typically used with a Backend Service API
-- Dynamic Events/Methods
+  - [onBeforeOpen](#onBeforeOpen) - allows the user to optionally execute something before opening the modal
+  - [onClose](#onclose) - allows to warn/confirm with the user when leaving the form with unsaved data
+  - [onError](#onerror) - allows you to customize what to do when the modal throws an error (show an alert or toast notification)
+  - [onSave](#onsave) - typically used with a Backend Service API
 - [How to Skip a Mass Change](#how-to-skip-a-mass-change)
-  - [Dynamically Change a Form Input](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
-  - [Dynamically Change `editorOptions`](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
-  - [Dynamically Update Select Editor Collection](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#dynamically-update-select-editor-collection)
-- [Disabling Form Inputs (readonly)](/ghiscoding/slickgrid-universal/wiki/Composite-Editor-Modal#disabling-form-inputs-readonly)
+- Dynamic Events/Methods
+  - [Dynamically Change a Form Input](#dynamically-change-form-input) - for example when 1 input value affect 1 or more other input(s).
+  - [Dynamically Change `editorOptions`](#dynamically-change-editor-options-like-mindate-on-a-date-picker) - for example, date picker `minDate` based on other field values
+  - [Dynamically Update Select Editor Collection](#dynamically-update-select-editor-collection)
+- [Disabling Form Inputs (readonly)](#disabling-form-inputs-readonly)
 
 ### Demo
 [Demo](https://ghiscoding.github.io/slickgrid-universal/#/example12) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
