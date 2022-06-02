@@ -22,13 +22,17 @@ Example:
 - Number type
   - `>100` => bigger than 100
   - `<>100` => not include number 100
+  - `15..44` => between 15 and 44 (you can also provide option `rangeInclusive` or `rangeExclusive`, inclusive is default)
 - Date types
   - `>=2001-01-01` => bigger or equal than date `2001-01-01`
   - `<02/28/17` => smaller than date `02/28/17`
+  - `2001-01-01..2002-02-22` => between 2001-01-01 and 2002-02-22 (you can also provide option `rangeInclusive` or `rangeExclusive`, inclusive is default)
 - String type
   - `<>John` (not include the sub-string `John`)
   - `John*` => starts with the sub-string `John`
   - `*Doe` => ends with the sub-string `Doe`
+  - `ab..ef` => anything between "af" and "ef" (you can also provide option `rangeInclusive` or `rangeExclusive`, inclusive is default)
+    - refer to ASCII table, it is however case insensitive
 
 
 #### Note
