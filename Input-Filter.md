@@ -17,7 +17,7 @@ Input filter is the default filter when enabling filters.
 [Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example02) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
 
 ### UI Usage
-All column types support the following operators: (`>`, `>=`, `<`, `<=`, `<>`, `!=`, `=`, `==`, `*`)
+All column types support the following operators: (`>`, `>=`, `<`, `<=`, `<>`, `!=`, `=`, `==`, `*`), range filters can also have 1 of these options (`rangeInclusive` or `rangeExclusive`, the inclusive is default)
 Example:
 - Number type
   - `>100` => bigger than 100
@@ -26,12 +26,12 @@ Example:
 - Date types
   - `>=2001-01-01` => bigger or equal than date `2001-01-01`
   - `<02/28/17` => smaller than date `02/28/17`
-  - `2001-01-01..2002-02-22` => between 2001-01-01 and 2002-02-22 (you can also provide option `rangeInclusive` or `rangeExclusive`, inclusive is default)
+  - `2001-01-01..2002-02-22` => between 2001-01-01 and 2002-02-22
 - String type
   - `<>John` (not include the sub-string `John`)
   - `John*` => starts with the sub-string `John`
   - `*Doe` => ends with the sub-string `Doe`
-  - `ab..ef` => anything between "af" and "ef" (you can also provide option `rangeInclusive` or `rangeExclusive`, inclusive is default)
+  - `ab..ef` => anything between "af" and "ef"
     - refer to ASCII table, it is however case insensitive
 
 
