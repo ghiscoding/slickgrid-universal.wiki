@@ -25,11 +25,13 @@ So basically, the idea is to save the `Grid State` in Local Storage (or DB) befo
 You can get the `Grid State` at any point in time. However if you wish to save the grid state before leaving the page and store that in Local Storage, then the best way is to use the `detached()` of your ViewModel.
 
 ##### View
+
 ```html
 <div class="grid1"></div>
 ```
 
 ##### ViewModel
+
 ```ts
 export class GridExample {
   sgb;
