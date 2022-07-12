@@ -38,7 +38,7 @@ export class GridExample {
 
   attached() {
     const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid1`);
+    const gridContainerElm = document.querySelector<HTMLDivElement>('.grid1');
     this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, dataset);
   }
 
@@ -107,7 +107,7 @@ export class GridExample {
 
   attached() {
     const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid1`);
+    const gridContainerElm = document.querySelector<HTMLDivElement>('.grid1');
     this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, dataset);
   }
 
@@ -162,7 +162,7 @@ export class GridExample {
 
   attached() {
     const dataset = this.initializeGrid();
-    const gridContainerElm = document.querySelector<HTMLDivElement>(`.grid1`);
+    const gridContainerElm = document.querySelector<HTMLDivElement>('.grid1');
     gridContainerElm.addEventListener('ongridstatechanged', this.handleOnGridStateChanged.bind(this));
     this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, dataset);
   }
