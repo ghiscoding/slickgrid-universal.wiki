@@ -93,14 +93,14 @@ export interface GridState {
 #### Example
 For example, we can set `presets` on a grid like so:
 
-**ViewModel**
-```ts
 ##### View
+
 ```html
 <div class="grid1"></div>
 ```
 
 ##### ViewModel
+
 ```ts
 export class GridExample {
   sgb;
