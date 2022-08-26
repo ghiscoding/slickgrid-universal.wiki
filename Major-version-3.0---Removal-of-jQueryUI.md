@@ -1,13 +1,14 @@
+### Migration to 3.x
 Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/), you can still use jQueryUI if you want but it is now totally optional
 
-### Why replacing [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
-In short, we required jQueryUI even for basic Slick Grids but the fact is that the only thing we really needed was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering and jQueryUI at 250Kb + 31Kb (JS+CSS, `min.js|css`) it's a rather large download to simply have column reordering. You might say, wait a minute we also use jQueryUI Date Picker, Slider, Autocomplete & Draggable... that is true **but only** when you decide to add `Slick.Editors`, so at the end we ended up downloading the entire jQueryUI only to get its Sortable feature!?!
+### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
+Prior to this new version, we required jQueryUI be installed even for basic SlickGrid but the fact is that the only thing we really needed was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering and jQueryUI at 250Kb + 31Kb (JS+CSS, `min.js|css`) so you can imagine that it's a rather large download to simply have column reordering. You might say, wait a minute we also use jQueryUI Date Picker, Slider, Autocomplete & Draggable... that is true **but only** when you choose to add `Slick.Editors`, so at the end we ended up downloading the entire jQueryUI only to get its Sortable feature!?! Yeah not great hence we worked on removing jQueryUI.
 
-#### Summary - Cons
+#### jQueryUI - Cons
 - jQueryUI is old, barely supported and rather large 
    - jQueryUI doesn't support Touch very well (mobile devices)
-   - jQueryUI is rather large at 250+31Kb (min.zip) while SortableJS is 44Kb (`min.js|css`)
-#### Summary - Pros
+   - jQueryUI is rather large at 250+31Kb (`min.js|css`) while SortableJS is 44Kb
+#### SortableJS - Pros
 - SortableJS is 
   - much smaller 44Kb (`min.js`)
   - supports Touch (mobile)
@@ -21,7 +22,7 @@ Below are alternative 3rd party libs that you can use to replace some of jQueryU
 | jQueryUI (250+31Kb) | SortableJS (44Kb) |
 | UI Date Picker | [Flatpickr](https://flatpickr.js.org/) (JS+CSS, 49Kb+15Kb) |
 | UI Slider | PureJS (less than 10 lines of code) |
-| UI Autocomplete | [Kradeen Autocomplete](https://github.com/kraaden/autocomplete) (JS+CSS, 5Kb+1Kb) |
+| UI Autocomplete | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) (JS+CSS, 5Kb+1Kb) |
 
 If we calculate all alternatives sizes grouped together, we get to a total size of 114Kb which is still a lot smaller than jQueryUI at 281Kb and all these libs do work better with touch devices. 
 
