@@ -25,7 +25,7 @@ Below are alternative 3rd party libs which you can use to replace some of jQuery
 | UI Slider | PureJS (less than 10 lines of code) |
 | UI Autocomplete | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) (JS+CSS, 5Kb+1Kb) |
 
-If we calculate the total of all alternative file sizes, we get to a total size of 114Kb which is still a lot smaller than jQueryUI at 281Kb and all these libs do work a lot better with touch devices which is a bonus. 
+If we calculate the total of all alternative file sizes, we get to a total size of 114Kb which is still a lot smaller than jQueryUI at 281Kb and all these libs do work a lot better with touch devices which is a bonus. For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://github.com/ghiscoding/slickgrid-universal) which uses them all.
 
 ### What about jQuery?
 So now you might think, great jQueryUI is no longer required then when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, and even if we don't tackle this, we still think keeping jQuery at 88Kb is still an improvement over the combo of jQuery + jQueryUI at 338Kb and even with all proposed alternatives it would be a total of 202Kb which is again much smaller than 338Kb.
