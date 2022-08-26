@@ -14,9 +14,10 @@ Prior to this new version, we required jQueryUI be installed even for basic Slic
   - much smaller 44Kb (`min.js`)
   - touch friendly (mobile)
   - much smoother UX and better performance
+  - written in pure JS
 
 #### Library Changes & Alternatives
-Below are alternative 3rd party libs which you can use to replace some of jQueryUI features, note that these are just suggestions. The sizes shown below are all minified versions (`min.[js|css]`)
+Below are alternative 3rd party libs (all pure JS) which you can use to replace some of jQueryUI features, note that these are just suggestions. The sizes shown below are all minified versions (`min.[js|css]`)
 
 | prior | after |
 |-------|-------|
