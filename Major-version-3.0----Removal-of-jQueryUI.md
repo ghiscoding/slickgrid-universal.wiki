@@ -8,23 +8,24 @@ Prior to this new version, we required jQueryUI be installed even for basic Slic
 - jQueryUI is 
   - old, barely supported and rather large 
   - it doesn't support Touch very well (mobile devices)
-  - it is rather large at 250 + 31Kb (`min.[js|css]`) while SortableJS is 44Kb
+  - it is rather large at 250 + 31Kb
 #### SortableJS - Pros
 - SortableJS is 
-  - much smaller 44Kb (`min.js`)
+  - much smaller at 44Kb (`min.js`)
   - touch friendly (mobile)
   - much smoother UX and better performance
-  - written in pure JS
+  - written in pure JS without any dependencies
 
 #### Library Changes & Alternatives
-Below are alternative 3rd party libs (all pure JS) which you can use to replace some of jQueryUI features, note that these are just suggestions. The sizes shown below are all minified versions (`min.[js|css]`)
+Below are alternative 3rd party libs (all pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are just suggestions. The sizes shown below are all minified versions (`min.[js|css]`)
 
-| prior | after |
-|-------|-------|
-| jQueryUI (250+31Kb) | SortableJS (44Kb) |
-| UI Date Picker | [Flatpickr](https://flatpickr.js.org/) (JS+CSS, 49Kb+15Kb) |
-| UI Slider | PureJS (less than 10 lines of code) |
-| UI Autocomplete | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) (JS+CSS, 5Kb+1Kb) |
+| prior | size | after | size |
+|-------|-------|-------|-------|
+| jQueryUI | 250+31Kb | SortableJS | 44Kb |
+|  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) |
+|  .. UI Slider | | PureJS | < 10 lines of code |
+| .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) |
+| Total | **281Kb** | | **114Kb** |
 
 If we calculate the total of all alternative file sizes, we get to a total size of 114Kb which is still a lot smaller than jQueryUI at 281Kb and all these libs do work a lot better with touch devices which is a bonus. For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://github.com/ghiscoding/slickgrid-universal) which uses them all.
 
