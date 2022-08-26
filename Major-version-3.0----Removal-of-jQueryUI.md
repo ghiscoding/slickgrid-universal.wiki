@@ -1,4 +1,4 @@
-### Migration to 3.x
+### Migration to SlickGrid 3.x
 Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/), you can still use jQueryUI if you want but it is now totally optional
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
