@@ -31,3 +31,43 @@ If we calculate the total of all alternative file sizes, we get to a total size 
 
 ### What about jQuery?
 So now you might think, great jQueryUI is no longer required then when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, and even if we don't tackle this, we still think keeping jQuery at 88Kb is still an improvement over the combo of jQuery + jQueryUI at 338Kb and even with all proposed alternatives it would be a total of 202Kb which is again much smaller than 338Kb.
+
+--- 
+
+## Migration
+
+#### Replace CSS Styling 
+```diff
+- <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
+
+<!-- optional unicode icons -->
++ <link rel="stylesheet" href="examples-unicode-icons.css" type="text/css"/>
+...
+```
+
+#### Replace Scripts
+```diff
+- <script src="../lib/jquery-ui.min.js"></script>
+- <script src="../lib/jquery.event.drag-2.3.0.js"></script>
++ <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
+```
+
+#### Convert jQueryUI Slider to pureJS
+```diff
+- <div style="width:100px;display:inline-block;" id="pcSlider"></div>
++ <input style="width:100px;display:inline-block;" id="pcSlider" type="range" min="1" max="100" value="1">
+
+- $("#pcSlider,#pcSlider2").slider({
+-    "range": "min",
+-    "slide": function (event, ui) {
++ var slider = document.getElementById("pcSlider");
++ var sliderCallback = function() {
+      // ...
+-      if (percentCompleteThreshold != ui.value) {
+-        percentCompleteThreshold = ui.value;
++      if (percentCompleteThreshold != this.value) {
++        percentCompleteThreshold = this.value;
+      }
+    }
+  });
+```
