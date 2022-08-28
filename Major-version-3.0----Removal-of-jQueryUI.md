@@ -1,4 +1,4 @@
-### Major Version
+### Major Change
 Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). Note that you can still use jQueryUI if you want but it is now totally optional, however SortableJS is now a new required dependency.
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
