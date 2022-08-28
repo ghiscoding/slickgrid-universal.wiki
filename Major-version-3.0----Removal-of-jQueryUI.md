@@ -17,21 +17,22 @@ Prior to this new version, we required jQueryUI be installed even for basic Slic
   - written in pure JS without any dependencies
 
 #### Library Changes & Alternatives
-Below are alternative 3rd party libs (all pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are just suggestions. The sizes shown below are all minified versions (`min.[js|css]`)
+
+When creating basic grids, the drop in size is huge since we no longer require the lib `jquery.event.drop-2.3.0` to be loaded (which was only used for column resize), instead we replaced it with our own `Slick.Resizeable` a tiny 100x lines of code included in `slick.core.js` which also works with touch, this allowed us to drop another 10Kb when creating a basic grid. However please note that `jquery.event.drop-2.3.0` is still required when using Cell/Row Selections.
 
 ##### Basic Grid
-
-When creating basic grids, the lib `jquery.event.drop-2.3.0` is no longer required (which was only used for column resize), we replaced it with our own `Slick.Resizeable` tiny 100x lines of code (included in `slick.core.js`), which allows us to drop another 10Kb when creating a basic grid. However please note that `jquery.event.drop-2.3.0` is still required when using Cell/Row Selections.
-
-| prior | size | after | size |
+Creating basic grids is where we get the biggest file size difference as you can see below (section on the right)
+| before | size | after | size |
 |-------|-------|-------|-------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
 | jquery.event.drop-2.3.0 | 10Kb | not required | 0Kb |
-| Total | **281Kb** | | **44Kb** |
+| Total | **291Kb** | | **44Kb** |
 
 ##### Grid with Editors
 
-| prior | size | after | size |
+When creating grids with Editors, we provide suggestions of alternative 3rd party libs (all written in pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are just suggestions and you can choose anything else. The sizes shown below are all minified versions (`min.[js|css]`)
+
+| before | size | after | size |
 |-------|-------|-------|-------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
 |  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) |
