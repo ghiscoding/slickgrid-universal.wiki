@@ -8,7 +8,7 @@ Prior to this new version, we required jQueryUI be installed even for basic Slic
 - jQueryUI is 
   - old, barely supported and rather large 
   - it doesn't support Touch very well (mobile devices)
-  - it is rather large at 250 + 31Kb
+  - it is rather large at 250Kb (.js) + 31Kb (.css)
 #### SortableJS - Pros
 - SortableJS is 
   - much smaller at 44Kb (`min.js`)
