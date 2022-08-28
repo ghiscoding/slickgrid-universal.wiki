@@ -25,7 +25,7 @@ Creating basic grids is where we get the biggest file size difference as you can
 | before | size | after | size |
 |-------|-------|-------|-------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
-| jquery.event.drop-2.3.0 | 10Kb | not required | 0Kb |
+| jquery.event.drop-2.3.0 | 10Kb | optional | 0Kb |
 | Total | **291Kb** | | **44Kb** |
 
 ##### Grid with Editors
@@ -35,10 +35,11 @@ When creating grids with Editors, we provide suggestions of alternative 3rd part
 | before | size | after | size |
 |-------|-------|-------|-------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
+| jquery.event.drop-2.3.0 | 10Kb | optional | 0Kb |
 |  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) |
 |  .. UI Slider | | PureJS | < 10 lines of code |
 | .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) |
-| Total | **281Kb** | | **114Kb** |
+| Total | **291Kb** | | **114Kb** |
 
 If we calculate the total of all alternative file sizes, we get to a total size of 114Kb which is still a lot smaller than jQueryUI at 281Kb and all these libs do work a lot better with touch devices which is a bonus. For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://github.com/ghiscoding/slickgrid-universal) which uses them all.
 
