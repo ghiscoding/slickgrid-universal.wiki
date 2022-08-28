@@ -19,6 +19,18 @@ Prior to this new version, we required jQueryUI be installed even for basic Slic
 #### Library Changes & Alternatives
 Below are alternative 3rd party libs (all pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are just suggestions. The sizes shown below are all minified versions (`min.[js|css]`)
 
+##### Basic Grid
+
+When creating basic grids, the lib `jquery.event.drop-2.3.0` is no longer required (which was only used for column resize), we replaced it with our own `Slick.Resizeable` tiny 100x lines of code (included in `slick.core.js`), which allows us to drop another 10Kb when creating a basic grid. However please note that `jquery.event.drop-2.3.0` is still required when using Cell/Row Selections.
+
+| prior | size | after | size |
+|-------|-------|-------|-------|
+| jQueryUI | 250+31Kb | SortableJS | 44Kb |
+| jquery.event.drop-2.3.0 | 10Kb | not required | 0Kb |
+| Total | **281Kb** | | **44Kb** |
+
+##### Grid with Editors
+
 | prior | size | after | size |
 |-------|-------|-------|-------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
