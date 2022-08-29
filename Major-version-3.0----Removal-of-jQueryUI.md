@@ -85,3 +85,15 @@ So now you might think, great jQueryUI is no longer required then when will jQue
     }
   });
 ```
+
+```html
+- <script src="../lib/jquery-ui.min.js"></script>
+- <script src="../lib/jquery.event.drag-2.3.0.js"></script>
++ <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
++ <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
+<script>
+var columns = [
+-  {id: "start", name: "Start", field: "start", minWidth: 60, editor: Slick.Editors.Date, sortable: true},
++  {id: "start", name: "Start", field: "start", minWidth: 60, editor: Slick.Editors.Flatpickr, sortable: true},
+]
+</script>
