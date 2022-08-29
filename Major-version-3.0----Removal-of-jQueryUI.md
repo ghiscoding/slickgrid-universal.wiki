@@ -50,7 +50,7 @@ So now you might think, great jQueryUI is no longer required then when will jQue
 
 ## Migration
 
-#### Replace CSS Styling 
+#### Replace CSS Styling - simple unicode icons instead of jQueryUI icons
 ```diff
 - <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
 
