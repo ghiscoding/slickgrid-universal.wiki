@@ -86,7 +86,12 @@ So now you might think, great jQueryUI is no longer required then when will jQue
   });
 ```
 
-```html
+#### Alternative lib Editors (ie, [Flatpickr](https://flatpickr.js.org/examples/))
+```diff
+<head>
+- <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
++ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
 - <script src="../lib/jquery-ui.min.js"></script>
 - <script src="../lib/jquery.event.drag-2.3.0.js"></script>
 + <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
@@ -97,3 +102,4 @@ var columns = [
 +  {id: "start", name: "Start", field: "start", minWidth: 60, editor: Slick.Editors.Flatpickr, sortable: true},
 ]
 </script>
+```
