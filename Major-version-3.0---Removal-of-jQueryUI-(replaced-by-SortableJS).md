@@ -32,13 +32,13 @@ Creating basic grids is where we get the biggest file size difference (646% smal
 
 When creating grids with Editors, below is a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose something else. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller).
 
-| before | size | after | size | 
-|-------|-------|-------|------|
-| jQueryUI | 250+31Kb | SortableJS | 44Kb |
-| jquery.event.drop-2.3.0 | 10Kb | slick.interactions.js (new) | 1Kb |
-|  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) |
-|  .. UI Slider | | PureJS | < 10 lines of code |
-| .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) |
+| before | size | after | size | demo |
+|-------|-------|-------|------|------|
+| jQueryUI | 250+31Kb | SortableJS | 44Kb | |
+| jquery.event.drop-2.3.0 | 10Kb | slick.interactions.js (new) | 1Kb | |
+|  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) | [online demo](https://6pac.github.io/SlickGrid/examples/example4-model.html) |
+|  .. UI Slider | | PureJS | < 10 lines of code | [online demo](https://6pac.github.io/SlickGrid/examples/example4-model.html) |
+| .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) | [see Slickgrid-Universal demo](https://ghiscoding.github.io/slickgrid-universal/#/example04) |
 | Total | **291Kb** | | **115Kb** |
 
 For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://github.com/ghiscoding/slickgrid-universal) which uses them all.
