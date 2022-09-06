@@ -21,7 +21,7 @@ Prior to this new version, we required jQueryUI to be installed, even for basic 
 The biggest drop is when creating basic grids since we replaced both jQueryUI & `jquery.event.drop-2.3.0` with these two SortableJS and `slick.interactions.js` file which itself is a tiny 200 lines of code (including comments). On top of the huge drop in size it now also works with touch.
 
 ##### Basic Grid
-Creating basic grids is where we get the biggest file size difference as you can see below (section on the right)
+Creating basic grids is where we get the biggest file size difference (646% smaller) as you can see below (section on the right)
 | before | size | after | size |
 |-------|-------|-------|-------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
@@ -30,10 +30,10 @@ Creating basic grids is where we get the biggest file size difference as you can
 
 ##### Grid with Editors
 
-When creating grids with Editors, below is a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose something else. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb).
+When creating grids with Editors, below is a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose something else. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller).
 
-| before | size | after | size 
-|-------|-------|-------|-------|
+| before | size | after | size | 
+|-------|-------|-------|------|
 | jQueryUI | 250+31Kb | SortableJS | 44Kb |
 | jquery.event.drop-2.3.0 | 10Kb | slick.interactions.js (new) | 1Kb |
 |  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) |
