@@ -106,7 +106,7 @@ var columns = [
 ]
 </script>
 ```
-#### Minified Versions
+#### Minified Versions available
 You can also use the new minified versions with source maps
 
 ```diff
