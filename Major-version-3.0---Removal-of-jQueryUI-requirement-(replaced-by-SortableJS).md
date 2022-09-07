@@ -1,5 +1,5 @@
 ### Major Change
-Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid since we just replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). To be clear, you can still use jQueryUI if you wish to, the difference is that it is now totally optional, **however** SortableJS is now the new requirement as a dependency.
+Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid since we just replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). To be clear, you can still use jQueryUI if you wish to, the difference is that it is now totally optional, **however** SortableJS is now the new requirement as a dependency. We now also include minified version (with source maps) of all JS files, these versions will be included in the `dist/` folder.
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
 Prior to this new version, we required jQueryUI to be installed, even for basic grids, but the fact is that the only piece we needed from it was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required to download jQueryUI at 281Kb (js+css) just to get column reordering, it was a rather large request don't you think? To this, you might reply, wait a minute we also use jQueryUI Date Picker, Slider, Autocomplete & Draggable... indeed that could be true but only when you decide to add `Slick.Editors`. So at for a basic grid, the end we ended up downloading the entire jQueryUI just to get the Sortable feature, which is one of the reason to replace jQueryUI. Again, please note that you can still use jQueryUI, it just won't be required anymore by default (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
@@ -98,10 +98,19 @@ So now you might think, great jQueryUI is no longer required so when will jQuery
 + <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 + <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
 + <script src="../slick.interactions.js"></script>
+<script src="../slick.editors.js"></script>
 <script>
 var columns = [
 -  {id: "start", name: "Start", field: "start", minWidth: 60, editor: Slick.Editors.Date, sortable: true},
 +  {id: "start", name: "Start", field: "start", minWidth: 60, editor: Slick.Editors.Flatpickr, sortable: true},
 ]
 </script>
+```
+#### Minified Versions
+You can also use the new minified versions with source maps
+
+```diff
++ <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
++ <script src="../dist/slick.interactions.min.js"></script>
++ <script src="../dist/slick.editors.min.js"></script>
 ```
