@@ -30,7 +30,7 @@ Creating basic grids is where we get the biggest file size difference (646% smal
 
 ##### Grid with Editors
 
-When creating grids with Editors, below is a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose something else. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller).
+When creating grids with Editors, we can see below a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some or all of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose something else. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller). It is probably much smaller with GZip which we are not showing here.
 
 | before | size | after | size | demo |
 |-------|-------|-------|------|------|
