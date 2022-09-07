@@ -11,7 +11,7 @@ Prior to this new version, we required jQueryUI to be installed, even for basic 
   - it is rather large at 250Kb (.js) + 31Kb (.css)
 #### SortableJS - Pros
 - SortableJS is 
-  - much smaller at 44Kb (`min.js` without any css)
+  - much smaller at 44Kb (`min.js` no css needed)
   - touch friendly (mobile)
   - much smoother UX and better performance
   - written in pure JS without any dependencies
