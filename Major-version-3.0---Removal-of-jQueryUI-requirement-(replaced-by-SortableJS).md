@@ -45,7 +45,7 @@ When creating grids with Editors, you can see below a list of possible alternati
 | .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) | [see Slickgrid-Universal demo](https://ghiscoding.github.io/slickgrid-universal/#/example04) |
 | Total | **291Kb** | | **115Kb** |
 
-For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://github.com/ghiscoding/slickgrid-universal) which uses them all.
+For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://ghiscoding.github.io/slickgrid-universal/#/example04) which uses all these new alternatives.
 
 ### What about jQuery?
 So now you might think, great jQueryUI is no longer required so when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, but even if we don't tackle this, we still managed to lower our footprint size and improve user experience by adding libs and code that work a lot better with mobile touch devices.
