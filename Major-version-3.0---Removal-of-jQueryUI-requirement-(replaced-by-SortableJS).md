@@ -4,7 +4,7 @@ Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in Slick
 ##### List of main changes
 - replace [jQueryUI](https://jqueryui.com/) by [SortableJS](https://sortablejs.github.io/Sortable/)
 - replace `jquery.event.drag-2.3.0.js` by `slick.interactions.js` (new)
-   - it works for at least 90% of use cases, the 5-10% cases might be when you also need to use `jquery.event.drop-2.3.0.js` 
+   - it works for at least 90% of use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js` 
 - add minified dist folder
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
