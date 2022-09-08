@@ -1,9 +1,10 @@
 ### Major Change
-Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid since we just replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). To be clear, you can still use jQueryUI if you wish to, the difference is that it is now totally optional, **however** SortableJS is now the new requirement as a dependency. We now also include minified version (with source maps) of all JS files, these versions will be included in the `dist/` folder.
+Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in SlickGrid, we removed all associated code and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). To be clear, you can still use jQueryUI if you wish to (there are still a lot of Examples still using it), the difference is that it is now totally optional, **however** SortableJS is the new dependency requirement so be sure to install it. Also as a new feature, we now include minified versions (with source maps) of all JS files, these new files will be located in the `dist/` folder.
 
 ##### List of main changes
 - replace [jQueryUI](https://jqueryui.com/) by [SortableJS](https://sortablejs.github.io/Sortable/)
 - replace `jquery.event.drag-2.3.0.js` by `slick.interactions.js` (new)
+   - it works for at least 90% of use cases, the 5-10% cases might be when you also need to use `jquery.event.drop-2.3.0.js` 
 - add minified dist folder
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
@@ -49,7 +50,7 @@ When creating grids with Editors, we can see below a list of possible alternativ
 For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://github.com/ghiscoding/slickgrid-universal) which uses them all.
 
 ### What about jQuery?
-So now you might think, great jQueryUI is no longer required so when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, but even if we don't tackle this we still managed to lower our footprint size and improve user experience by adding libs and code that work a lot better with touch devices.
+So now you might think, great jQueryUI is no longer required so when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, but even if we don't tackle this, we still managed to lower our footprint size and improve user experience by adding libs and code that work a lot better with mobile touch devices.
 
 --- 
 
