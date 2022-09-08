@@ -10,21 +10,19 @@ Great news we are no longer requiring [jQueryUI](https://jqueryui.com/) in Slick
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
 Prior to this new version, we required jQueryUI to be installed, even for basic grids, but the fact is that the only piece we needed from it was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required to download jQueryUI at 281Kb (js+css) just to get column reordering, it was a rather large request don't you think? To this, you might reply, wait a minute we also use jQueryUI Date Picker, Slider, Autocomplete & Draggable... indeed that could be true but only when you decide to add `Slick.Editors`. So at for a basic grid, the end we ended up downloading the entire jQueryUI just to get the Sortable feature, which is one of the reason to replace jQueryUI. Again, please note that you can still use jQueryUI, it just won't be required anymore by default (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
 
-#### jQueryUI - Cons
-- jQueryUI is 
-  - old, barely supported and rather large 
-  - it doesn't support Touch very well (mobile devices)
-  - it is rather large at 250Kb (.js) + 31Kb (.css)
-#### SortableJS - Pros
-- SortableJS is 
-  - much smaller at 44Kb (`min.js` no css needed)
-  - touch friendly (mobile)
-  - much smoother UX and better performance
-  - written in pure JS without any dependencies
+#### jQueryUI Cons
+ - old, barely supported and rather large 
+ - it doesn't support Touch very well (mobile devices)
+ - it is rather large at 250Kb (.js) + 31Kb (.css)
+#### SortableJS Pros
+ - much smaller at 44Kb (`min.js` no css needed)
+ - touch friendly (mobile)
+ - much smoother UX and better performance
+ - written in pure JS without any dependencies
 
 #### Library Changes & Alternatives
 
-The biggest drop can be seen when creating a basic grids since we replaced both jQueryUI & `jquery.event.drop-2.3.0` with these two [SortableJS](https://sortablejs.github.io/Sortable/) and a new in-house `slick.interactions.js` file which itself is a tiny 200 lines of code that takes care of column resize and dragging. On top of the huge drop in size it now also works with touch and yes that includes dragging with touch as well.
+The biggest drop in size can be seen when creating basic grids since we replaced both jQueryUI & `jquery.event.drop-2.3.0` with these two [SortableJS](https://sortablejs.github.io/Sortable/) and a new in-house `slick.interactions.js` file which itself is a tiny 200 lines of code that takes care of column resize and dragging. On top of the huge drop in size it now also works with touch and yes cell/row selection also works with touch.
 
 ##### Basic Grid
 Creating basic grids is where we get the biggest file size difference (646% smaller) as you can see below (section on the right)
@@ -36,7 +34,7 @@ Creating basic grids is where we get the biggest file size difference (646% smal
 
 ##### Grid with Editors
 
-When creating grids with Editors, we can see below a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some or all of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose something else. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller). It is probably much smaller with GZip which we are not showing here.
+When creating grids with Editors, you can see below a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some or all of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose anything else or keep using jQueryUI. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller). It is probably much smaller with GZip which we are not showing here.
 
 | before | size | after | size | demo |
 |-------|-------|-------|------|------|
