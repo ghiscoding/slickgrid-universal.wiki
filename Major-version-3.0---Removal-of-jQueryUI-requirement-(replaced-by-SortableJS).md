@@ -22,11 +22,11 @@ Prior to this new version, we required jQueryUI to be installed, even for basic 
 
 #### Library Changes & Alternatives
 
-The biggest drop in size can be seen when creating basic grids since we replaced both jQueryUI & `jquery.event.drop-2.3.0` with these two [SortableJS](https://sortablejs.github.io/Sortable/) and a new in-house `slick.interactions.js` file which itself is a tiny 200 lines of code that takes care of column resize and dragging. On top of the huge drop in size it now also works with touch and yes cell/row selection also works with touch.
+The biggest drop in size can be seen when creating a basic grid since we replaced both jQueryUI & `jquery.event.drop-2.3.0` with [SortableJS](https://sortablejs.github.io/Sortable/) and `slick.interactions.js` which itself is a tiny 200 lines of code that takes care of column resize and dragging for both mouse/touch. On top of the huge drop in size, it also works with touch and even cell/row selection will work just fine on touch devices.
 
 ##### Basic Grid
 Creating basic grids is where we get the biggest file size difference (646% smaller) as you can see below (section on the right)
-| before | size | after | size |
+| before | size (js+css) | after | size |
 |-------|-------|-------|-------|
 | [jQueryUI](https://jqueryui.com/) | 250+31Kb | [SortableJS](https://sortablejs.github.io/Sortable/) | 44Kb |
 | `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 1Kb |
@@ -36,7 +36,7 @@ Creating basic grids is where we get the biggest file size difference (646% smal
 
 When creating grids with Editors, you can see below a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some or all of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose anything else or keep using jQueryUI. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 253% smaller). It is probably much smaller with GZip which we are not showing here.
 
-| before | size | after | size | demo |
+| before | size (js+css) | after | size | demo |
 |-------|-------|-------|------|------|
 | jQueryUI | 250+31Kb | [SortableJS](https://sortablejs.github.io/Sortable/) | 44Kb | |
 | `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 1Kb | |
