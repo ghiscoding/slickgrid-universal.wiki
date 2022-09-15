@@ -62,16 +62,27 @@ So now you might think, great jQueryUI is no longer required so when will jQuery
 + <script src="../slick.interactions.js"></script>
 ```
 
+#### Importing SortableJS
+Some user might prefer to load SortableJS by import or require, that works too but you will also need to make sure it's assigned to the `window` object to make Sortable available in SlickGrid
+```js
+import 'slickgrid/slick.core';
+import 'slickgrid/slick.grid';
+import Sortable from 'sortablejs';
+
+window.Sortable = Sortable; // make it globally available through window object
+```
+
 #### Replace CSS Styling - simple unicode icons instead of jQueryUI icons
+This new CSS file is mainly for demo purpose and the icons are expected to be different in every browser, which is why it's a separate file and it is also why we strongly recommend that you use a separate icons library like Font-Awesome or anything similar. 
 ```diff
 - <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
 
 <!-- optional unicode icons -->
 + <link rel="stylesheet" href="examples-unicode-icons.css" type="text/css"/>
-...
 ```
 
 #### Convert jQueryUI Slider to pureJS
+Sliders are super easy to convert into pure JS, a couple lines of code change HTML + JS will do it
 ```diff
 - <div style="width:100px;display:inline-block;" id="pcSlider"></div>
 + <input style="width:100px;display:inline-block;" id="pcSlider" type="range" min="1" max="100" value="1">
@@ -92,6 +103,7 @@ So now you might think, great jQueryUI is no longer required so when will jQuery
 ```
 
 #### Alternative lib Editors (ie, [Flatpickr](https://flatpickr.js.org/examples/))
+[Flatpickr](https://flatpickr.js.org/examples/) is a date picker library, there are plenty of other libraries you can choose from. 
 ```diff
 <head>
 - <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
@@ -111,7 +123,7 @@ var columns = [
 </script>
 ```
 #### Minified Versions available
-You can also optionally use the new minified versions (also includes source maps for debugging)
+You can also optionally use the new minified versions (we also included source maps for debugging purposes)
 
 ```diff
 + <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
