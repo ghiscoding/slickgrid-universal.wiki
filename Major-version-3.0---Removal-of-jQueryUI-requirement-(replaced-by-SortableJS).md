@@ -47,15 +47,15 @@ When creating grids with Editors, you can see below a list of possible alternati
 | .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) | [see Slickgrid-Universal demo](https://ghiscoding.github.io/slickgrid-universal/#/example04) |
 | Total | **291Kb** | | **115Kb** |
 
-For a demo of all these alternatives, take a look at [Slickgrid-Universal](https://ghiscoding.github.io/slickgrid-universal/#/example04) which uses all these new alternatives.
+* **NOTE** We modified `Slick.Editors` to support `Flatpicker` **but** we did not do the same for the Autocomplete (you'll have to implement it yourself). If you wish to see a demo of all of these suggested Editors alternatives, take a look at [Slickgrid-Universal - Example 4](https://ghiscoding.github.io/slickgrid-universal/#/example04) which uses all alternatives mentioned here.
 
 ### What about jQuery?
-So now you might think, great jQueryUI is no longer required so when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, but even if we don't tackle this, we still managed to lower our footprint size and improve user experience by adding libs and code that work a lot better with mobile touch devices.
+So now you might think, great jQueryUI is no longer required so when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, and even if we don't tackle this, we still managed to lower our footprint size and improve the user experience by adding libs and code that work a lot better with mobile touch devices.
 
 --- 
 
 ### Breaking Change - Draggable Grouping
-Please note that the Slick.DraggableGrouping Plugin had the CSS styling sheet in the wrong folder (it was under `/controls` instead of `/plugins`), this is now fixed
+Please note that the Slick.DraggableGrouping Plugin had the CSS styling sheet in the wrong folder (it was under `/controls` instead of `/plugins` where the JS file is), this is now fixed and if you use it then make sure to update your CSS file location.
 ```diff
 - <link rel="stylesheet" href="../controls/slick.draggablegrouping.css" type="text/css"/>
 + <link rel="stylesheet" href="../plugins/slick.draggablegrouping.css" type="text/css"/>
@@ -72,7 +72,7 @@ Please note that the Slick.DraggableGrouping Plugin had the CSS styling sheet in
 ```
 
 #### Replace CSS Styling - simple unicode icons instead of jQueryUI icons
-This new CSS file is mainly for demo purpose and the icons are expected to be different in every browser, which is why it's a separate file and it is also why we strongly recommend that you use a separate icons library like Font-Awesome or anything similar. 
+This new CSS file is mainly for demo purpose and the icons are expected to be different in every browser, which is why we provide this as a separate and optional file, in fact we strongly recommend that you use a separate icons library like Font-Awesome or anything similar.
 ```diff
 - <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
 
@@ -141,3 +141,22 @@ import Sortable from 'sortablejs';
 
 window.Sortable = Sortable; // make it globally available through window object
 ```
+
+## Live Demo
+We only modified a few examples that no longer have jQueryUI, the main examples that you can take a look are the following
+- [Example4-model (most comprehensive](http://6pac.github.io/SlickGrid/examples/example4-model.html)
+   - it uses the new minified JS+CSS versions included in the (`/dist`) folder
+   - it does not use jQueryUI
+   - it uses the optional unicode icon stylesheet
+   - it uses the new `Slick.Editors.Flatpickr` and also the Slider written in pure JS 
+- [Example - Draggable Grouping](http://6pac.github.io/SlickGrid/examples/example-draggable-grouping.html)
+  - it does not use jQueryUI
+  - it uses the plugin `Slick.DraggableGrouping` that was updated to only use `SortableJS`
+- Basic Grids
+  - [Basic use with configuration](http://6pac.github.io/SlickGrid/examples/example1-simple.html)
+  - [Adding some formatting](http://6pac.github.io/SlickGrid/examples/example2-formatters.html)
+  - [Handling events and context menu](http://6pac.github.io/SlickGrid/examples/example7-events.html)
+  - [Highlighting and flashing cells](http://6pac.github.io/SlickGrid/examples/example14-highlighting.html)
+  - [Adding some formatting](http://6pac.github.io/SlickGrid/examples/example2-formatters-event.html)
+
+We did not modify all Examples, there are still plenty of them using jQueryUI. If you wish to help in removing jQueryUI from more Examples, we would certainly be happy to receive PRs (Pull Request).
