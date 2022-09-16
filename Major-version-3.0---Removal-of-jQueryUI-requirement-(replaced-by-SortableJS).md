@@ -71,16 +71,6 @@ Please note that the Slick.DraggableGrouping Plugin had the CSS styling sheet in
 + <script src="../slick.interactions.js"></script>
 ```
 
-#### Importing SortableJS
-Some user might prefer to load SortableJS by import or require, that works too but you will also need to make sure it's assigned to the `window` object to make Sortable available in SlickGrid
-```js
-import 'slickgrid/slick.core';
-import 'slickgrid/slick.grid';
-import Sortable from 'sortablejs';
-
-window.Sortable = Sortable; // make it globally available through window object
-```
-
 #### Replace CSS Styling - simple unicode icons instead of jQueryUI icons
 This new CSS file is mainly for demo purpose and the icons are expected to be different in every browser, which is why it's a separate file and it is also why we strongly recommend that you use a separate icons library like Font-Awesome or anything similar. 
 ```diff
@@ -138,4 +128,14 @@ You can also optionally use the new minified versions (we also included source m
 + <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
 + <script src="../dist/slick.interactions.min.js"></script>
 + <script src="../dist/slick.editors.min.js"></script>
+```
+
+### Importing SortableJS
+Some user might prefer to load SortableJS by import or require, that works too but you will also need to make sure it's assigned to the `window` object to make Sortable available in SlickGrid
+```js
+import 'slickgrid/slick.core';
+import 'slickgrid/slick.grid';
+import Sortable from 'sortablejs';
+
+window.Sortable = Sortable; // make it globally available through window object
 ```
