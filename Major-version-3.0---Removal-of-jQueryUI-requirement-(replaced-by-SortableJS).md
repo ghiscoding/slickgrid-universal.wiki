@@ -10,12 +10,12 @@ Also as a new bonus, we now include minified versions (with source maps) of all 
 - add minified dist folder
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
-Prior to this new version, we required jQueryUI to be installed, even for create a basic grid, but the fact is that the only piece we needed was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required to download jQueryUI at 281Kb (js+css) just to get column reordering, it was a rather large request don't you think? Some of you might reply, wait a minute we also use jQueryUI Date Picker, Slider, Autocomplete & Draggable... which we can reply that indeed it was true but only partially and that was when the user decided to add `Slick.Editors`. So at for a basic grid, we ended up downloading the entire jQueryUI just to get the Sortable feature, which is one of the main reason to replace jQueryUI (another reason could be that jQueryUI is barely maintained and is quite outdated). Again, please note that you can still use jQueryUI, it just won't be required anymore by default (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
+Prior to this new version, we required jQueryUI to be installed, even for a basic grid, but the fact was that the only jQueryUI feature we needed in SlickGrid was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required the user to download jQueryUI at 281Kb (js+css) just to get column reordering, it was a rather large request don't you think? Some of you might reply, wait a minute that's unfair since we are also using jQueryUI Date Picker, Slider, Autocomplete & Draggable... which to that we can reply: indeed it is (was) true but only partially and that was when the user decided to add `Slick.Editors` to its grid. At the end for a basic grid, we ended up downloading the entire jQueryUI just to get the Sortable feature, which is one of the main reason to replace jQueryUI (other reasons are that jQueryUI is barely maintained and is now quite outdated). Please note that you can still use jQueryUI if you wish, it just won't be required by default anymore (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
 
 #### jQueryUI Cons
- - old, barely supported and rather large 
+ - old and outdated, barely supported and rather large (probably because it was written when IE5 was a thing)
  - it doesn't support Touch very well (mobile devices)
- - it is rather large at 250Kb (.js) + 31Kb (.css)
+ - it is rather large at 250Kb (min.js) + 31Kb (min.css)
 #### SortableJS Pros
  - much smaller at 44Kb (`min.js` no css needed)
  - touch friendly (mobile)
@@ -24,7 +24,7 @@ Prior to this new version, we required jQueryUI to be installed, even for create
 
 #### Library Changes & Alternatives
 
-The biggest drop in size can be seen when creating a basic grid since we replaced both jQueryUI & `jquery.event.drop-2.3.0` with [SortableJS](https://sortablejs.github.io/Sortable/) and `slick.interactions.js` which itself is a tiny 200 lines of code that takes care of column resize and dragging for both mouse/touch. On top of the huge drop in size, it also works with touch and even cell/row selection will work just fine on touch devices.
+The biggest drop in size can be seen when creating a basic grid since we replaced both `jQueryUI` & `jquery.event.drop-2.3.0` with [SortableJS](https://sortablejs.github.io/Sortable/) and `slick.interactions.js` which itself is a tiny 200 lines of code that takes care of column resize and dragging for both mouse/touch. On top of the huge drop in size, it also works with touch and even cell/row selection will work just fine on touch devices.
 
 ##### Basic Grid
 Creating basic grids is where we get the biggest file size difference (6.5x smaller) as you can see below (section on the right)
