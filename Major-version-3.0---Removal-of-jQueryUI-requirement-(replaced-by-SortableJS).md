@@ -38,7 +38,7 @@ Creating basic grids is where we get the biggest file size difference (6.5x smal
 
 When creating grids with Editors, you can see below a list of possible alternative 3rd party libs (which are all written in pure JS) which you can use to replace some or all of jQueryUI features (like Editors), note that these are all just suggestions and you can still choose anything else or keep using jQueryUI. The sizes shown below are all minified versions (`min.[js|css]`) and as you can see if we add them all up, it is still much smaller in size (291kb vs 115kb which is 2.5x smaller). We can only assume this to be even smaller with GZip, even though we don't have the stats for that.
 
-| before | size | after | size (js+css) | demo |
+| before | size | after (with suggestions) | size (js+css) | demo |
 |-------|-------|-------|------|------|
 | jQueryUI | 250+31Kb | [SortableJS](https://sortablejs.github.io/Sortable/) | 44Kb | |
 | `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 1Kb | |
