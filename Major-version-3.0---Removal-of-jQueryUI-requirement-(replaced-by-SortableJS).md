@@ -152,11 +152,11 @@ We only modified a few examples that no longer have jQueryUI, the main examples 
 - [Example - Draggable Grouping](http://6pac.github.io/SlickGrid/examples/example-draggable-grouping.html)
   - it does not use jQueryUI
   - it uses the plugin `Slick.DraggableGrouping` that was updated to only use `SortableJS`
-- Basic Grids
+- All the Basic Grids were update to no longer use jQueryUI
   - [Basic use with configuration](http://6pac.github.io/SlickGrid/examples/example1-simple.html)
   - [Adding some formatting](http://6pac.github.io/SlickGrid/examples/example2-formatters.html)
   - [Handling events and context menu](http://6pac.github.io/SlickGrid/examples/example7-events.html)
   - [Highlighting and flashing cells](http://6pac.github.io/SlickGrid/examples/example14-highlighting.html)
   - [Adding some formatting](http://6pac.github.io/SlickGrid/examples/example2-formatters-event.html)
 
-We did not modify all Examples, there are still plenty of them using jQueryUI. If you wish to help in removing jQueryUI from more Examples, we would certainly be happy to receive PRs (Pull Request).
+We did **not** modify all Examples, there are still plenty of them using jQueryUI (even though it's optional, you can still use jQueryUI if you wish). If you want to help in removing jQueryUI from more Examples, we would certainly be happy to receive PRs (Pull Request).
