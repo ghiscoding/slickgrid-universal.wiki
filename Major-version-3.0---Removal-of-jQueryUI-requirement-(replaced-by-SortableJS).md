@@ -102,7 +102,7 @@ Sliders are super easy to convert into pure JS, a couple lines of code change HT
 ```
 
 #### Alternative lib Editors (ie, [Flatpickr](https://flatpickr.js.org/examples/))
-[Flatpickr](https://flatpickr.js.org/examples/) is a date picker library, there are plenty of other libraries you can choose from. 
+For a date editor, we suggest the use of the 3rd party lib [Flatpickr](https://flatpickr.js.org/examples/), we added a new `Slick.Editors.Flatpickr` and if you prefer to use something well the choice is yours and you can simply extend `Slick.Editors` to your needs.
 ```diff
 <head>
 - <link rel="stylesheet" href="../css/smoothness/jquery-ui.css" type="text/css"/>
@@ -130,12 +130,14 @@ You can also optionally use the new minified versions (we also included source m
 + <script src="../dist/slick.editors.min.js"></script>
 ```
 
-### Importing SortableJS
-Some user might prefer to load SortableJS with `import` or `require`, that works too but you will also need to make sure it's assigned to the `window` object to make Sortable available in SlickGrid
+### Import/Require SortableJS
+Some user might prefer to load SortableJS with `import` or `require` (instead of a `<script>`), that works too but you will also need to make sure it's assigned on the global `window` object to make `Sortable` available in SlickGrid.
 ```js
 import 'slickgrid/slick.core';
 import 'slickgrid/slick.grid';
 import Sortable from 'sortablejs';
+// or via require()
+// const Sortable = require('sortablejs'); 
 
 window.Sortable = Sortable; // make it globally available through window object
 ```
