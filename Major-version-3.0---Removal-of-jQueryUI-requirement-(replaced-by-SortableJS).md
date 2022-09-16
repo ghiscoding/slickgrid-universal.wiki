@@ -131,7 +131,7 @@ You can also optionally use the new minified versions (we also included source m
 ```
 
 ### Importing SortableJS
-Some user might prefer to load SortableJS by import or require, that works too but you will also need to make sure it's assigned to the `window` object to make Sortable available in SlickGrid
+Some user might prefer to load SortableJS with `import` or `require`, that works too but you will also need to make sure it's assigned to the `window` object to make Sortable available in SlickGrid
 ```js
 import 'slickgrid/slick.core';
 import 'slickgrid/slick.grid';
