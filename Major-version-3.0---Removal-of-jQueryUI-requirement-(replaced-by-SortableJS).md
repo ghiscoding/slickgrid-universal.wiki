@@ -54,6 +54,13 @@ So now you might think, great jQueryUI is no longer required so when will jQuery
 
 --- 
 
+### Breaking Change - Draggable Grouping
+Please note that the Slick.DraggableGrouping Plugin had the CSS styling sheet in the wrong folder (it was under `/controls` instead of `/plugins`), this is now fixed
+```diff
+- <link rel="stylesheet" href="../controls/slick.draggablegrouping.css" type="text/css"/>
++ <link rel="stylesheet" href="../plugins/slick.draggablegrouping.css" type="text/css"/>
+```
+
 ## Migration
 
 #### Replace Scripts
