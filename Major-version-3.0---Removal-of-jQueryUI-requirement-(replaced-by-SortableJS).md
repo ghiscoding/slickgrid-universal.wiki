@@ -31,8 +31,9 @@ Creating basic grids is where we get the biggest file size difference (6.5x smal
 | before | size (js+css) | after | size |
 |-------|-------|-------|-------|
 | [jQueryUI](https://jqueryui.com/) | 250+31Kb | [SortableJS](https://sortablejs.github.io/Sortable/) | 44Kb |
-| `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 1Kb |
-| Total | **291Kb** | | **45Kb** |
+| `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 4Kb |
+| `jquery.mousewheel.js` | 3Kb | "  " |  |
+| Total | **294Kb** | | **48Kb** |
 
 ##### Grid with Editors
 
@@ -41,11 +42,12 @@ When creating grids with Editors, you can see below a list of possible alternati
 | before | size | after (with suggestions) | size (js+css) | demo |
 |-------|-------|-------|------|------|
 | jQueryUI | 250+31Kb | [SortableJS](https://sortablejs.github.io/Sortable/) | 44Kb | |
-| `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 1Kb | |
+| `jquery.event.drop-2.3.0` | 10Kb | `slick.interactions.js` (new) | 4Kb | |
+| `jquery.mousewheel.js` | 3Kb | "  " |  | |
 |  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) | [online demo](https://6pac.github.io/SlickGrid/examples/example4-model.html) |
 |  .. UI Slider | | pure JS | < 10 lines of code | [online demo](https://6pac.github.io/SlickGrid/examples/example4-model.html) |
 | .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) | [see Slickgrid-Universal demo](https://ghiscoding.github.io/slickgrid-universal/#/example04) |
-| Total | **291Kb** | | **115Kb** |
+| Total | **291Kb** | | **118Kb** |
 
 * **NOTE** We modified `Slick.Editors` to support `Flatpicker` **but** we did not do the same for the Autocomplete (you'll have to implement it yourself). If you wish to see a demo of all of these suggested Editors alternatives, take a look at [Slickgrid-Universal - Example 4](https://ghiscoding.github.io/slickgrid-universal/#/example04) which uses all alternatives mentioned here.
 
