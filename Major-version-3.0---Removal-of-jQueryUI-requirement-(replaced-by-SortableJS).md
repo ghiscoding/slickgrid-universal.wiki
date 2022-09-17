@@ -1,12 +1,12 @@
 ## Bye Bye jQueryUI
-Great news we no longer require [jQueryUI](https://jqueryui.com/) in SlickGrid, we removed all associated code and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). Just to be clear, you can still use jQueryUI if you wish to (there are still plenty of Examples using it), the main difference is that it is now totally optional, **however** [SortableJS](https://sortablejs.github.io/Sortable/) becomes the new required dependency so make sure to install it. 
+Great news we no longer require [jQueryUI](https://jqueryui.com/) in SlickGrid, we removed all associated code and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). Just to be clear, you can still use jQueryUI if you wish to (there are still plenty of Examples using it), the main difference is that it is now totally optional, **however** [SortableJS](https://sortablejs.github.io/Sortable/) becomes the new required dependency so make sure to install it. We also created a new `slick.interactions.js` and no longer require `jquery.event.drag-2.3.0.js` and `jquery.mousewheel.js`.
 
 Also as a new bonus, we now include minified versions (with source maps) of all JS/CSS files, these new files will be located in the `dist/` folder and will be much smaller in file sizes.
 
 ##### Main Changes Quick List
 - replace [jQueryUI](https://jqueryui.com/) by [SortableJS](https://sortablejs.github.io/Sortable/)
-- replace `jquery.event.drag-2.3.0.js` by `slick.interactions.js` (new)
-   - it works for at least 90% of use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js` 
+- replace `jquery.event.drag-2.3.0.js` & `jquery.mousewheel.js` by `slick.interactions.js` (new)
+   - the `jquery.event.drag` replacement would typically work for 90% of the use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js` 
 - add minified dist folder
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
@@ -67,6 +67,7 @@ Please note that the Slick.DraggableGrouping Plugin had the CSS styling sheet in
 ```diff
 - <script src="../lib/jquery-ui.min.js"></script>
 - <script src="../lib/jquery.event.drag-2.3.0.js"></script>
+- <script src="../lib/jquery.mousewheel.js"></script>
 + <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
 + <script src="../slick.interactions.js"></script>
 ```
@@ -110,6 +111,7 @@ For a date editor, we suggest the use of the 3rd party lib [Flatpickr](https://f
 </head>
 - <script src="../lib/jquery-ui.min.js"></script>
 - <script src="../lib/jquery.event.drag-2.3.0.js"></script>
+- <script src="../lib/jquery.mousewheel.js"></script>
 + <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 + <script src="https://cdn.jsdelivr.net/npm/sortablejs/Sortable.min.js"></script>
 + <script src="../slick.interactions.js"></script>
