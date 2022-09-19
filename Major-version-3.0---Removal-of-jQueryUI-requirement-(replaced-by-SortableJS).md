@@ -6,7 +6,7 @@ Also as a bonus, we now also include minified versions (with source maps) of all
 ##### Main Changes - Quick List
 - replace [jQueryUI](https://jqueryui.com/) by [SortableJS](https://sortablejs.github.io/Sortable/)
 - replace `jquery.event.drag-2.3.0.js` & `jquery.mousewheel.js` by a new file `slick.interactions.js`
-   - note that the `jquery.event.drag` replacement would typically work for 90% of the use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js`, so `slick.interactions.js` will be used unless you load `jquery.event.drag`
+   - note that the `jquery.event.drag` replacement would typically work for 90% of the use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js` in other words `slick.interactions.js` will be used unless you load `jquery.event.drag`
 - add minified dist folder
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
