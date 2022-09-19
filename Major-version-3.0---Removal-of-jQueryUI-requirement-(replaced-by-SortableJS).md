@@ -1,16 +1,16 @@
 ## Bye Bye jQueryUI
 Great news we no longer require [jQueryUI](https://jqueryui.com/) in SlickGrid, we removed all associated code and replaced it with [SortableJS](https://sortablejs.github.io/Sortable/). But just to be clear, you can still use jQueryUI if you wish to (there are still plenty of Examples using it), the main difference is that it is now totally optional, **however** [SortableJS](https://sortablejs.github.io/Sortable/) becomes the new required dependency so make sure to install it. We also created a new `slick.interactions.js` and no longer require `jquery.event.drag-2.3.0.js` and `jquery.mousewheel.js`.
 
-Also as a new bonus, we now include minified versions (with source maps) of all JS/CSS files, these new files will be located in the `dist/` folder and will be much smaller in file sizes.
+Also as a bonus, we now also include minified versions (with source maps) of all JS/CSS files, these new files will be located in the `dist/` folder and will be much smaller in file sizes.
 
-##### Main Changes Quick List
+##### Main Changes - Quick List
 - replace [jQueryUI](https://jqueryui.com/) by [SortableJS](https://sortablejs.github.io/Sortable/)
-- replace `jquery.event.drag-2.3.0.js` & `jquery.mousewheel.js` by `slick.interactions.js` (new)
-   - note that the `jquery.event.drag` replacement would typically work for 90% of the use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js` 
+- replace `jquery.event.drag-2.3.0.js` & `jquery.mousewheel.js` by a new file `slick.interactions.js`
+   - note that the `jquery.event.drag` replacement would typically work for 90% of the use cases, the exception might be when you need to use `jquery.event.drop-2.3.0.js`, so `slick.interactions.js` will be used unless you load `jquery.event.drag`
 - add minified dist folder
 
 ### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
-Prior to this new version, we required jQueryUI to be installed, even for a basic grid, but the fact was that the only jQueryUI feature we needed in SlickGrid was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required the user to download jQueryUI at 281Kb (js+css) just to get column reordering, it was a rather large request don't you think? Some of you might reply, wait a minute that's unfair since we are also using jQueryUI Date Picker, Slider, Autocomplete & Draggable... which to that we can reply: indeed it is (was) true but only partially and that was when the user decided to add `Slick.Editors` to its grid. At the end for a basic grid, we ended up downloading the entire jQueryUI just to get the Sortable feature, which is one of the main reason to replace jQueryUI (other reasons are that jQueryUI is barely maintained and is now quite outdated). Please note that you can still use jQueryUI if you wish, it just won't be required by default anymore (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
+Prior to this new version, we required jQueryUI to be installed, that was even for a basic grid, but the fact was that the only jQueryUI feature we needed in SlickGrid was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required the user to download jQueryUI at 281Kb (js+css) just to get column reordering, we figured it was a rather large request, don't you think? Some of you might reply, wait a minute that seems incorrect since we were also using jQueryUI Date Picker, Slider, Autocomplete & Draggable... which we could reply: indeed that was true but only partially and that was when the user decided to include `Slick.Editors` into their grid. Other reasons to replace jQueryUI could be that jQueryUI is barely maintained and is now quite outdated. Please note that you can still use jQueryUI if you wish, but it no longer be required by default (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
 
 #### jQueryUI Cons
  - old and outdated, barely supported and rather large (probably because it was written when IE5 was a thing)
