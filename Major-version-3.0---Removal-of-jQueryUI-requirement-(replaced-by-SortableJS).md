@@ -135,7 +135,7 @@ You can also optionally use the new minified versions (we also included source m
 ```
 
 ### Import/Require SortableJS
-Some user might prefer to load SortableJS with `import` or `require` (instead of a `<script>`), that works too but you will also need to make sure it's assigned on the global `window` object to make `Sortable` available in SlickGrid.
+Some user might prefer to load SortableJS with `import` or `require` (instead of `<script>`), that works too but you will also need to make sure it's assigned on the global `window` object to make `Sortable` available in SlickGrid.
 ```js
 import 'slickgrid/slick.core';
 import 'slickgrid/slick.grid';
@@ -147,7 +147,7 @@ window.Sortable = Sortable; // make it globally available through window object
 ```
 
 ## Live Demo
-We only modified a few examples that no longer use jQueryUI, the main Examples that you can take a look are the following
+We only modified a few examples that no longer use jQueryUI, the main Examples that you can take a look at are the following
 - [Example4-model (most comprehensive](http://6pac.github.io/SlickGrid/examples/example4-model.html)
    - it uses the new minified JS+CSS versions included in the (`/dist`) folder
    - it does not use jQueryUI
