@@ -1,11 +1,11 @@
 #### index
-- [Single Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection#single-row-selection)
-- [Multiple Row Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#multiple-row-selections)
-- [Change Dynamically Single/Multiple Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
-- [Mixing Single & Multiple Row Selections](/ghiscoding/slickgrid-universal/wiki/Row-Selection#mixing-single--multiple-row-selections)
-- [Disable Custom Rows Selections via `selectableOverride`](/ghiscoding/slickgrid-universal/wiki/Row-Selection#disable-custom-rows-selections-via-selectableoverride)
-- [Disable External Button when having Empty Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection#disable-external-button-when-having-empty-selection)
-- [Clear Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection#clear-row-selection)
+- [Single Row Selection](#single-row-selection)
+- [Multiple Row Selections](#multiple-row-selections)
+- [Change Dynamically Single/Multiple Selections](#changing-dynamically-from-single-to-multiple-selections-and-vice-versa)
+- [Mixing Single & Multiple Row Selections](#mixing-single--multiple-row-selections)
+- [Disable Custom Rows Selections via `selectableOverride`](#disable-custom-rows-selections-via-selectableoverride)
+- [Disable External Button when having Empty Selection](#disable-external-button-when-having-empty-selection)
+- [Change Row Selection](#change-row-selection)
 
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
@@ -233,7 +233,7 @@ handleOngridStateChanged(event) {
 ```
 
 ### Clear Row Selection 
-You can clear the row selection by simply calling the SlickGrid object with `setSelectedRows` with an empty array
+You can change which row(s) are selected by using the built-in SlickGrid method `setSelectedRows(rowIndexes)` (passing an empty array will clear all selection), however please note that it requires an array of row indexes as you see them in the UI and it won't work that great with Pagination (if that is what you are looking for then take a look at this Stack Overflow [Q&A](https://stackoverflow.com/questions/59629565/want-to-change-gridoption-preselectedrows-row-in-angular-slickgrid-dynamically-o))
 
 ```ts
 export class Example1 {
@@ -246,6 +246,12 @@ export class Example1 {
 
   clearRowSelection() {
     this.sgb.slickGrid.setSelectedRows([]); // empty array will clear the row selection
+  }
+  changeRowSelections() {
+    this.sgb.slickGrid.setSelectedRows(rowIndexes); 
+
+    // OR providing an empty array will clear the row selection
+    // this.sgb.slickGrid.setSelectedRows([]); 
   }
 }
 ```
