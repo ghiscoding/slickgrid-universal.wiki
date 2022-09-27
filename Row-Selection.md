@@ -5,7 +5,7 @@
 - [Mixing Single & Multiple Row Selections](#mixing-single--multiple-row-selections)
 - [Disable Custom Rows Selections via `selectableOverride`](#disable-custom-rows-selections-via-selectableoverride)
 - [Disable External Button when having Empty Selection](#disable-external-button-when-having-empty-selection)
-- [Change Row Selection](#change-row-selection)
+- [Change Row Selections](#change-row-selections)
 
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
@@ -232,7 +232,7 @@ handleOngridStateChanged(event) {
 }
 ```
 
-### Clear Row Selection 
+### Clear Row Selections
 You can change which row(s) are selected by using the built-in SlickGrid method `setSelectedRows(rowIndexes)` (passing an empty array will clear all selection), however please note that it requires an array of row indexes as you see them in the UI and it won't work that great with Pagination (if that is what you are looking for then take a look at this Stack Overflow [Q&A](https://stackoverflow.com/questions/59629565/want-to-change-gridoption-preselectedrows-row-in-angular-slickgrid-dynamically-o))
 
 ```ts
