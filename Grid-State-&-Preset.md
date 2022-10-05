@@ -194,7 +194,7 @@ this.columnDefinitions = [
 // for example, let's hide last column, we can just use `pop()` last column
 // and use `map()` to only pull required field for presets to work
 const mappedColumnDefinitions = this.columnDefinitions.map((col) => {
-  return { columnId: col.id, width: col.id };
+  return { columnId: col.id, width: col.width };
 });
 mappedColumnDefinitions.pop();
 
