@@ -1,3 +1,6 @@
+### Removed Code
+Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.SliderRange`, we don't have a replacement at the moment though it might come in the future
+
 ### @deprecated Code
 ##### Text Export Service
 - `exportOptions` was renamed to `textExportOptions`
