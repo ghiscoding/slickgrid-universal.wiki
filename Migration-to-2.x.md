@@ -3,6 +3,21 @@
 - `exportOptions` was renamed to `textExportOptions`
 - `enableExport` was renamed to `enableTextExport`
 
+##### SASS - Autocomplete 
+Since we replaced the jQueryUI Autocomplete to Kraaden Autocomplete (see below) and for that reason there were a few SASS/CSS variables that are no longer necessary and were removed
+
+###### variables removed
+- `$slick-autocomplete-box-shadow`
+- `$slick-autocomplete-hover-color`
+- `$slick-autocomplete-hover-border-color`
+- `$slick-autocomplete-loading-input-bg-color`
+- `$slick-autocomplete-min-width`
+- `$slick-autocomplete-overflow-x`
+- `$slick-autocomplete-overflow-y`
+- `$slick-autocomplete-text-color`
+- `$slick-autocomplete-text-overflow`
+- `$slick-autocomplete-text-padding`
+
 ## Changes
 
 ### Text Export Service
