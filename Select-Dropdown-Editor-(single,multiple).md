@@ -1,12 +1,12 @@
 #### index
-  - [Editor Options (multipleSelectOption interface)](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#editor-options-multipleselectoption-interface)
-  - [Complex Object](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#complex-object)
-  - [Collection Async Load (same as Select Filter)](/ghiscoding/slickgrid-universal/wiki/Select-Filter#collection-async-load)
-  - [Collection Override](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple)#collection-override)
-  - [Collection Label Prefix/Suffix](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-prefixsuffix)
-  - [Collection Label Render HTML](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single-multiple)#collection-label-render-html)
-  - [Collection Change Watch](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple)#collection-watch)
-  - [`multiple-select.js` Options](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple)#multiple-selectjs-options)
+  - [Editor Options (multipleSelectOption interface)](#editor-options-multipleselectoption-interface)
+  - [Complex Object](#complex-object)
+  - [Collection Async Load (same as Select Filter)](#collection-async-load)
+  - [Collection Override](#collection-override)
+  - [Collection Label Prefix/Suffix](#collection-label-prefixsuffix)
+  - [Collection Label Render HTML](#collection-label-render-html)
+  - [Collection Change Watch](#collection-watch)
+  - [`multiple-select.js` Options](#multiple-selectjs-options)
   - See the [Editors - Wiki](/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
 ## Select Editors
