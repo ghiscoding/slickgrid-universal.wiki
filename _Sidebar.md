@@ -18,7 +18,7 @@
     * [Cell Menu (Action Menu)](/ghiscoding/slickgrid-universal/wiki/Cell-Menu)
     * [Editors](/ghiscoding/slickgrid-universal/wiki/Editors)
       * [AutoComplete jQueryUI](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor)
-      * [Autocomplete-Editor-(Kraaden-lib)](/ghiscoding/slickgrid-universal/wiki/Autoomplete-Editor-(Kraaden-lib))
+      * [Autocomplete-Editor-(Kraaden-lib)](/ghiscoding/slickgrid-universal/wiki/Autocomplete-Editor-(Kraaden-lib))
       * [Date](/ghiscoding/slickgrid-universal/wiki/Date-Editor-(flatpickr))
       * [LongText (textarea)](/ghiscoding/slickgrid-universal/wiki/LongText-Editor-(textarea))
       * [Select Dropdown Editor (single/multiple)](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple))
