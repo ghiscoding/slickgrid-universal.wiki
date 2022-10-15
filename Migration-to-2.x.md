@@ -8,6 +8,7 @@ Since we replaced the jQueryUI Autocomplete to Kraaden Autocomplete (see below) 
 
 ###### variables removed
 - `$slick-autocomplete-box-shadow`
+- `$slick-autocomplete-border-radius`
 - `$slick-autocomplete-hover-color`
 - `$slick-autocomplete-hover-border-color`
 - `$slick-autocomplete-loading-input-bg-color`
