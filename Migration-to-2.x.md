@@ -1,7 +1,7 @@
 ### @deprecated Code
 ##### Text Export Service
-- `exportOptions` was replaced by `textExportOptions`
-- `enableExport` was renamed by `enableTextExport`
+- `exportOptions` was renamed to `textExportOptions`
+- `enableExport` was renamed to `enableTextExport`
 
 ## Changes
 
