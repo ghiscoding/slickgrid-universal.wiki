@@ -134,8 +134,8 @@ export class GridBasicComponent {
             minLength: 1,
             fetch: (searchText, updateCallback) => {
               // assuming your API call returns a label/value pair
-              yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
-                 .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
+              yourAsyncApiCall(searchText) // typically you'll want to return no more than 10 results
+                 .then(result => updateCallback((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
                  .catch(error => console.log('Error:', error);
             },
           } as AutocompleterOption,
@@ -164,16 +164,15 @@ this.columnDefinitions = [
       type: 'object',
       sortComparer: SortComparers.objectString,
       editorOptions: {
-            showOnFocus: true,
-            minLength: 1,
-            fetch: (searchText, updateCallback) => {
-              // assuming your API call returns a label/value pair
-              yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
-                 .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
-                 .catch(error => console.log('Error:', error);
-            },
-          } as AutocompleterOption,
-        },
+        showOnFocus: true,
+        minLength: 1,
+        fetch: (searchText, updateCallback) => {
+          // assuming your API call returns a label/value pair
+          yourAsyncApiCall(searchText) // typically you'll want to return no more than 10 results
+            .then(result => updateCallback((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
+            .catch(error => console.log('Error:', error);
+          },
+        } as AutocompleterOption,
       }
     ];
 ```
@@ -207,8 +206,8 @@ export class GridBasicComponent {
             showOnFocus: true,
             minLength: 1,
             fetch: (searchText, updateCallback) => {
-              yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
-                 .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
+              yourAsyncApiCall(searchText) // typically you'll want to return no more than 10 results
+                 .then(result => updateCallback((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
                  .catch(error => console.log('Error:', error);
             },
             renderItem: {
@@ -274,8 +273,8 @@ export class GridBasicComponent {
               'ui-autocomplete': 'autocomplete-custom-four-corners',
             },
             fetch: (searchText, updateCallback) => {
-              yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
-                 .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
+              yourAsyncApiCall(searchText) // typically you'll want to return no more than 10 results
+                 .then(result => updateCallback((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
                  .catch(error => console.log('Error:', error);
             },
             renderItem: {
@@ -364,7 +363,7 @@ export class GridBasicComponent {
                 data: {
                   q: searchText // geobytes requires a query with "q" queryParam representing the chars typed (e.g.:  gd.geobytes.com/AutoCompleteCity?q=van
                 },
-                success: (data) => response(data)
+                success: (data) => updateCallback(data)
               });
             }
           },
