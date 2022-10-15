@@ -1,4 +1,4 @@
-### @deprecated Code (removed)
+### @deprecated Code
 ##### Text Export Service
 - `exportOptions` was replaced by `textExportOptions`
 - `enableExport` was renamed by `enableTextExport`
