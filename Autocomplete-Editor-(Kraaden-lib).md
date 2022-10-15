@@ -1,3 +1,5 @@
+##### _updated for version 2.x_
+
 #### Index
 - [Using fixed `collection` or `collectionAsync`](#using-collection-or-collectionasync)
 - [Editor Options (`AutocompleterOption` interface)](#editor-options-autocompleteroption-interface)
@@ -8,7 +10,6 @@
   - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
   - [Custom Styling - SASS variables](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L141)
 - [Force User Input](#autocomplete---force-user-input)
-- [`onSelect` callback](#use-onselect-callback)
 - [Animated Gif Demo](#animated-gif-demo)
   - See the [Editors - Wiki](https://github.com/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
@@ -79,7 +80,7 @@ this.columnDefinitions = [
 
       // example with a fixed Collection (or collectionAsync)
       editorOptions: {
-        openSearchListOnFocus: true, // display the list on focus of the autocomplete (without the need to type anything)
+        showOnFocus: true, // display the list on focus of the autocomplete (without the need to type anything)
       },
       enableRenderHtml: true, // this flag only works with a fixed Collection
       // collectionAsync: this.http.get(URL_COUNTRIES_COLLECTION),
@@ -129,9 +130,9 @@ export class GridBasicComponent {
           model: Editors.autocompleter,
           alwaysSaveOnEnterKey: true,
           editorOptions: {
-            openSearchListOnFocus: true,
+            showOnFocus: true,
             minLength: 1,
-            source: (request, response) => {
+            fetch: (searchText, updateCallback) => {
               // assuming your API call returns a label/value pair
               yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
                  .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
@@ -163,9 +164,9 @@ this.columnDefinitions = [
       type: 'object',
       sortComparer: SortComparers.objectString,
       editorOptions: {
-            openSearchListOnFocus: true,
+            showOnFocus: true,
             minLength: 1,
-            source: (request, response) => {
+            fetch: (searchText, updateCallback) => {
               // assuming your API call returns a label/value pair
               yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
                  .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
@@ -203,9 +204,9 @@ export class GridBasicComponent {
             value: 'id'
           },
           editorOptions: {
-            openSearchListOnFocus: true,
+            showOnFocus: true,
             minLength: 1,
-            source: (request, response) => {
+            fetch: (searchText, updateCallback) => {
               yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
                  .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
                  .catch(error => console.log('Error:', error);
@@ -265,14 +266,14 @@ export class GridBasicComponent {
             value: 'id'
           },
           editorOptions: {
-            openSearchListOnFocus: true,
+            showOnFocus: true,
             minLength: 1,
             classes: {
               // choose a custom style layout
               // 'ui-autocomplete': 'autocomplete-custom-two-rows', 
               'ui-autocomplete': 'autocomplete-custom-four-corners',
             },
-            source: (request, response) => {
+            fetch: (searchText, updateCallback) => {
               yourAsyncApiCall(request.term) // typically you'll want to return no more than 10 results
                  .then(result => response((results.length > 0) ? results : [{ label: 'No match found.', value: '' }]); })
                  .catch(error => console.log('Error:', error);
@@ -356,12 +357,12 @@ export class GridBasicComponent {
           // here we use $.ajax just because I'm not sure how to configure http with JSONP and CORS
           editorOptions: {
             minLength: 3, // minimum count of character that the user needs to type before it queries to the remote
-            source: (request, response) => {
+            fetch: (searchText, updateCallback) => {
               $.ajax({
                 url: 'http://gd.geobytes.com/AutoCompleteCity',
                 dataType: 'jsonp',
                 data: {
-                  q: request.term // geobytes requires a query with "q" queryParam representing the chars typed (e.g.:  gd.geobytes.com/AutoCompleteCity?q=van
+                  q: searchText // geobytes requires a query with "q" queryParam representing the chars typed (e.g.:  gd.geobytes.com/AutoCompleteCity?q=van
                 },
                 success: (data) => response(data)
               });
@@ -376,15 +377,15 @@ export class GridBasicComponent {
           // here we use $.ajax just because I'm not sure how to configure http with JSONP and CORS
           editorOptions: {
             minLength: 3, // minimum count of character that the user needs to type before it queries to the remote
-            source: (request, response) => {
+            fetch: (searchText, updateCallback) => {
               $.ajax({
                 url: 'http://gd.geobytes.com/AutoCompleteCity',
                 dataType: 'jsonp',
                 data: {
-                  q: request.term
+                  q: searchText
                 },
                 success: (data) => {
-                  response(data);
+                  updateCallback(data);
                 }
               });
             }
@@ -414,40 +415,15 @@ If you want to add the autocomplete functionality but want the user to be able t
           editorOptions: {
             minLength: 0,
             forceUserInput: true,
-            source: this.areas, // add here the array
+            fetch: (searchText, updateCallback) => {
+              updateCallback(this.areas); // add here the array
+            },
           }
         }
       },
   ];
 ```
 You can also use the `minLength` to limit the autocomplete text to `0` characters or more, the default number is `3`.
-
-## use `onSelect` callback
-The `onSelect` will give you the item that was selected from the autocomplete list, it will return it as a label/value pair.
-
-**NOTE**: you might be tempted to use directly the `select` callback method from jQueryUI AutoComplete, however doing so will break the internal code of Slickgrid-Universal. So the `onSelect` was really added to still give the user callback with the item selected without overriding and breaking Slickgrid-Universal internals and it also includes some extra arguments (row, cell, columnDef, dataContext).
-
-```ts
-  this.columnDefinitions = [{
-        id: 'area',
-        name: 'Area',
-        field: 'area',
-        type: FieldType.string,
-        editor: {
-          model: Editors.autocompleter,
-          editorOptions: {
-            minLength: 0,
-            source: this.areas, // add here the array
-            onSelect: (e, ui) => {
-              // the ui object will typically be a `label` and `value` pair
-              console.log(ui.label, ui.value),
-            }
-          }
-        }
-      },
-  ];
-```
-
 
 ## Animated Gif Demo
 ### Basic (default jQuery UI layout)
