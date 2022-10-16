@@ -1,5 +1,4 @@
 ## Bye Bye jQueryUI... welcome [SortableJS](https://sortablejs.github.io/Sortable/)
-## Bye Bye jQueryUI... welcome [SortableJS](https://sortablejs.github.io/Sortable/)
 
 **NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
 
