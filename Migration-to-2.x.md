@@ -9,7 +9,7 @@ Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.Sli
 - `enableExport` was renamed to `enableTextExport`
 
 ##### SASS - Autocomplete 
-Since we replaced the jQueryUI Autocomplete to Kraaden Autocomplete (see below) and for that reason there were a few SASS/CSS variables that are no longer necessary and were removed
+Since we replaced the jQueryUI Autocomplete with [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) (see below) and for that reason we removed a few unnecessary SASS/CSS variables that are no longer necessary and were removed.
 
 ###### variables removed
 - `$slick-autocomplete-box-shadow`
