@@ -39,7 +39,7 @@ this.gridOptions = {
   },
 ```
 
-### Replace JqueryUI Autocomplete with [Kraaden Autocomplete](https://github.com/kraaden/autocomplete)
+### Replaced JqueryUI Autocomplete with [Kraaden Autocomplete](https://github.com/kraaden/autocomplete)
 Since we removed and no longer use jQueryUI, we had to replace the AutoComplete Editor/Filter with another library and we settled on the 3rd party lib [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) which does everything that the jQueryUI one was doing. There are subtle changes which only requires couple line of changes.
 
 You will notice that the `model` change is nearly the same, there are 2 chars that are different (a lower `c` and a `r` at the end forms the new word `autocompleter`)
