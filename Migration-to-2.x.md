@@ -42,6 +42,8 @@ Since we removed and no longer use jQueryUI, we had to replace the AutoComplete 
 
 You will notice that the `model` change is nearly the same, there are 2 chars that are different (a lower `c` and a `r` at the end forms the new word `autocompleter`)
 
+If you were using the Autocomplete `onSelect` callback, it got renamed to `onSelectItem`. If you were using `openSearchListOnFocus`, then that is now simply `showOnFocus` with the Kraaden Autocomplete (refer to Kraaden Autocomplete [options](https://github.com/kraaden/autocomplete#options), to use them in `editorOptions` or `filterOptions`)
+
 ```diff
 import {
 -  AutocompleteOption,
