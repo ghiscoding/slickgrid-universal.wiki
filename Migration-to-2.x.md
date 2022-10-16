@@ -1,4 +1,14 @@
 ## Bye Bye jQueryUI... welcome [SortableJS](https://sortablejs.github.io/Sortable/)
+## Bye Bye jQueryUI... welcome [SortableJS](https://sortablejs.github.io/Sortable/)
+
+**NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
+
+#### Major Changes - Quick Summary
+- upgrade `aurelia-i18n` to major version `>=4.0.0`
+- replaced jQueryUI with [SortableJS](https://sortablejs.github.io/Sortable/)
+  - follow changes to [Kraaden Autocomplete](#replace-jqueryui-autocomplete-with-kraaden-autocomplete)
+
+---
 
 ### Removed Code
 Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range since we don't have a replacement at the moment, though it might come in the future.
