@@ -6,6 +6,7 @@
 - upgrade `aurelia-i18n` to major version `>=4.0.0`
 - replaced jQueryUI with [SortableJS](https://sortablejs.github.io/Sortable/)
   - follow changes to [Kraaden Autocomplete](#replace-jqueryui-autocomplete-with-kraaden-autocomplete)
+- [Why replace jQueryUI with SortableJS?](#why-replace-jqueryui-with-sortablejs)
 
 ---
 
@@ -98,3 +99,16 @@ prepareGrid() {
   }
 }
 ```
+
+### Why replace [jQueryUI](https://jqueryui.com/) with [SortableJS](https://sortablejs.github.io/Sortable/)?
+Prior to this new version, we required jQueryUI to be installed, that was even for a basic grid, but the fact was that the only jQueryUI feature we needed in SlickGrid was [jQueryUI - Sortable](https://jqueryui.com/sortable/) for column reordering. Considering the fact that we required the user to download jQueryUI at 281Kb (js+css) just to get column reordering, we figured it was a rather large request, don't you think? Some of you might reply, wait a minute that seems incorrect since we were also using jQueryUI Date Picker, Slider, Autocomplete & Draggable... which we could reply: indeed that was true but only partially and that was when the user decided to include `Slick.Editors` into their grid. Other reasons to replace jQueryUI could be that jQueryUI is barely maintained and is now quite outdated. Please note that you can still use jQueryUI if you wish, but it no longer be required by default (however [SortableJS](https://sortablejs.github.io/Sortable/) is the new default).
+
+#### jQueryUI Cons
+ - old and outdated, barely supported and rather large (probably because it was written when IE5 was a thing)
+ - it does not support Touch that well (mobile devices)
+ - it is rather large at 250Kb (min.js) + 31Kb (min.css)
+#### SortableJS Pros
+ - much smaller at 44Kb (`min.js` doesn't require any css)
+ - touch friendly (mobile devices)
+ - much smoother UX and better performance
+ - written in pure JS without any dependencies
