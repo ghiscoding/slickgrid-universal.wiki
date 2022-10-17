@@ -54,7 +54,7 @@ this.gridOptions = {
 ### Replaced JqueryUI Autocomplete with [Kraaden Autocomplete](https://github.com/kraaden/autocomplete)
 Since we removed, and no longer use jQueryUI, we had to find an alternative to the AutoComplete Editor/Filter and we settled on the 3rd party lib [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) which does everything that the jQueryUI one was doing. There are subtle changes which only requires couple line of changes (see below). We also have a new [Autocomplete Editor (Kraaden)](https://github.com/ghiscoding/slickgrid-universal/wiki/Autocomplete-Editor-(Kraaden-lib)) Wiki.
 
-You will notice that the Editor/Filter `model` change is nearly the same, there are 2 chars that are different (a lower `c` and a `r` at the end of the word which is forming the new word `model: Editors.autocompleter`)
+You will notice that the Editor/Filter `model` change is quite similar, there are 2 chars that are different to make it clear that there's a change for the developer (a lower `c` and a `r` at the end of the word which is forming the new `model: Editors.autocompleter`)
 
 If you were using the Autocomplete `onSelect` callback, it got renamed to `onSelectItem`. If you were using `openSearchListOnFocus`, then that is now simply `showOnFocus` with the Kraaden Autocomplete (refer to Kraaden Autocomplete [options](https://github.com/kraaden/autocomplete#options), to use them in `editorOptions` or `filterOptions`)
 
