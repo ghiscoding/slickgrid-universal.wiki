@@ -10,7 +10,7 @@ This new release is rather small for the developer, but a lot have changed inter
 
 ---
 
-**NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
+**NOTE:** if you come from a version earlier than 1.x, it is very important that you follow the migrations in order
 
 ### Removed Code
 Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range and we don't currently have a replacement at the moment, though it might come in the future. The alternative would be to use a regular text filter and `..` for example: `5..15` (between 5 and 15).
