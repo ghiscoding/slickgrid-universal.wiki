@@ -1,5 +1,6 @@
 * Slickgrid-Universal Wikis
     * [Migration Guide to 1.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x)
+    * [Migration Guide to 2.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x)
 * Installation
     * [Salesforce (LWC)](/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC))
 * Styling
