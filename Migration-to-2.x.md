@@ -1,6 +1,6 @@
 ## Bye Bye jQueryUI... welcome [SortableJS](https://sortablejs.github.io/Sortable/)
 
-**NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
+This new release is rather small for the developer, but a lot have changed internally and SortableJS will improve performance and usability since it also works great with touch. The main change for the developer would be if you use the `Editors.autoComplete` which has changed to `Editors.autocompleter` (same for Filters), and that's about it since the rest of the changes are mostly removal of deprecated things. If you want to know more about the reason behind the removal of jQueryUI (internally), then read the "Why replace jQueryUI with SortableJS?" section below. 
 
 #### Major Changes - Quick Summary
 - upgrade `aurelia-i18n` to major version `>=4.0.0`
@@ -9,6 +9,8 @@
 - [Why replace jQueryUI with SortableJS?](#why-replace-jqueryui-with-sortablejs)
 
 ---
+
+**NOTE:** if you come from an earlier version, it is very important that you follow the migrations in order
 
 ### Removed Code
 Since we removed jQueryUI and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range and we don't currently have a replacement at the moment, though it might come in the future. The alternative would be to use a regular text filter and `..` for example: `5..15` (between 5 and 15).
