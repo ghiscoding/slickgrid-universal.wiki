@@ -6,6 +6,8 @@
 - [Disable Custom Rows Selections via `selectableOverride`](#disable-custom-rows-selections-via-selectableoverride)
 - [Disable External Button when having Empty Selection](#disable-external-button-when-having-empty-selection)
 - [Change Row Selections](#change-row-selections)
+- Troubleshooting
+  - [Adding a Column dynamically is removing the Row Selection, why is that?](#adding-a-column-dynamically-is-removing-the-row-selection-why-is-that)
 
 ### Description
 For row selection, you can simply play with couple of grid options (see below) and subscribe to `onSelectedRowsChanged` (a SlickGrid Event that is, it's not an Observable). However please note that `onSelectedRowsChanged` is a function available on the `Grid` object and you will need bind to `(gridChanged)` to get the object when grid is ready. There are 2 types of row selection(s) which you can do.
@@ -254,4 +256,19 @@ export class Example1 {
     // this.sgb.slickGrid.setSelectedRows([]); 
   }
 }
+```
+
+## Troubleshooting
+### Adding a Column dynamically is removing the Row Selection, why is that?
+The reason is because the Row Selection (checkbox) plugin is a special column and Angular-Slickgrid is adding an extra column dynamically for the Row Selection checkbox and that is **not** reflected in your local copy of `columnDefinitions`. To address this issue, you need to get the Angular-Slickgrid internal copy of all columns (including the extra columns), you can get it via `getAllColumnDefinitions()` from the Grid Service and then you can use to that array and that will work.
+
+```ts
+const newColumn = { /*...*/ };
+
+const allColumns = this.angularGrid.gridService.getAllColumnDefinitions();
+allColumns.push(newColumn);
+this.columnDefinitions = allColumns.slice(); // or use spread operator [...cols]
+
+// you could also use SlickGrid setColumns() method
+// this.angularGrid.slickGrid.setColumns(cols);
 ```
