@@ -260,15 +260,15 @@ export class Example1 {
 
 ## Troubleshooting
 ### Adding a Column dynamically is removing the Row Selection, why is that?
-The reason is because the Row Selection (checkbox) plugin is a special column and Angular-Slickgrid is adding an extra column dynamically for the Row Selection checkbox and that is **not** reflected in your local copy of `columnDefinitions`. To address this issue, you need to get the Angular-Slickgrid internal copy of all columns (including the extra columns), you can get it via `getAllColumnDefinitions()` from the Grid Service and then you can use to that array and that will work.
+The reason is because the Row Selection (checkbox) plugin is a special column and Slickgrid-Universal is adding an extra column dynamically for the Row Selection checkbox and that is **not** reflected in your local copy of `columnDefinitions`. To address this issue, you need to get the Slickgrid-Universal internal copy of all columns (including the extra columns), you can get it via `getAllColumnDefinitions()` from the Grid Service and then you can use to that array and that will work.
 
 ```ts
 const newColumn = { /*...*/ };
 
-const allColumns = this.angularGrid.gridService.getAllColumnDefinitions();
+const allColumns = this.sgb.gridService.getAllColumnDefinitions();
 allColumns.push(newColumn);
 this.columnDefinitions = allColumns.slice(); // or use spread operator [...cols]
 
 // you could also use SlickGrid setColumns() method
-// this.angularGrid.slickGrid.setColumns(cols);
+// this.sgb.slickGrid.setColumns(cols);
 ```
