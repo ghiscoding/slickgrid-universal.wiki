@@ -1,8 +1,7 @@
 #### index
 - [Column Definition - Custom Tooltip](#via-column-definition)
 - [Grid Options - Custom Tooltip](#via-grid-options)
-- Alignment
-  - []()
+- [Alignment](#alignment)
 - Tooltip Type
   - [on Cell](#cell-custom-tooltip-with-formatter) with `formatter`
   - [on Cell Async Tooltip](#cell-async-custom-tooltip-with-formatter-and-asyncpostformatter-async-api-call) (Async API call from Promise/Observable)
