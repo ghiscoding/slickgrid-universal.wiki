@@ -1,18 +1,20 @@
 #### index
-- [Column Definition - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-column-definition)
-- [Grid Options - Custom Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#via-grid-options)
+- [Column Definition - Custom Tooltip](#via-column-definition)
+- [Grid Options - Custom Tooltip](#via-grid-options)
+- Alignment
+  - []()
 - Tooltip Type
-  - [on Cell](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-custom-tooltip-with-formatter) with `formatter`
-  - [on Cell Async Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#cell-async-custom-tooltip-with-formatter-and-asyncpostformatter-async-api-call) (Async API call from Promise/Observable)
-  - [on Column Header (title)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerformatter) with `headerFormatter`
-  - [on Column Header row (filter)](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
-  - [with regular `[title]` attribute](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#regular-tooltip-with-a-title-attribute)
-- [How to delay the opening of a tooltip?](https://github.com/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#how-to-delay-the-opening-of-a-tooltip)
-  - [delay a tooltip with Formatter](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#delay-a-tooltip-with-formatter)
-  - [delay a Regular Tooltip](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#delay-a-regular-tooltip)
+  - [on Cell](#cell-custom-tooltip-with-formatter) with `formatter`
+  - [on Cell Async Tooltip](#cell-async-custom-tooltip-with-formatter-and-asyncpostformatter-async-api-call) (Async API call from Promise/Observable)
+  - [on Column Header (title)](#column-header-custom-tooltip-with-headerformatter) with `headerFormatter`
+  - [on Column Header row (filter)](#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
+  - [with regular `[title]` attribute](#regular-tooltip-with-a-title-attribute)
+- [How to delay the opening of a tooltip?](#how-to-delay-the-opening-of-a-tooltip)
+  - [delay a tooltip with Formatter](#delay-a-tooltip-with-formatter)
+  - [delay a Regular Tooltip](#delay-a-regular-tooltip)
 - `customTooltip` options
    - too many to list, consult the [CustomTooltipOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts) interface for all possible options
-- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Custom-Tooltip-(plugin)#ui-sample)
+- [UI Sample](#ui-sample)
 
 ### Description
 A plugin to add Custom Tooltip when hovering a cell, it subscribes to the cell `onMouseEnter` and `onMouseLeave` events.
@@ -61,6 +63,18 @@ initializeGrid() {
     },
   };
 }
+```
+
+## Alignment
+The default alignment is "auto" (which will align to the left by default or on the right when there's not enough room). You can change the alignment on any of the cell (or all of them via grid option) by simply providing a value to the `position`.
+
+The available position are: `'auto' | 'top' | 'bottom' | 'left-align' | 'right-align' | 'center'` (note that "center" was only added recently)
+
+```ts
+// define your custom tooltip in a Column Definition OR Grid Options
+customTooltip: {
+  position: 'left-align'
+},
 ```
 
 ## Tooltip Types
