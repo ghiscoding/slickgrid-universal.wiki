@@ -1,16 +1,17 @@
 #### index
-- [Inline Editors](/ghiscoding/slickgrid-universal/wiki/Editors#how-to-use-inline-editors)
-   - [Demo with Float Editor & Dollar Formatter](/ghiscoding/slickgrid-universal/wiki/Editors#demo-with-float-editor-and-dollar-currency-formatter)
-   - [Editor `outputType` and `saveOutputType`](/ghiscoding/slickgrid-universal/wiki/Editors#editor-output-type--save-output-type)
-   - [Custom Editor](/ghiscoding/slickgrid-universal/wiki/Editors#custom-inline-editor)
-- [Perform an Action after Inline Edit](/ghiscoding/slickgrid-universal/wiki/Editors#perform-an-action-after-inline-edit)
-- [onClick Action Editor (icon click)](/ghiscoding/slickgrid-universal/wiki/Editors#onclick-action-editor-icon-click)
+- [Inline Editors](#how-to-use-inline-editors)
+   - [Demo with Float Editor & Dollar Formatter](#demo-with-float-editor-and-dollar-currency-formatter)
+   - [Editor `outputType` and `saveOutputType`](#editor-output-type--save-output-type)
+   - [Custom Editor](#custom-inline-editor)
+- [Perform an Action after Inline Edit](#perform-an-action-after-inline-edit)
+- [How to prevent Editor from going to the next bottom cell](#how-to-prevent-editor-from-going-to-the-next-bottom-cell)
+- [onClick Action Editor (icon click)](#onclick-action-editor-icon-click)
 - [AutoComplete Editor](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor)
 - [Select (single/multi) Editors](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple))
-- [Validators](/ghiscoding/slickgrid-universal/wiki/Editors#validators)
-   - [Custom Validator](/ghiscoding/slickgrid-universal/wiki/Editors#custom-validator)
-- [Disabling specific cell Edit](/ghiscoding/slickgrid-universal/wiki/Editors#disabling-specific-cell-edit)
-- [Editors on Mobile Phone](/ghiscoding/slickgrid-universal/wiki/Editors#editors-on-mobile-phone)
+- [Validators](#validators)
+   - [Custom Validator](#custom-validator)
+- [Disabling specific cell Edit](#disabling-specific-cell-edit)
+- [Editors on Mobile Phone](#editors-on-mobile-phone)
 
 ## Description
 `Slickgrid-Universal` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/slickgrid-universal/tree/master/packages/common/src/editors).
@@ -156,6 +157,15 @@ this.columnDefinitions = [
     },
   }
 ];
+```
+
+## How to prevent Editor from going to the next bottom cell?
+The default behavior or SlickGrid is to go to the next cell at the bottom of the current cell that you are editing. You can change and remove this behavior by enabling `autoCommitEdit` which will save current editor and remain in the same cell
+
+```ts
+this.gridOptions = {
+  autoCommitEdit: true,
+}
 ```
 
 ## OnClick Action Editor (icon click)
