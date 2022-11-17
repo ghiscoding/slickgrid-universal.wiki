@@ -7,6 +7,7 @@
 - [Compound Operator List (custom list)](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#compound-operator-list-custom-list)
 - [Filter Complex Object](/ghiscoding/slickgrid-universal/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
+- [How avoid filtering when only operator dropdown is changed?]()
 
 ### Description
 Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`).
@@ -158,4 +159,32 @@ this.columnDefinitions = [
     }
   }
 ];
+```
+
+### How avoid filtering when only operator dropdown is changed?
+Starting with version >=2.1.x, you can now enable `skipCompoundOperatorFilterWithNullInput` that can be provided to your Grid Options (or via global grid options) and/or your Column Definition. 
+
+What will this option do really? 
+- skip filtering (in other words do nothing) will occur when: 
+  - Operator select dropdown (left side) is changed without any value provided in the filter input (right).
+- start filtering when:
+  - Operator select dropdown is changed **and** we have a value provided in the filter input, it will start filtering
+  - Operator select dropdown is empty **but** we have a value provided in the filter input, it will start filtering
+ 
+**Note** the Compound Date Filter is the only filter that has this option enable by default. 
+
+##### Code
+```ts
+this.columnDefinitions = [{ 
+  id: 'name', field: 'name', 
+  filter: {
+    model: Filters.compoundInput,
+    skipCompoundOperatorFilterWithNullInput: true // change via column def, always has higher specificity over grid options
+  }
+}];
+
+// or change for all compound filters of the same grid
+this.gridOptions = {
+  skipCompoundOperatorFilterWithNullInput: true,
+};
 ```
