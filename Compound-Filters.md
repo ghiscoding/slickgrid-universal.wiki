@@ -5,8 +5,8 @@
 - [Compound Date Filter](#how-to-use-compounddate-filter)
   - [Filter Options (`FlatpickrOption` interface)](#filter-options-flatpickroption-interface)
 - [Compound Operator List (custom list)](#compound-operator-list-custom-list)
-- [Filter Complex Object](#how-to-filter-complex-objects)
-- [Update Filters Dynamically](#update-filters-dynamically)
+- [Filter Complex Object](/ghiscoding/slickgrid-universal/wiki/Input-Filter#how-to-filter-complex-objects)
+- [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
 - [How avoid filtering when only operator dropdown is changed?](#how-avoid-filtering-when-only-operator-dropdown-is-changed)
 
 ### Description
