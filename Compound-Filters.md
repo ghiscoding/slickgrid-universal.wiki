@@ -171,9 +171,9 @@ What will this option do really?
   - Operator select dropdown is changed **and** we have a value provided in the filter input, it will start filtering
   - Operator select dropdown is empty **but** we have a value provided in the filter input, it will start filtering
  
-**Note** the Compound Date Filter is the only filter that has this option enable by default. 
+> **Note** the Compound Date Filter is the only filter that has this option enabled by default. 
 
-##### Code
+###### Code
 ```ts
 this.columnDefinitions = [{ 
   id: 'name', field: 'name', 
