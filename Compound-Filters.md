@@ -1,13 +1,13 @@
 #### index
-- [Available Types](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#available-types)
-- [SASS Styling](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#sass-styling)
-- [Compound Input Filter](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#how-to-use-compoundinput-filter)
-- [Compound Date Filter](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#how-to-use-compounddate-filter)
-  - [Filter Options (`FlatpickrOption` interface)](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#filter-options-flatpickroption-interface)
-- [Compound Operator List (custom list)](/ghiscoding/slickgrid-universal/wiki/Compound-Filters#compound-operator-list-custom-list)
-- [Filter Complex Object](/ghiscoding/slickgrid-universal/wiki/Input-Filter#how-to-filter-complex-objects)
-- [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
-- [How avoid filtering when only operator dropdown is changed?]()
+- [Available Types](#available-types)
+- [SASS Styling](#sass-styling)
+- [Compound Input Filter](#how-to-use-compoundinput-filter)
+- [Compound Date Filter](#how-to-use-compounddate-filter)
+  - [Filter Options (`FlatpickrOption` interface)](#filter-options-flatpickroption-interface)
+- [Compound Operator List (custom list)](#compound-operator-list-custom-list)
+- [Filter Complex Object](#how-to-filter-complex-objects)
+- [Update Filters Dynamically](#update-filters-dynamically)
+- [How avoid filtering when only operator dropdown is changed?](#how-avoid-filtering-when-only-operator-dropdown-is-changed)
 
 ### Description
 Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`).
