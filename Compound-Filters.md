@@ -162,7 +162,7 @@ this.columnDefinitions = [
 ```
 
 ### How avoid filtering when only Operator dropdown is changed?
-Starting with version >=2.1.x, you can now enable `skipCompoundOperatorFilterWithNullInput` that can be provided to your Grid Options (or via global grid options) and/or your Column Definition. 
+Starting with version `>=2.1.x`, you can now enable `skipCompoundOperatorFilterWithNullInput` that can be provided to your Grid Options (or via global grid options) and/or your Column Definition. 
 
 What will this option do really? 
 - skip filtering (in other words do nothing) will occur when: 
