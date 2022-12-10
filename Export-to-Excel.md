@@ -1,12 +1,12 @@
 #### index
-- [Grid Options](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#grid-options)
-- [Column Definition & Options](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#column-definition-and-options)
-- [Custom Column Width](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#custom-column-width)
-- [Styling the Header Titles](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#styling-the-header-titles)
-- [Provide Custom Header Title](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#provide-a-custom-header-title)
-- [Export from Button Click](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#export-from-a-button-click-event)
-- [Show Loading Process Spinner](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#show-loading-process-spinner)
-- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-Excel#ui-sample)
+- [Grid Options](#grid-options)
+- [Column Definition & Options](#column-definition-and-options)
+- [Custom Column Width](#custom-column-width)
+- [Styling the Header Titles](#styling-the-header-titles)
+- [Provide Custom Header Title](#provide-a-custom-header-title)
+- [Export from Button Click](#export-from-a-button-click-event)
+- [Show Loading Process Spinner](#show-loading-process-spinner)
+- [UI Sample](#ui-sample)
 
 ### Description
 You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/ghiscoding/slickgrid-universal/wiki/Export-to-File).
