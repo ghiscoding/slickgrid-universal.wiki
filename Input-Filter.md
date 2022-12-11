@@ -1,20 +1,20 @@
 ##### updated to version `3.x`
 
 #### Index
-- [Usage](/ghiscoding/slickgrid-universal/wiki/Input-Filter#ui-usage)
-- [Filtering with Localization](/ghiscoding/slickgrid-universal/wiki/Input-Filter#filtering-with-localization-i18n)
-- [Filter Complex Object](/ghiscoding/slickgrid-universal/wiki/Input-Filter#how-to-filter-complex-objects)
-- [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
-- [Query Different Field (Filter/Sort)](/ghiscoding/slickgrid-universal/wiki/Input-Filter#query-different-field)
-- [Dynamic Query Field](/ghiscoding/slickgrid-universal/wiki/Input-Filter#dynamic-query-field)
-- [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](/ghiscoding/slickgrid-universal/wiki/Input-Filter#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
-- [Ignore Locale Accent in Text Filter/Sorting](/ghiscoding/slickgrid-universal/wiki/Input-Filter#ignore-locale-accent-in-text-filtersorting)
+- [Usage](#ui-usage)
+- [Filtering with Localization](#filtering-with-localization-i18n)
+- [Filter Complex Object](#how-to-filter-complex-objects)
+- [Update Filters Dynamically](#update-filters-dynamically)
+- [Query Different Field (Filter/Sort)](#query-different-field)
+- [Dynamic Query Field](#dynamic-query-field)
+- [Debounce/Throttle Text Search (wait for user to stop typing before filtering)](#debouncethrottle-text-search-wait-for-user-to-stop-typing-before-filtering)
+- [Ignore Locale Accent in Text Filter/Sorting](#ignore-locale-accent-in-text-filtersorting)
 
 ### Description
 Input filter is the default filter when enabling filters.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example02) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
+[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example02) / [Demo Component](/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
 
 ### UI Usage
 All column types support the following operators: (`>`, `>=`, `<`, `<=`, `<>`, `!=`, `=`, `==`, `*`), range filters can also have 1 of these options (`rangeInclusive` or `rangeExclusive`, the inclusive is default)

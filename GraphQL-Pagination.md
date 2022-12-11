@@ -3,7 +3,7 @@ The implementation of a GraphQL Service requires a certain structure to follow f
 **NOTE** Since this is still in beta testing, only the option (without cursor) is currently supported. 
 
 ### Implementation
-For the implementation in your code, refer to the [GraphQL Service](/ghiscoding/slickgrid-universal/wiki/GraphQL) section.
+For the implementation in your code, refer to the [GraphQL Service](/slickgrid-stellar/slickgrid-universal/wiki/GraphQL) section.
 
 ### Without Cursor (recommended)
 Pagination without cursor, this is the simplest implementation and is what we use on our side. The query can have any of the 3 arguments:

@@ -2,20 +2,20 @@
 This document shows how to get this Slickgrid bundle working with Salesforce LWC (Lighning Web Component). 
 
 ### Step 1. install dependencies (static resources) only once in your org
-The first thing you'll need to do is to add 3 different dependencies as static resources, you can see below the name of each static resources we use in our Salesforce org. The resource named `Sf_SlickGrid` comes from the zip file that gets created every time a new dist build is updated, the zip file can be downloaded [here](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/vanilla-force-bundle/dist-grid-bundle-zip). 
+The first thing you'll need to do is to add 3 different dependencies as static resources, you can see below the name of each static resources we use in our Salesforce org. The resource named `Sf_SlickGrid` comes from the zip file that gets created every time a new dist build is updated, the zip file can be downloaded [here](https://github.com/slickgrid-stellar/slickgrid-universal/tree/master/packages/vanilla-force-bundle/dist-grid-bundle-zip). 
 
 #### Here are the 3 static resource files
 Click on the `zip` link and then the `Download` button on the top right to download it locally, then upload it to your org.
 
 | Static Resource Name | Zip | Notes |
 | -------- | --- | ----------- |
-| `jQuery3` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQuery3.zip) | jQuery version 3.4.1 |
-| `jQueryUI` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQueryUI.zip) | jQuery UI version 1.12.x |
-| `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | filename is `slickgrid-vanilla-bundle.zip` but we named our static resource **`Sf_SlickGrid`** |
+| `jQuery3` | [zip](/slickgrid-stellar/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQuery3.zip) | jQuery version 3.4.1 |
+| `jQueryUI` | [zip](/slickgrid-stellar/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQueryUI.zip) | jQuery UI version 1.12.x |
+| `Sf_SlickGrid` | [zip](/slickgrid-stellar/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | filename is `slickgrid-vanilla-bundle.zip` but we named our static resource **`Sf_SlickGrid`** |
 
 ### Step 2. load Slickgrid
 Create all the Static Resources that are required by Slickgrid as shown below (they could be different names in your org).
-**NOTE:** We now use the simpler and [Easier Implementation](https://github.com/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC)#easier-implementation)
+**NOTE:** We now use the simpler and [Easier Implementation](https://github.com/slickgrid-stellar/slickgrid-universal/wiki/Installation---Salesforce-(LWC)#easier-implementation)
 
 ###### View
 ```html
@@ -35,7 +35,7 @@ Create all the Static Resources that are required by Slickgrid as shown below (t
 
 In the same file, load all external files with `connectedCallback` and get your data through a `@wire` method. Technically the `@wire` method will be processed before the `connectedCallback` and so you can assume that when calling the `initializeGrid` method we will already have the dataset ready.
 
-Notice below that in the `gridOptions`, there is a flag `useSalesforceDefaultGridOptions` that was added specifically for Salesforce project, it will internally use these [grid options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-bundle/src/salesforce-global-grid-options.ts) for Salesforce (these options are merged with the following default [grid options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)).
+Notice below that in the `gridOptions`, there is a flag `useSalesforceDefaultGridOptions` that was added specifically for Salesforce project, it will internally use these [grid options](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/vanilla-bundle/src/salesforce-global-grid-options.ts) for Salesforce (these options are merged with the following default [grid options](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)).
 
 ###### Component
 ```js

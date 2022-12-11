@@ -1,10 +1,10 @@
 #### index
-- [Grid Options](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#grid-options)
-- [Column Definition & Options](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#column-definition-and-options)
-- [Export from Button Click](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#export-from-a-button-click-event)
-- [Event Aggregators](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#event-aggregators)
-- [Show Loading Process Spinner](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#show-loading-process-spinner)
-- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#ui-sample)
+- [Grid Options](#grid-options)
+- [Column Definition & Options](#column-definition-and-options)
+- [Export from Button Click](#export-from-a-button-click-event)
+- [Event Aggregators](#event-aggregators)
+- [Show Loading Process Spinner](#show-loading-process-spinner)
+- [UI Sample](#ui-sample)
 
 ### Description
 You can Export to File in 2 formats (csv/txt), the following formats are currently supported
@@ -14,7 +14,7 @@ You can Export to File in 2 formats (csv/txt), the following formats are current
 **NOTE:** this is an opt-in Service, you must download the necessary Service from `@slickgrid-universal/text-export` and instantiate it in your grid options via `registerExternalResources`, see multiple examples below.
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example02) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
+[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example02) / [Demo Component](/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
 
 ### Grid Menu (hamburger menu)
 The Grid Menu already has the "Export to CSV" enabled by default, so you will see it automatically in your Grid Menu. You still have the options to show or hide the 2 types of export
@@ -57,7 +57,7 @@ Inside the column definition there are couple of flags you can set and also some
 
 #### Behaviors
 - If you have a `headerKey` defined (for Translate (i18n)), it will use the translated value as the Header Title
-- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](/ghiscoding/slickgrid-universal/wiki/Export-to-Text-File#ui-sample).
+- The file will automatically have the UTF-8 BOM encoding so that it works with Latin and even Unicode characters (see [UI Sample](#ui-sample).
 > The UTF-8 BOM is a sequence of bytes (EF BB BF) that allows the reader to identify a file as being encoded in UTF-8.
 
 ```ts
@@ -135,7 +135,7 @@ export class MySample {
 ```
 
 ### Show Loading Process Spinner
-If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToTextFile` to start your spinner and then `onAfterExportToTextFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://ghiscoding.github.io/slickgrid-universal/#/example03) demo which has this feature enabled. 
+If you have lots of data, you might want to show a spinner telling the user that something is happening. You can use the subscribe to the event `onBeforeExportToTextFile` to start your spinner and then `onAfterExportToTextFile` to stop the spinner once the process is done. You can see a this [Grouping Example](https://slickgrid-stellar.github.io/slickgrid-universal/#/example03) demo which has this feature enabled. 
 
 ##### View
 ```html
@@ -161,4 +161,4 @@ export class MyExample() {
 
 ### UI Sample
 The Export to Text File handles all characters quite well, from Latin, to Unicode and even Unicorn emoji, it all works on all browsers (`Chrome`, `Firefox`, even `IE11`, I don't have access to older versions). Here's a demo
-![export-to-file](https://github.com/ghiscoding/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)
+![export-to-file](https://github.com/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/export-to-file.png)

@@ -1,14 +1,15 @@
 ##### updated for version `3.0.0`
 
 ##### index
-- [filterBy](/ghiscoding/slickgrid-universal/wiki/GraphQL-Filtering#filterby)
-- [Complex Objects](/ghiscoding/slickgrid-universal/wiki/GraphQL-Filtering#complex-objects)
+- [filterBy](#filterby)
+- [Complex Objects](#complex-objects)
+- [Extra Query Arguments](#extra-query-arguments)
 
 ### Introduction
 The implementation of a GraphQL Service requires a certain structure to follow for `Slickgrid-Universal` to work correctly (it will fail if your GraphQL Schema is any different than what is shown below).
 
 ### Implementation
-For the implementation in your code, refer to the [GraphQL Service](/ghiscoding/slickgrid-universal/wiki/GraphQL) section.
+For the implementation in your code, refer to the [GraphQL Service](/slickgrid-stellar/slickgrid-universal/wiki/GraphQL) section.
 
 ### filterBy
 The filtering uses `filterBy` with a structure which we think is flexible enough. The query will have a `filterBy` argument with an array of filter properties:

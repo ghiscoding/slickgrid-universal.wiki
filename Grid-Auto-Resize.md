@@ -1,20 +1,20 @@
 ##### index
-- [Global Options](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#global-autoresize-options)
-- [Delay a Grid Resize](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#delay-a-grid-resize)
-- [Last Resize Dimension](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#last-resize-dimensions)
-- [Pause Resizer](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#pause-the-resizer-when-auto-resize-is-enabled)
-- [Add Grid Min/Max Height/Width](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#add-grid-minmax-heightwidth)
-- [Add some Padding to the Calculation](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#add-some-padding-to-the-calculation)
-- [Calculate Size by Container or Window Element](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#calculate-size-by-container-or-window-element)
-- [Detect Resize by Container (Resize Observer) or Window](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#detect-resize-by-container-or-window)
-- [Resize Grid with Fixed Dimensions](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#resize-the-grid-with-fixed-dimensions)
-- [Troubleshooting](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize#troubleshooting)
+- [Global Options](#global-autoresize-options)
+- [Delay a Grid Resize](#delay-a-grid-resize)
+- [Last Resize Dimension](#last-resize-dimensions)
+- [Pause Resizer](#pause-the-resizer-when-auto-resize-is-enabled)
+- [Add Grid Min/Max Height/Width](#add-grid-minmax-heightwidth)
+- [Add some Padding to the Calculation](#add-some-padding-to-the-calculation)
+- [Calculate Size by Container or Window Element](#calculate-size-by-container-or-window-element)
+- [Detect Resize by Container (Resize Observer) or Window](#detect-resize-by-container-or-window)
+- [Resize Grid with Fixed Dimensions](#resize-the-grid-with-fixed-dimensions)
+- [Troubleshooting](#troubleshooting)
 
 ### Description
 Almost all grids from the demos are using the auto-resize feature, and the feature does what its name suggest, it resizes the grid to fill entirely within the container it is contained. It also automatically resizes when the user changes its browser size. 
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example02) / [Demo ViewModel](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
+[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example02) / [Demo ViewModel](/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
 
 ### Usage
 All you need to do is enable the Grid Option `enableAutoResize: true` and provide necessary information in the `autoResize`, at minimum you should provide your container an id or class name. 
@@ -36,7 +36,7 @@ this.gridOptions = {
 ```
 
 #### AutoResize Options
-There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/resizerOption.interface.ts)
+There are multiple options you can pass to the `autoResize` in the Grid Options, you can see them all in the [autoResizeOption.interface](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/resizerOption.interface.ts)
 
 ### Delay a Grid Resize
 Note that you can also delay the resize via the 1st argument to the `resizeGrid()` call.
@@ -121,7 +121,7 @@ this.gridOptions = {
 
 ### Calculate Size by Container or Window Element
 The default way of calculating the available size is by the window element but in some rare case you might need to calculate by the container element.
-So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Angular-Slickgrid issue [#175](https://github.com/ghiscoding/Angular-Slickgrid/issues/175))
+So if you do want to calculate the size by the container, then you can write it as shown below (for more info, see Angular-Slickgrid issue [#175](https://github.com/slickgrid-stellar/Angular-Slickgrid/issues/175))
 
 ```ts
 this.gridOptions = {

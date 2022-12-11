@@ -1,12 +1,12 @@
 #### Index
-- [Usage](/ghiscoding/slickgrid-universal/wiki/Sorting#usage)
-- [Sorting Complex Objects](/ghiscoding/slickgrid-universal/wiki/Sorting#how-to-sort-complex-objects)
-- [Custom Sort Comparer](/ghiscoding/slickgrid-universal/wiki/Sorting#custom-sort-comparer)
-- [Update Sorting Dynamically](/ghiscoding/slickgrid-universal/wiki/Sorting#update-sorting-dynamically)
-- [Dynamic Query Field](/ghiscoding/slickgrid-universal/wiki/Sorting#dynamic-query-field)
+- [Usage](#usage)
+- [Sorting Complex Objects](#how-to-sort-complex-objects)
+- [Custom Sort Comparer](#custom-sort-comparer)
+- [Update Sorting Dynamically](#update-sorting-dynamically)
+- [Dynamic Query Field](#dynamic-query-field)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example01) / [Demo ViewModel](https://github.com/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example01.ts)
+[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example01) / [Demo ViewModel](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example01.ts)
 
 ### Description
 Sorting on the client side is really easy, you simply need to enable `sortable` (when not provided, it is considered as disabled) on each columns you want to sort and it will sort as a type string. Oh but wait, sorting as string might not always be ideal, what if we want to sort by number or by date? The answer is to simply pass a `type` as shown below.

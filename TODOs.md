@@ -46,7 +46,7 @@
 - [x] Bundle Creation (vanilla bundle)
   - [x] Eventually add Unit Tests as a Pre-Bundle task
 - [x] Remove any Deprecated code
-  - [x] Create and Update the [Migration Guide](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-for-Angular-Aurelia-Slickgrid) for Angular/Aurelia
+  - [x] Create and Update the [Migration Guide](https://github.com/slickgrid-stellar/slickgrid-universal/wiki/Migration-for-Angular-Aurelia-Slickgrid) for Angular/Aurelia
 - [x] Add simple input bindings in the demo (e.g. pinned rows input)
 - [x] Add possibility to use SVG instead of Font Family
 - [x] Add Typings (interfaces) for Slick Grid & DataView objects
@@ -67,18 +67,18 @@
 - [x] See if we can get all the vanilla-grid-bundle `instances` and Services as `readonly` class members
 - [x] Convert dynamic loading of SlickGrid plugins/controls from `require(plugin)` to regular `import(plugin)` that is Tree Shackable
 - [ ] See if we can get `DOM Purify` to work in SF, else keep the custom sanitizer
-- [ ] Rewrite all Controls/Plugins to make them part of Slickgrid-Universal and also convert them from jQuery to native (2/14)
+- [x] Rewrite all Controls/Plugins to make them part of Slickgrid-Universal and also convert them from jQuery to native (2/14)
   - [x] AutoTooltip
-  - [ ] Cell External Copy Manager
-  - [ ] Cell Menu
-  - [ ] Checkbox Selector
+  - [x] Cell External Copy Manager
+  - [x] Cell Menu
+  - [x] Checkbox Selector
   - [x] Column Picker
-  - [ ] Context Menu
-  - [ ] Draggable Grouping
-  - [ ] Grid Menu
-  - [ ] Header Button
-  - [ ] Header Menu
-  - [ ] Resizer
-  - [ ] Row Detail
-  - [ ] Row Move
-  - [ ] Row Selection
+  - [x] Context Menu
+  - [x] Draggable Grouping
+  - [x] Grid Menu
+  - [x] Header Button
+  - [x] Header Menu
+  - [x] Resizer
+  - [x] Row Detail
+  - [x] Row Move
+  - [x] Row Selection

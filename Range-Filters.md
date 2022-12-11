@@ -1,14 +1,14 @@
 #### Index
-- [Using an Inclusive Range](/ghiscoding/slickgrid-universal/wiki/Range-Filters#using-an-inclusive-range-default-is-exclusive)
-- [Using 2 dots (..) notation](/ghiscoding/slickgrid-universal/wiki/Range-Filters#using-2-dots--notation)
-- [Using a Slider Range](/ghiscoding/slickgrid-universal/wiki/Range-Filters#using-a-slider-range-filter)
-  - [Filter Options (`JQueryUiSliderOption` interface)](/ghiscoding/slickgrid-universal/wiki/Range-Filters#filter-options-jqueryuislideroption-interface)
-- [Using a Date Range](/ghiscoding/slickgrid-universal/wiki/Range-Filters#using-a-date-range-filter)
-   - [Filter Options (`FlatpickrOption` interface)](/ghiscoding/slickgrid-universal/wiki/Range-Filters#filter-options-flatpickroption-interface)
-- [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
+- [Using an Inclusive Range](#using-an-inclusive-range-default-is-exclusive)
+- [Using 2 dots (..) notation](#using-2-dots--notation)
+- [Using a Slider Range](#using-a-slider-range-filter)
+  - [Filter Options (`JQueryUiSliderOption` interface)](#filter-options-jqueryuislideroption-interface)
+- [Using a Date Range](#using-a-date-range-filter)
+   - [Filter Options (`FlatpickrOption` interface)](#filter-options-flatpickroption-interface)
+- [Update Filters Dynamically](/slickgrid-stellar/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
 
 ### Demo
-[Demo Page](https://ghiscoding.github.io/aurelia-slickgrid/#/slickgrid/example23) | [Demo Component](/ghiscoding/aurelia-slickgrid/blob/master/src/examples/slickgrid/example23.ts)
+[Demo Page](https://slickgrid-stellar.github.io/aurelia-slickgrid/#/slickgrid/example23) | [Demo Component](/slickgrid-stellar/aurelia-slickgrid/blob/master/src/examples/slickgrid/example23.ts)
 
 ### Introduction
 Range filters allows you to search for a value between 2 min/max values, the 2 most common use case would be to filter between 2 numbers or dates, you can do that with the new Slider & Date Range Filters. The range can also be defined as inclusive (`>= 0 and <= 10`) or exclusive (`> 0 and < 10`), the default is exclusive but you can change that, see below for more info.
@@ -111,7 +111,7 @@ export class GridBasicComponent {
 ```
 
 ##### Filter Options (`JQueryUiSliderOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/jQueryUiSliderOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI Slider library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/jQueryUiSliderOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the jQueryUI Slider library. 
 
 ```ts
 filter: {
@@ -159,7 +159,7 @@ export class GridBasicComponent {
 ```
 
 ##### Filter Options (`FlatpickrOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [FlatpickrOption interface](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/flatpickrOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the [Flatpickr](https://flatpickr.js.org/) library. 
 
 ```ts
 filter: {

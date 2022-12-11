@@ -1,21 +1,21 @@
 ### Index
-- [Built-in Formatter](/ghiscoding/slickgrid-universal/wiki/Formatters#list-of-provided-formatters)
-- [Extra Params/Arguments](/ghiscoding/slickgrid-universal/wiki/Formatters#extra-argumentsparams)
-- [Using Multiple Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters#using-multiple-formatters)
-- [Custom Formatter](/ghiscoding/slickgrid-universal/wiki/Formatters#custom-formatter)
-- [Common Formatter Options](/ghiscoding/slickgrid-universal/wiki/Formatters#common-formatter-options)
-- [PostRenderer Formatter](/ghiscoding/slickgrid-universal/wiki/Formatters#postrender-formatter)
-- [UI Sample](/ghiscoding/slickgrid-universal/wiki/Formatters#ui-sample)
+- [Built-in Formatter](#list-of-provided-formatters)
+- [Extra Params/Arguments](#extra-argumentsparams)
+- [Using Multiple Formatters](#using-multiple-formatters)
+- [Custom Formatter](#custom-formatter)
+- [Common Formatter Options](#common-formatter-options)
+- [PostRenderer Formatter](#postrender-formatter)
+- [UI Sample](#ui-sample)
 
 ### Definition
 `Formatters` are functions that can be used to change and format certain column(s) in the grid. Please note that it does not alter the input data, it simply changes the styling by formatting the data differently to the screen (what the user visually see).
 
 A good example of a `Formatter` could be a column name `isActive` which is a `boolean` field with input data as `True` or `False`. User would prefer to simply see a checkbox as a visual indication representing the `True` flag, for this behavior you can use `Formatters.checkmark` which will use [Font-Awesome](http://fontawesome.io/icons/) icon of `fa-check` when `True` or an empty string when `False`.
 
-For a [UI sample](/ghiscoding/slickgrid-universal/wiki/Formatters#ui-sample), scroll down below.
+For a [UI sample](#ui-sample), scroll down below.
 
 ### Provided Formatters
-`Slickgrid-Universal` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37).
+`Slickgrid-Universal` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37).
 
 #### List of provided `Formatters`
 - `alignCenter`: Align cell value to the center (alias to `Formatters.center`)
@@ -72,7 +72,7 @@ For a [UI sample](/ghiscoding/slickgrid-universal/wiki/Formatters#ui-sample), sc
 - `uppercase`: Takes a value and displays it all uppercase
 - `yesNo` : Takes a boolean value and display a string 'Yes' or 'No'
 
-**Note:** The list might not always be up to date, you can refer to the [Formatters export](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37) to know exactly which ones are available.
+**Note:** The list might not always be up to date, you can refer to the [Formatters export](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37) to know exactly which ones are available.
 
 ### Usage
 To use any of them, you need to import `Formatters` from `Slickgrid-Universal` and add a `formatter: ...` in your column definitions as shown below:
@@ -154,7 +154,7 @@ SlickGrid only has 1 `formatter` property but if you want to use more than 1 For
 
 **Note:** please note that combining multiple Formatters has the side effect of cascading the formatted `value` output to the next Formatter. So for example if you use the `complexObject` and `dollar` Formatters, you want to make sure to define them in the correct order in your `formatters: []` array as shown below.
 - what if you want to avoid overwriting the `value` with a Custom Formatter? 
-   - in that case you can have your Formatter return a [FormatterResultObject](/ghiscoding/slickgrid-universal/wiki/Formatters#formatterresultobject), see below.
+   - in that case you can have your Formatter return a [FormatterResultObject](#formatterresultobject), see below.
 
 ```ts
 // Data Example:: 
@@ -192,7 +192,7 @@ export interface FormatterResultObject {
 ```
 
 ### Example of a Custom Formatter with string output
-For example, we will use `Font-Awesome` with a `boolean` as input data, and display a (fire) icon when `True` or a (snowflake) when `False`. This custom formatter is actually display in the [UI sample](/ghiscoding/slickgrid-universal/wiki/Formatters#ui-sample) shown below.
+For example, we will use `Font-Awesome` with a `boolean` as input data, and display a (fire) icon when `True` or a (snowflake) when `False`. This custom formatter is actually display in the [UI sample](#ui-sample) shown below.
 ```ts
 // create a custom Formatter with the Formatter type
 const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) =>
@@ -208,7 +208,7 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
 ```
 
 ### More Complex Example
-If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
+If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
 ## Common Formatter Options
 You can set some defined common Formatter Options in your Grid Options through the `formatterOptions` in the Grid Options (locally or globally) as seen below, and/or independently through the column definition `params` (the option names are the same in both locations)

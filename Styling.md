@@ -1,14 +1,14 @@
 ##### updated to version 1.x
 
 #### index
-- [Using built-in Themes](/ghiscoding/slickgrid-universal/wiki/Styling#using-built-in-themes)
-- [Using CSS Variables (CSS hooks in LWC)](/ghiscoding/slickgrid-universal/wiki/Styling#using-css-variables-instead-of-sass)
-- [Using SVG with SASS](/ghiscoding/slickgrid-universal/wiki/Styling#using-custom-svgs-with-sass)
-- [How to change SVG color?](/ghiscoding/slickgrid-universal/wiki/Styling#how-to-change-svg-color)
-- [List of included Material SVG Icons](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/material-svg-icons.scss)
+- [Using built-in Themes](#using-built-in-themes)
+- [Using CSS Variables (CSS hooks in LWC)](#using-css-variables-instead-of-sass)
+- [Using SVG with SASS](#using-custom-svgs-with-sass)
+- [How to change SVG color?](#how-to-change-svg-color)
+- [List of included Material SVG Icons](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/styles/material-svg-icons.scss)
   - We only included the most popular icons, about 100 out of the 5000+ available [Material Design icons](https://materialdesignicons.com/)
-  - [Icon List & Utilities Demo](https://ghiscoding.github.io/slickgrid-universal/#/icons)
-- [SVG Colors CSS Classes](/ghiscoding/slickgrid-universal/wiki/Styling#svg-colors---css-classes)
+  - [Icon List & Utilities Demo](https://slickgrid-stellar.github.io/slickgrid-universal/#/icons)
+- [SVG Colors CSS Classes](#svg-colors---css-classes)
 
 ### Description
 Slickgrid-Universal was built with a Font set, mainly Font-Awesome 4, and if you use SASS it was easy enough to replace Font-Awesome to any other Font based set. The question is how do we use SVG instead of a Font? Most frameworks are switching to SVGs instead of Fonts (for smaller size and also efficiency). Slickgrid-Universal now has 2/3 Styling Themes that support SVGs which are Material Design & Salesforce Themes. These 2 new Themes use a subset of [Material Design Icons](https://materialdesignicons.com/) SVGs (even a portion of the Salesforce theme). There are no Font-Awesome 5, I wouldn't mind adding a new Theme for that and if you wish to contribute then please open a new issue.
@@ -16,8 +16,8 @@ Slickgrid-Universal was built with a Font set, mainly Font-Awesome 4, and if you
 If you use SASS, you will find out that it's super easy to use either (Font) or (SVG), you simply have to replace the SASS necessary variables, more on that later.
 
 ### Demo
-- Material Theme - [demo](https://ghiscoding.github.io/slickgrid-universal/#/example05)
-- Salesforce Theme - [demo](https://ghiscoding.github.io/slickgrid-universal/#/example06)
+- Material Theme - [demo](https://slickgrid-stellar.github.io/slickgrid-universal/#/example05)
+- Salesforce Theme - [demo](https://slickgrid-stellar.github.io/slickgrid-universal/#/example06)
 
 ### Using built-in Themes
 The Material & Salesforce Themes are now using SVGs for the icons used by the grid. Each built-in Themes have CSS and SASS files associated with each theme. To take benefit of this, just import whichever CSS/SASS file associated with the Theme you wish to use.
@@ -48,7 +48,7 @@ $slick-row-mouse-hover-color: lightgreen;
 ```
 
 ### Using CSS Variables _(instead of SASS)_
-You could change the SlickGrid styling with your own customization using [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties). The variables that you can use (over 800 of them) are all predefined as SASS variables in the [_variables.scss](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file, you will simply have to rename the `$slick-` prefix with a `--slick-` prefix to the variable name to use them as CSS Variables. To be clear, you don't need SASS but the variables names were all declared as SASS and that is what the lib will use internally but you can optionally use them all as plain CSS Variables.
+You could change the SlickGrid styling with your own customization using [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties). The variables that you can use (over 800 of them) are all predefined as SASS variables in the [_variables.scss](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file, you will simply have to rename the `$slick-` prefix with a `--slick-` prefix to the variable name to use them as CSS Variables. To be clear, you don't need SASS but the variables names were all declared as SASS and that is what the lib will use internally but you can optionally use them all as plain CSS Variables.
 
 For example, if we take the following 3 SASS variables (`$slick-header-menu-display`, `$slick-primary-color-dark` and `$slick-header-filter-row-border-bottom`) we can use the CSS Variables equivalent as the following
 
@@ -64,7 +64,7 @@ For example, if we take the following 3 SASS variables (`$slick-header-menu-disp
 **NOTE:** you could use `:host` to only change current grid styling, **however** there are many DOM elements that are appended to the Document `body` (Grid Menu, Column Picker, Select Filter/Editor, Context Menu, ...) and the style **will not** be applied with `:host` and so in most cases you would want to use `:root` to make a global change which will also work with elements appended to the `body`. Also note that `:root` is not available in Salesforce LWC, so you won't be able to style everything in Salesforce.
 
 ### Using Custom SVGs with SASS
-You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Slickgrid-Universal has an associated SASS variables which allow you to override any one of them. All grid of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slick-bootstrap.scss#L322) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
+You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Slickgrid-Universal has an associated SASS variables which allow you to override any one of them. All grid of the icons are loaded with the `content` property of the `:before` pseudo (for example, see this [line](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/styles/slick-bootstrap.scss#L322) and the difference between Font and SVG is simple, if you want to use a Font then you use the Font unicode but if you want an SVG then you use a `url` with `svg+xml` as shown below. 
 
 ##### with Font
 ```scss
