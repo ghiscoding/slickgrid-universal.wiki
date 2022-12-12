@@ -19,10 +19,10 @@
   - [Filter Options (`MultipleSelectOption` interface)](#filter-options-multipleselectoption-interface)
   - [Display shorter selected label text](#display-shorter-selected-label-text)
 - [Query against a different field](#query-against-another-field-property)
-- [Update Filters Dynamically](/slickgrid-stellar/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
+- [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
 
 ### Demo
-[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example10) / [Demo Component](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example10.ts)
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example10) / [Demo Component](https://github.com/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example10.ts)
 
 ### Description
 Multiple Select (dropdown) filter is useful when we want to filter the grid 1 or more search term value.
@@ -47,7 +47,7 @@ There are 3 types of select filter
   - this one is less recommended, it is a simple and plain select dropdown. There are no styling applied and will be different in every browser. If you want a more consistent visual UI, it's suggested to use the other 2 filters (`multipleSelect` or `singleSelect`)
 
 ### SASS Styling
-You can change the `multipleSelect` and `singleSelect` styling with SASS [variables](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L736) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](/slickgrid-stellar/slickgrid-universal/wiki/Styling)
+You can change the `multipleSelect` and `singleSelect` styling with SASS [variables](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L736) for styling. For more info on how to use SASS in your project, read the [Wiki - Styling](/ghiscoding/slickgrid-universal/wiki/Styling)
 
 ### How to use Select Filter
 Simply set the flag `filterable` to True and and enable the filters in the Grid Options. Here is an example with a full column definition:
@@ -85,10 +85,10 @@ If you want to load the grid with certain default filter(s), you can use the fol
 - `searchTerms` (array of values)
 
 #### Note
-Even though the option of `searchTerms` it is much better to use the more powerful `presets` grid options, please refer to the [Grid State & Presets](/slickgrid-stellar/slickgrid-universal/wiki/Grid-State-&-Preset#grid-presets) for more info.
+Even though the option of `searchTerms` it is much better to use the more powerful `presets` grid options, please refer to the [Grid State & Presets](/ghiscoding/slickgrid-universal/wiki/Grid-State-&-Preset#grid-presets) for more info.
 
 **NOTE**
-If you also have `presets` in the grid options, then your `searchTerms` will be ignored completely (even if it's a different column) since `presets` have higher priority over `searchTerms`. See [Grid State & Grid Presets](/slickgrid-stellar/slickgrid-universal/wiki/Grid-State-&-Preset) from more info.
+If you also have `presets` in the grid options, then your `searchTerms` will be ignored completely (even if it's a different column) since `presets` have higher priority over `searchTerms`. See [Grid State & Grid Presets](/ghiscoding/slickgrid-universal/wiki/Grid-State-&-Preset) from more info.
 
 #### Sample
 ```ts
@@ -424,7 +424,7 @@ this.columnDefinitions = [
 ```
 
 #### Change Default DOMPurify Options (sanitize html)
-If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/slickgrid-stellar/slickgrid-universal/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
+If you find that the HTML that you passed is being sanitized and you wish to change it, then you can change the default `sanitizeHtmlOptions` property defined in the Global Grid Options, for more info on how to change these global options, see the [Wiki - Global Grid Options](/ghiscoding/slickgrid-universal/wiki/Global-Options) and also take a look at the [GitHub - DOMPurify](https://github.com/cure53/DOMPurify#can-i-configure-it) configurations.
 
 
 ### Collection Add Blank Entry
@@ -554,7 +554,7 @@ this.columnDefinitions = [
 ```
 
 ### Filter Options (`MultipleSelectOption` interface)
-All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/slickgrid-stellar/slickgrid-universal/tree/master/packages/common/src/interfaces/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
+All the available options that can be provided as `filterOptions` to your column definitions can be found under this [multipleSelectOption interface](/ghiscoding/slickgrid-universal/tree/master/packages/common/src/interfaces/multipleSelectOption.interface.ts) and you should cast your `filterOptions` to that interface to make sure that you use only valid options of the `multiple-select.js` library. 
 
 ```ts
 filter: {
@@ -568,7 +568,7 @@ filter: {
 ### Multiple-select.js Options
 You can use any options from [Multiple-Select.js](http://wenzhixin.net.cn/p/multiple-select) and add them to your `filterOptions` property. However please note that this is a customized version of the original (all original [lib options](http://wenzhixin.net.cn/p/multiple-select/docs/) are available so you can still consult the original site for all options).
 
-Couple of small options were added to suit SlickGrid-Universal needs, which is why we are using a fork [slickgrid-stellar/multiple-select-modified](https://github.com/slickgrid-stellar/multiple-select-modified) folder (which is our customized version of the original). This lib is required if you plan to use `multipleSelect` or `singleSelect` Filters. What was customized to (compare to the original) is the following:
+Couple of small options were added to suit SlickGrid-Universal needs, which is why we are using a fork [ghiscoding/multiple-select-modified](https://github.com/ghiscoding/multiple-select-modified) folder (which is our customized version of the original). This lib is required if you plan to use `multipleSelect` or `singleSelect` Filters. What was customized to (compare to the original) is the following:
 - `okButton` option was added to add an OK button for simpler closing of the dropdown after selecting multiple options.
   - `okButtonText` was also added for locale (i18n)
 - `offsetLeft` option was added to make it possible to offset the dropdown. By default it is set to 0 and is aligned to the left of the select element. This option is particularly helpful when used as the last right column, not to fall off the screen.
@@ -663,12 +663,12 @@ this.columnDefinitions = [
 
 ### UI Sample
 ##### Filters.multipleSelect
-![Multiple-Select](/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
+![Multiple-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/multipleSelectFilter.png)
 
 ##### Filters.singleSelect
-![Single-Select](/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/singleFilter.png)
+![Single-Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/singleFilter.png)
 
 ##### Filters.select (regular dropdown select)
 This one is less recommended, it is a plain and simple select dropdown. Depending on your browser, the styling is expected to be different. If you want a more consistent styling, then it's suggested to use the other 2 filters (`multipleSelect` or `singleSelect`)
 
-![Select](/slickgrid-stellar/aurelia-slickgrid/blob/master/screenshots/selectFilter.png)
+![Select](/ghiscoding/aurelia-slickgrid/blob/master/screenshots/selectFilter.png)

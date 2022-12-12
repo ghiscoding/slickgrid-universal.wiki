@@ -46,10 +46,10 @@ When creating grids with Editors, you can see below a list of possible alternati
 | `jquery.mousewheel.js` | 3Kb | "  " |  | |
 |  .. UI Date Picker | | [Flatpickr](https://flatpickr.js.org/) | 49Kb+15Kb (js+css) | [online demo](https://6pac.github.io/SlickGrid/examples/example4-model.html) |
 |  .. UI Slider | | pure JS | < 10 lines of code | [online demo](https://6pac.github.io/SlickGrid/examples/example4-model.html) |
-| .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) | [see Slickgrid-Universal demo](https://slickgrid-stellar.github.io/slickgrid-universal/#/example04) |
+| .. UI Autocomplete | | [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) | 5Kb+1Kb (js+css) | [see Slickgrid-Universal demo](https://ghiscoding.github.io/slickgrid-universal/#/example04) |
 | Total | **294Kb** | | **118Kb** |
 
-* **NOTE** We modified `Slick.Editors` to support `Flatpicker` **but** we did not do the same for the Autocomplete (you'll have to implement it yourself). If you wish to see a demo of all of these suggested Editors alternatives, take a look at [Slickgrid-Universal - Example 4](https://slickgrid-stellar.github.io/slickgrid-universal/#/example04) which uses all alternatives mentioned here.
+* **NOTE** We modified `Slick.Editors` to support `Flatpicker` **but** we did not do the same for the Autocomplete (you'll have to implement it yourself). If you wish to see a demo of all of these suggested Editors alternatives, take a look at [Slickgrid-Universal - Example 4](https://ghiscoding.github.io/slickgrid-universal/#/example04) which uses all alternatives mentioned here.
 
 ### What about jQuery?
 So now you might think, great jQueryUI is no longer required so when will jQuery be dropped? Well... that's a whole different story, it would take a considerable amount of work to rewrite everything in pure JavaScript. Obviously the first step was to remove jQueryUI, which we just did, and the next step would be to rewrite all jQuery code in pure JS but that is an even greater task especially for an Open Source project. If you want to get involved that would be awesome, and even if we don't tackle this, we still managed to lower our footprint size and improve the user experience by adding libs and code that work a lot better with mobile touch devices.

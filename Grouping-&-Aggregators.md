@@ -3,7 +3,7 @@
 - [Description](#description)
 - [Setup](#setup)
 - [Aggregators](#aggregators)
-- [SortComparers](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/sortComparers/sortComparers.index.ts)
+- [SortComparers](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/sortComparers/sortComparers.index.ts)
 - [GroupTotalsFormatter](#group-totals-formatter)
 - [Custom GroupTotalsFormatter](#custom-grouptotalsformatter)
 - [Set a Grouping](#set-a-grouping)
@@ -12,10 +12,10 @@
 
 ## Demo
 ##### Regular Grouping
-[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example02) / [Demo Component](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example02) / [Demo Component](https://github.com/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example02.ts)
 
 ##### Draggable Grouping
-[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example03) / [Demo Component](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example03.ts)
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example03) / [Demo Component](https://github.com/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example03.ts)
 
 
 ### Description
@@ -176,4 +176,4 @@ $group-totals-formatter-bgcolor:        white;
 $group-totals-formatter-font-size:      14px;
 ```
 
-For more info on SASS styling and variables, please read the [Wiki - SASS Styling](/slickgrid-stellar/Angular-Slickgrid/wiki/Styling),
+For more info on SASS styling and variables, please read the [Wiki - SASS Styling](/ghiscoding/Angular-Slickgrid/wiki/Styling),

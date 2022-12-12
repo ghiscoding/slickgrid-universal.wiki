@@ -1,8 +1,8 @@
 #### Major Change List
-- [controls/plugins (extensions)](https://github.com/slickgrid-stellar/slickgrid-universal/wiki/Migration-to-1.x#slickgrid-controlsplugins-extensions)... read below for more info
-  - replace Grid Menu `customItems` by `commandItems`, see [here](/slickgrid-stellar/slickgrid-universal/wiki/Migration-to-1.x#grid-menu-customitems-renamed-to-commanditems)
-  - remove all `image` options in favor of css classes, see [here](/slickgrid-stellar/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
-- [CSS/SASS Styling Changes](https://github.com/slickgrid-stellar/slickgrid-universal/wiki/Migration-to-1.x#csssass-styling-changes)
+- [controls/plugins (extensions)](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#slickgrid-controlsplugins-extensions)... read below for more info
+  - replace Grid Menu `customItems` by `commandItems`, see [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#grid-menu-customitems-renamed-to-commanditems)
+  - remove all `image` options in favor of css classes, see [here](/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#images-are-removed-in-favor-of-css-classes)
+- [CSS/SASS Styling Changes](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-1.x#csssass-styling-changes)
 
 
 ### @deprecated Code (removed)

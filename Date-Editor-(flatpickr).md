@@ -1,18 +1,18 @@
 ##### index
 - [Editor Options](#editor-options) 
 - [Custom Validator](#custom-validator) 
-- See the [Editors - Wiki](/slickgrid-stellar/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
+- See the [Editors - Wiki](/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
 ### Information
 The Date Editor is provided through an external library named [Flatpickr](https://flatpickr.js.org/examples/) and all options from that library can be added to your `editorOptions` (see below [Editor Options]()), so in order to add things like minimum date, disabling dates, ... just review all the [Flatpickr Examples](https://flatpickr.js.org/examples/) and then add them into `editorOptions`. Also just so you know, `editorOptions` is use by all other editors as well to expose external library like Flatpickr, Multiple-Select.js, etc...
 
 ### Demo
-[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example12) | [Demo Component](/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example12) | [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example12.ts)
 
 ### Editor Options
 You can use any of the Flatpickr [options](https://flatpickr.js.org/options/) by adding them to `editorOptions` as shown below.
 
-#### [FlatpickrOption](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/flatpickrOption.interface.ts) Interface.
+#### [FlatpickrOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/flatpickrOption.interface.ts) Interface.
 
 ```ts
 initializeGrid() {
@@ -38,7 +38,7 @@ isWeekendDay(date: Date): boolean {
 ```
 
 ### Custom Validator
-You can add a Custom Validator from an external function or inline (inline is shown below and comes from [Example 12](https://slickgrid-stellar.github.io/slickgrid-universal/#/example12))
+You can add a Custom Validator from an external function or inline (inline is shown below and comes from [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12))
 ```ts
 initializeGrid() {
   this.columnDefinitions = [

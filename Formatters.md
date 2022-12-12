@@ -15,7 +15,7 @@ A good example of a `Formatter` could be a column name `isActive` which is a `bo
 For a [UI sample](#ui-sample), scroll down below.
 
 ### Provided Formatters
-`Slickgrid-Universal` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37).
+`Slickgrid-Universal` ships with a few `Formatters` by default which helps with common fields, you can see the [entire list here](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37).
 
 #### List of provided `Formatters`
 - `alignCenter`: Align cell value to the center (alias to `Formatters.center`)
@@ -72,7 +72,7 @@ For a [UI sample](#ui-sample), scroll down below.
 - `uppercase`: Takes a value and displays it all uppercase
 - `yesNo` : Takes a boolean value and display a string 'Yes' or 'No'
 
-**Note:** The list might not always be up to date, you can refer to the [Formatters export](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37) to know exactly which ones are available.
+**Note:** The list might not always be up to date, you can refer to the [Formatters export](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/index.ts#L37) to know exactly which ones are available.
 
 ### Usage
 To use any of them, you need to import `Formatters` from `Slickgrid-Universal` and add a `formatter: ...` in your column definitions as shown below:
@@ -208,7 +208,7 @@ const myCustomCheckboxFormatter: Formatter = (row: number, cell: number, value: 
 ```
 
 ### More Complex Example
-If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
+If you need to add more complex logic to a `Formatter`, you can take a look at the [percentCompleteBar](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/formatters/percentCompleteBarFormatter.ts) `Formatter` for more inspiration.
 
 ## Common Formatter Options
 You can set some defined common Formatter Options in your Grid Options through the `formatterOptions` in the Grid Options (locally or globally) as seen below, and/or independently through the column definition `params` (the option names are the same in both locations)

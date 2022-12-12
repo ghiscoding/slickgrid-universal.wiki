@@ -6,15 +6,15 @@
 - [Perform an Action after Inline Edit](#perform-an-action-after-inline-edit)
 - [How to prevent Editor from going to the next bottom cell](#how-to-prevent-editor-from-going-to-the-next-bottom-cell)
 - [onClick Action Editor (icon click)](#onclick-action-editor-icon-click)
-- [AutoComplete Editor](/slickgrid-stellar/slickgrid-universal/wiki/AutoComplete-Editor)
-- [Select (single/multi) Editors](/slickgrid-stellar/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple))
+- [AutoComplete Editor](/ghiscoding/slickgrid-universal/wiki/AutoComplete-Editor)
+- [Select (single/multi) Editors](/ghiscoding/slickgrid-universal/wiki/Select-Dropdown-Editor-(single,multiple))
 - [Validators](#validators)
    - [Custom Validator](#custom-validator)
 - [Disabling specific cell Edit](#disabling-specific-cell-edit)
 - [Editors on Mobile Phone](#editors-on-mobile-phone)
 
 ## Description
-`Slickgrid-Universal` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/slickgrid-stellar/slickgrid-universal/tree/master/packages/common/src/editors).
+`Slickgrid-Universal` ships with a few default inline editors (checkbox, dateEditor, float, integer, text, longText). You can see the full list [here](/ghiscoding/slickgrid-universal/tree/master/packages/common/src/editors).
 
 **Note:** For the Float Editor, you can provide decimal places with `params: { decimals: 2 }` to your column definition else it will be 0 decimal places by default.
 
@@ -23,7 +23,7 @@ Editors won't work without the flag `enableCellNavigation: true` set in your Gri
 
 ### Demo
 ##### with plain javascript/jQuery
-[Demo Page](https://slickgrid-stellar.github.io/slickgrid-universal/#/example03) / [Demo ViewModel](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/web-demo-vanilla-bundle/src/examples/example03.ts)
+[Demo Page](https://ghiscoding.github.io/slickgrid-universal/#/example03) / [Demo ViewModel](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/web-demo-vanilla-bundle/src/examples/example03.ts)
 
 
 ### How to use Inline Editors
@@ -116,13 +116,13 @@ So to make it more clear, the `saveOutputType` is the format that will be sent t
 
 ## Perform an action After Inline Edit
 #### Recommended way
-What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/slickgrid-stellar/slickgrid-universal/wiki/Grid-&-DataView-Events)
+What is ideal is to bind to a SlickGrid Event, for that you can take a look at this [Wiki - On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
 
 #### Not recommended
 You could also, perform an action after the item changed event with `onCellChange`. However, this is not the recommended way, since it would require to add a `onCellChange` on every every single column definition.
 
 ## Custom Inline Editor
-To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it.
+To create a Custom Editor, you need to create a `class` that will extend the [`Editors` interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/editor.interface.ts) and then use it in your grid with `editor: { model: myCustomEditor }` and that should be it.
 
 Once you are done with the class, just reference it's class name as the `editor`, for example:
 
@@ -170,7 +170,7 @@ this.gridOptions = {
 ```
 
 ## OnClick Action Editor (icon click)
-Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/slickgrid-stellar/slickgrid-universal/wiki/Formatters)).
+Instead of an inline editor, you might want to simply click on an edit icon that could call a modal window, or a redirect URL, or whatever you wish to do. For that you can use the inline `onCellClick` event and define a callback function for the action (you could also create your own [Custom Formatter](https://github.com/ghiscoding/slickgrid-universal/wiki/Formatters)).
 - The `Formatters.editIcon` will give you a pen icon, while a `Formatters.deleteIcon` is an "x" icon
 ```javascript
 this.columnDefinitions = [

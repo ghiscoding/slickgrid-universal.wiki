@@ -46,7 +46,7 @@
 - [x] Bundle Creation (vanilla bundle)
   - [x] Eventually add Unit Tests as a Pre-Bundle task
 - [x] Remove any Deprecated code
-  - [x] Create and Update the [Migration Guide](https://github.com/slickgrid-stellar/slickgrid-universal/wiki/Migration-for-Angular-Aurelia-Slickgrid) for Angular/Aurelia
+  - [x] Create and Update the [Migration Guide](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-for-Angular-Aurelia-Slickgrid) for Angular/Aurelia
 - [x] Add simple input bindings in the demo (e.g. pinned rows input)
 - [x] Add possibility to use SVG instead of Font Family
 - [x] Add Typings (interfaces) for Slick Grid & DataView objects

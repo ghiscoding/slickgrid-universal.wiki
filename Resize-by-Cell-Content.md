@@ -4,7 +4,7 @@
 - [Resize by Content - Column Options](#resize-by-content---column-options)
 
 ### Demo
-[Demo](https://slickgrid-stellar.github.io/slickgrid-universal/#/example14) / [Demo Component](/slickgrid-stellar/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example14.ts)
+[Demo](https://ghiscoding.github.io/slickgrid-universal/#/example14) / [Demo Component](/ghiscoding/slickgrid-universal/blob/master/examples/webpack-demo-vanilla-bundle/src/examples/example14.ts)
 
 ### Description
 The default of Slickgrid-Universal is to fit all columns in the container viewport and for the most part that is a good resize to use and it's fast. However if your grid has a lot of columns then doing a fit to viewport is not exactly great, you have lot of columns a few of these columns will become too small (we strongly suggest adding `minWidth` to every column) and you'll start seeing ellipsis to a few of these columns.
@@ -49,7 +49,7 @@ defineGrid() {
 ```
 
 ### Resize by Content - Grid Options
-There a few grid options that you can change to override the default resize options. We listed the grid options below for the resize and they should all be there but just in case, you should also check the [GridOption](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts) and [ResizeByContentOption](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/resizeByContentOption.interface.ts) interface.
+There a few grid options that you can change to override the default resize options. We listed the grid options below for the resize and they should all be there but just in case, you should also check the [GridOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/gridOption.interface.ts) and [ResizeByContentOption](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/resizeByContentOption.interface.ts) interface.
 
 ```ts
 export interface GridOption {
@@ -107,7 +107,7 @@ export interface ResizeByContentOption {
 ```
 
 ### Resize by Content - Column Options
-We listed the column definition options below for the resize and they should all be there but just in case, you should also check the [Column](https://github.com/slickgrid-stellar/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts) interface.
+We listed the column definition options below for the resize and they should all be there but just in case, you should also check the [Column](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/column.interface.ts) interface.
 
 ```ts
 export interface Column {
