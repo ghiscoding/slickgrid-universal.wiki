@@ -15,7 +15,7 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 
 ### Step 2. load Slickgrid
 
-#### 2.1 First Approach (not recommended though, we moved to [section 2.2](#22-second-approach-much-easier-implementation-recommended) which is now the recommended approach)
+#### 2.1 First Approach
 Create all the Static Resources that are required by Slickgrid as shown below (they could be different names in your org).
 **NOTE:** We now use the simpler and [Easier Implementation](https://github.com/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC)#easier-implementation)
 
@@ -40,6 +40,9 @@ In the same file, load all external files with `connectedCallback` and get your 
 Notice below that in the `gridOptions`, there is a flag `useSalesforceDefaultGridOptions` that was added specifically for Salesforce project, it will internally use these [grid options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-bundle/src/salesforce-global-grid-options.ts) for Salesforce (these options are merged with the following default [grid options](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts)).
 
 ###### Component
+
+_*Note* loading of static files could be handled by an external helper component (see [section 2.2](#22-second-approach-much-easier-implementation-recommended) which our recommended approach)_
+
 ```js
 import { LightningElement, api, wire } from 'lwc';
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
