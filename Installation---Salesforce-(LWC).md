@@ -14,6 +14,8 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 | `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | filename is `slickgrid-vanilla-bundle.zip` but we named our static resource **`Sf_SlickGrid`** |
 
 ### Step 2. load Slickgrid
+
+#### 2.1 First Approach (not recommended though, we moved to section 2.2 which is now the recommended approach)
 Create all the Static Resources that are required by Slickgrid as shown below (they could be different names in your org).
 **NOTE:** We now use the simpler and [Easier Implementation](https://github.com/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC)#easier-implementation)
 
@@ -126,8 +128,8 @@ export default class YourComponent extends LightningElement {
 }
 ```
 
-### Easier Implementation
-**NOTE:** in our implementation, we moved all the common css/script loading into a `slickGridHelper` LWC component and we then use a much simpler import.
+#### 2.2 Second Approach, Much Easier Implementation (recommended)
+**NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allow us much simpler imports in our external components (see below in the next paragraph).
 
 ```javascript
 import jQuery_bundle from '@salesforce/resourceUrl/jQuery3';
@@ -164,7 +166,7 @@ export async function loadResources(component) {
     GridBundle = Slicker.GridBundle;
 }
 ```
-and then it becomes easier for us to simply call the following lines of code (and also this way is more aligned with all the other Wikis)
+finally it becomes much simpler to call just a couple of lines of code in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace)
 ```javascript
 import { Editors, Filters, Formatters, GridBundle, loadResources } from 'c/slickGridHelper';
 
