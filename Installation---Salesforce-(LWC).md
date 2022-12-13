@@ -16,8 +16,8 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 ### Step 2. load Slickgrid
 
 #### 2.1 First Approach
-Create all the Static Resources that are required by Slickgrid as shown below (they could be different names in your org).
-**NOTE:** We now use the simpler and [Easier Implementation](https://github.com/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC)#easier-implementation)
+Create all the Static Resources that are required by Slickgrid-Universal as shown below (they could have different names in your org).
+
 
 ###### View
 ```html
@@ -131,7 +131,7 @@ export default class YourComponent extends LightningElement {
 }
 ```
 
-#### 2.2 Second Approach, Much Easier Implementation (recommended)
+#### 2.2 Second Approach for loading Static Resources, Recommended Approach
 **NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allow us much simpler imports in our external components (see below in the next paragraph).
 
 ```javascript
@@ -169,7 +169,9 @@ export async function loadResources(component) {
     GridBundle = Slicker.GridBundle;
 }
 ```
+
 finally it becomes much simpler to call just a couple of lines of code in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace)
+
 ```javascript
 import { Editors, Filters, Formatters, GridBundle, loadResources } from 'c/slickGridHelper';
 
@@ -185,4 +187,4 @@ export default class SlickGridDemo extends LightningElement {
     this.isResourceLoaded = true;
   }
 }
-        
+```
