@@ -170,7 +170,7 @@ export async function loadResources(component) {
 }
 ```
 
-finally it becomes much simpler to call just a couple of lines of code in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace)
+and finally setup of Slickgrid becomes a lot more simplified in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace)
 
 ```javascript
 import { Editors, Filters, Formatters, GridBundle, loadResources } from 'c/slickGridHelper';
