@@ -42,7 +42,27 @@ The available built-in `Aggregators` are
 - `Aggregators.Distinct` (will show distinct value)
 
 ### Group Totals Formatter
-When defining your column definitions, you will need to decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question (a Formatter for the group total). For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like this:
+When defining your column definitions, you will need to decide which of the column will have an aggregate. Once that decision is made, you will add a `groupTotalsFormatter` to that column definition in question (a Formatter for the group total). For example, let say that we have a cost and we want a total sum grouped by a duration, the code would look like below.
+
+##### Available Group Total Formatters
+You can see the full list under [`groupingFormatters.index.ts`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/grouping-formatters/groupingFormatters.index.ts)
+Note: the Group Total Formatters named as currency will have these extra `params` (`groupFormatterPrefix`, `groupFormatterSuffix`, `groupFormatterCurrencyPrefix`, `groupFormatterCurrencySuffix`) and also the other common Formatter `params` (`minDecimal`, `maxDecimal`, `decimalSeparator`, `thousandSeparator`, `displayNegativeNumberWithParentheses`). 
+
+- `avgTotalsPercentageFormatter`
+- `avgTotalsDollarFormatter`
+- `avgTotalsCurrencyFormatter`
+- `avgTotalsFormatter`
+- `minTotalsFormatter`
+- `maxTotalsFormatter`
+- `sumTotalsColoredFormatter`
+- `sumTotalsCurrencyFormatter`
+- `sumTotalsCurrencyColoredFormatter`
+- `sumTotalsDollarColoredBoldFormatter`
+- `sumTotalsDollarColoredFormatter`
+- `sumTotalsDollarBoldFormatter`
+- `sumTotalsDollarFormatter`
+- `sumTotalsFormatter`
+- `sumTotalsBoldFormatter`
 
 ##### ViewModel
 ```javascript
