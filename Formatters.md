@@ -32,6 +32,9 @@ For a [UI sample](#ui-sample), scroll down below.
   1. `{ id: 'firstName', field: 'user.firstName', formatter: Formatters.complexObject}`, will display the user's first name
   2. `{ id: 'firstName', field: 'user', labelKey: 'firstName', params: { complexField: 'user' }, ... }`
   3. `{ id: 'firstName', field: 'user', params: { complexField: 'user.firstName' }, ... }`
+- `currency`: will help with currency other than dollar (ie `€`), there are multiple `params` available for this formatter
+   - `currencyPrefix`, `currencySuffix`, `minDecimal`, `maxDecimal`, `numberPrefix`, `numberSuffix`, `decimalSeparator`, `thousandSeparator` and `displayNegativeNumberWithParentheses`
+   - the distinction between `numberPrefix` and `currencyPrefix` can be seen when using `displayNegativeNumberWithParentheses`, for example if we use `params: { currencyPrefix: '€', numberPrefix: 'Price ', numberSuffix: 'EUR' }`, with a value of `-12.432` the output will be "Price (€12.432) EUR"
 - `dateEuro`: Takes a Date object and displays it as an Euro Date format (DD/MM/YYYY)
 - `dateTimeEuro`: Takes a Date object and displays it as an Euro Date+Time format (DD/MM/YYYY HH:mm:ss)
 - `dateTimeShortEuro`: Takes a Date object and displays it as an Euro Date+Time (without seconds) format (DD/MM/YYYY HH:mm)
