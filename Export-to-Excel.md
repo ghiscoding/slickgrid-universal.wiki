@@ -308,6 +308,6 @@ this.gridOptions = {
 ```
 
 ##### Export Preview
-Below is a preview of what will look like
+Below is a preview of the previous customizations shown above
 
 ![image](https://user-images.githubusercontent.com/643976/208590003-b637dcda-5164-42cc-bfad-e921a22c1837.png)
