@@ -300,3 +300,8 @@ this.gridOptions = {
   registerExternalResources: [new ExcelExportService()],
 };
 ```
+
+##### Export Preview
+Below is a preview of what will look like
+
+![image](https://user-images.githubusercontent.com/643976/208590003-b637dcda-5164-42cc-bfad-e921a22c1837.png)
