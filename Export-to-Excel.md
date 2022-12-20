@@ -254,7 +254,7 @@ The Export to Excel handles all characters quite well, from Latin, to Unicode an
 You can customize the cell styling via `excelExportOptions` and `groupTotalsExcelExportOptions`
 
 Please note the following 
-- styling are applied on the entire column, not by cell.
+- styling are applied on the entire column (not by cell).
 - styling will override any format that might have been detected 
 - only works when `exportWithExcelFormat` is enabled (which is enabled by default in the global grid options)
 
