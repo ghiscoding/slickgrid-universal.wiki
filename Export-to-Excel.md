@@ -2,12 +2,12 @@
 - [Grid Options](#grid-options)
 - [Column Definition & Options](#column-definition-and-options)
 - [Custom Column Width](#custom-column-width)
+- [Custom Cell Styling](#custom-cell-styling)
 - [Styling the Header Titles](#styling-the-header-titles)
 - [Provide Custom Header Title](#provide-a-custom-header-title)
 - [Export from Button Click](#export-from-a-button-click-event)
 - [Show Loading Process Spinner](#show-loading-process-spinner)
 - [UI Sample](#ui-sample)
-- [Custom Cell Styling](#custom-cell-styling)
 
 ### Description
 You can Export to Excel, it will create an Excel file with the `.xlsx` default extension (you can also change it to be `.xls`). If you wish to export to CSV or other delimiter like Tab Delimited, you can refer to the other [Wiki - Export to File](/ghiscoding/slickgrid-universal/wiki/Export-to-File).
@@ -107,6 +107,9 @@ initializeGrid() {
 What we can see from the example, is that it will use all Formatters (when exist) on this grid, except for the last column "Completed" since that column has explicitly defined `exportWithFormatter: false`
 
 ### Custom Column Width
+
+**NOTE** now deprecated, please use [Custom Cell Styling](#custom-cell-styling) instead
+
 You can define a custom Excel column width (the width Excel's own width which is not in pixel). You can define a custom width per column (in your column definitions) and/or for the entire grid (in your grid options). 
 
 #### Per Column
@@ -248,15 +251,18 @@ The Export to Excel handles all characters quite well, from Latin, to Unicode an
 ![image](https://user-images.githubusercontent.com/643976/67049215-b1b2ed00-f103-11e9-8119-04f84d3e45c2.png)
 
 ### Custom Cell Styling
+You can customize the cell styling via `excelExportOptions` and `groupTotalsExcelExportOptions`
+
+Please note the following 
+- styling are applied on the entire column, not by cell.
+- styling will override any format that might have been detected 
+- only works when `exportWithExcelFormat` is enabled (which is enabled by default in the global grid options)
 
 ##### ViewModel
 ```ts
 this.columnDefinitions = [
   {
-    id: 'cost', name: 'Cost', field: 'cost',
-    minWidth: 70, width: 80,
-    sortable: true, filterable: true,
-    filter: { model: Filters.compoundInputNumber },
+    id: 'cost', name: 'Cost', field: 'cost', width: 80,
     type: FieldType.number,
     formatter: Formatters.currency,
     groupTotalsFormatter: GroupTotalFormatters.sumTotalsCurrency,
