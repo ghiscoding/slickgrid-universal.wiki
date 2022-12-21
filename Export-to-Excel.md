@@ -308,7 +308,7 @@ this.gridOptions = {
 };
 ```
 
-##### Cell Value Parser 
+#### Cell Value Parser 
 This is not recommended but if you have no other ways, you can also provide a cell value parser function callback to override what the system detected.
 
 ```ts
