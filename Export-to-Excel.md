@@ -308,7 +308,12 @@ this.gridOptions = {
 };
 ```
 
-#### Cell Value Parser 
+##### Export Preview
+Below is a preview of the previous customizations shown above
+
+![image](https://user-images.githubusercontent.com/643976/208590003-b637dcda-5164-42cc-bfad-e921a22c1837.png)
+
+### Cell Value Parser 
 This is not recommended but if you have no other ways, you can also provide a cell value parser function callback to override what the system detected.
 
 ```ts
@@ -340,8 +345,3 @@ this.columnDefinitions = [
   }
 ];
 ```
-
-##### Export Preview
-Below is a preview of the previous customizations shown above
-
-![image](https://user-images.githubusercontent.com/643976/208590003-b637dcda-5164-42cc-bfad-e921a22c1837.png)
