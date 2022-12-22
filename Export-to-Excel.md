@@ -255,8 +255,13 @@ The Export to Excel handles all characters quite well, from Latin, to Unicode an
 You can customize the cell styling via `excelExportOptions` and `groupTotalsExcelExportOptions`
 
 Please note the following 
-- styling are applied on the entire column (not by cell).
-- custom styling will override any format that might have been detected 
+- custom stylings & formats are applied on the entire column (not by cell).
+- custom stylings will override any format that might have been detected by the system
+- adding more custom stylings can impact file download time (especially on large dataset)
+  - in other words, it is recommended to only customize styling/format on the most important columns
+
+#### How does it work?
+Internally, the lib will detect the correct Excel cell format to for each column, it will do this only once per column and keep a reference of the Excel format for each column field. For every other rows afterward, it will reapply the previously saved format.
 
 ##### ViewModel
 ```ts
