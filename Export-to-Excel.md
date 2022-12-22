@@ -256,8 +256,7 @@ You can customize the cell styling via `excelExportOptions` and `groupTotalsExce
 
 Please note the following 
 - styling are applied on the entire column (not by cell).
-- styling will override any format that might have been detected 
-- only works when `exportWithExcelFormat` is enabled (which is enabled by default in the global grid options)
+- custom styling will override any format that might have been detected 
 
 ##### ViewModel
 ```ts
