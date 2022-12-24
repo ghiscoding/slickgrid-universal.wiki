@@ -259,6 +259,7 @@ Please note the following
 - custom stylings will override any format that might have been detected by the system
 - adding more custom stylings can impact file download time (especially on large dataset)
   - in other words, it is recommended to only customize styling/format on the most important columns
+- see all custom stylings & formats available in [excelExportOption.interface.ts](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/excelExportOption.interface.ts)
 
 #### How does it work?
 Internally, the lib will detect the correct Excel cell format to for each column, it will do this only once per column and keep a reference of the Excel format for each column field. For every other rows afterward, it will reapply the previously saved format.
