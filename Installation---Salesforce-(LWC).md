@@ -11,7 +11,7 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 | -------- | --- | ----------- |
 | `jQuery3` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQuery3.zip) | jQuery version 3.4.1 |
 | `jQueryUI` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQueryUI.zip) | jQuery UI version 1.12.x |
-| `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | filename is `slickgrid-vanilla-bundle.zip` but we named our static resource **`Sf_SlickGrid`** |
+| `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | the file name is `slickgrid-vanilla-bundle.zip` and we named our static resource **`Sf_SlickGrid`** but it could any name |
 
 ### Step 2. load Slickgrid
 
