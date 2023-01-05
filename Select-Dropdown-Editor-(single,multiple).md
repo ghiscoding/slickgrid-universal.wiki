@@ -68,6 +68,7 @@ interface ColumnEditor {
 ```ts
 this.columnDefinitions = [{
   id: 'firstName', name: 'First Name', field: 'user.firstName',
+  formatter: Formatters.complexObject, // the complex formatter is necessary, unless you provide a custom formatter
   editor: {
     model: Editors.SingleSelect,
     complexObjectPath: 'user.middleName',
