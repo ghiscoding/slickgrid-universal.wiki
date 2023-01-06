@@ -7,7 +7,7 @@ The first thing you'll need to do is to add 3 different dependencies as static r
 #### Here are the 3 static resource files
 Click on the `zip` link and then the `Download` button on the top right to download it locally, then upload it to your org.
 
-**Note:** Slickgrid-Universal dropped jQueryUI requirement, it now however require a new dependency named [SortableJS](https://github.com/SortableJS/Sortable) which need to be added as a static file in Salesforce. If you come from Slickgrid-Universal version 1.x, then you will also need to follow the [Migration Guide](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 2.x
+**Note:** Slickgrid-Universal 2.x dropped jQueryUI requirement, however it now requires a new dependency named [SortableJS](https://github.com/SortableJS/Sortable) which need to be added as a static file in Salesforce (see below). If you come from Slickgrid-Universal version 1.x, then you will also need to follow the [Migration Guide](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 2.x
 
 | Static Resource Name | Zip | Notes |
 | -------- | --- | ----------- |
