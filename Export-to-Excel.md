@@ -262,7 +262,7 @@ Please note the following
 - see all custom stylings & formats available in [excelExportOption.interface.ts](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/excelExportOption.interface.ts)
 
 #### How does it work?
-Internally, the lib will detect the correct Excel cell format to for each column, it will do this only once per column and keep a reference of the Excel format for each column field. For every other rows afterward, it will reapply the previously saved format.
+Internally, the lib will detect the correct Excel cell format for each column, it will do this only once per column and keep a reference of the Excel format it found for each column field. For every other rows afterward, it will reapply the previously saved format reference.
 
 ##### ViewModel
 ```ts
