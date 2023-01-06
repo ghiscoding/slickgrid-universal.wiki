@@ -14,7 +14,7 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 | `jQuery3` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQuery3.zip) | jQuery version 3.4.1 |
 | ~`jQueryUI`~ | ~[zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQueryUI.zip)~ | ~jQuery UI version 1.12.x (for SlickGrid-Universal 1.x)~ |
 | `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | the file name is `slickgrid-vanilla-bundle.zip` and we named our static resource **`Sf_SlickGrid`** but it could any name |
-| `SortableJS` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/sf_SortableJS.zip) | [SortableJS](https://github.com/SortableJS/Sortable) version 1.15.0 (for SlickGrid-Universal 2.x) |
+| `SortableJS` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/sf_SortableJS.zip) | [SortableJS](https://github.com/SortableJS/Sortable) version 1.15.0 (new for SlickGrid-Universal >=2.x) |
 
 ### Step 2. load Slickgrid
 
