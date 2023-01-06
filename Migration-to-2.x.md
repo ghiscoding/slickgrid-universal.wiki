@@ -16,8 +16,8 @@ This new release is rather small for the developer, but a lot have changed inter
 
 ### @deprecated Code
 ##### Text Export Service
-- `exportOptions` was renamed to `textExportOptions`
 - `enableExport` was renamed to `enableTextExport`
+- `exportOptions` was renamed to `textExportOptions`
 
 ##### SASS - Autocomplete 
 Since we replaced the jQueryUI Autocomplete with the 3rd party lib [Kraaden Autocomplete](https://github.com/kraaden/autocomplete) (see below), there are a few SASS/CSS variables that we no longer need and were removed.
