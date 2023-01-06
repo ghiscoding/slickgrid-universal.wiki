@@ -136,8 +136,8 @@ export default class YourComponent extends LightningElement {
 }
 ```
 
-#### 2.2 Second Approach for loading Static Resources, Recommended Approach
-**NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allow us much simpler imports in our external components (see below in the next paragraph).
+#### 2.2 Second Approach for loading Static Resources (Recommended Approach)
+**NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allowed us to have a much simpler imports in our external components (see next paragraph below).
 
 ```javascript
 import jQuery_bundle from '@salesforce/resourceUrl/jQuery3';
@@ -146,6 +146,8 @@ import sf_sortablejs_bundle from '@salesforce/resourceUrl/sf_SortableJS'; // for
 import sf_slickGrid_bundle from '@salesforce/resourceUrl/Sf_SlickGrid';
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 
+// declare variables for all types, this will allow us to use `Formatters.bold` instead of `Slicker.Formatters.bold`
+// all Wikis are written without the `Slicker` namespace, so doing this approach is better
 export const Aggregators = {};
 export const BindingService = {};
 export const Editors = {};
@@ -177,7 +179,7 @@ export async function loadResources(component) {
 }
 ```
 
-and finally setup of Slickgrid becomes a lot more simplified in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace)
+and finally the setup of Slickgrid becomes a lot more simplified in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace and is closer to what we do in TypeScript)
 
 ```javascript
 import { Editors, Filters, Formatters, GridBundle, loadResources } from 'c/slickGridHelper';
