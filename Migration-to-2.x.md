@@ -15,7 +15,7 @@ This new release is rather small for the developer, but a lot have changed inter
 ~Since we dropped jQueryUI, and we were using jQueryUI Slider for the `Filters.SliderRange`, we had to remove the Slider Range and we don't currently have a replacement at the moment, though it might come in the future.~  Slider Range Filter is back in version **[v2.1.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v2.1.0)** release (see [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14)).
 
 ### @deprecated Code
-##### Text Export Service
+##### Text Export Service (see [code change](#text-export-service-1) sample)
 - `enableExport` was renamed to `enableTextExport`
 - `exportOptions` was renamed to `textExportOptions`
 
