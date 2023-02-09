@@ -6,8 +6,7 @@
 - [Using Remote API](#using-external-remote-api)
   - [Basic Usage](#remote-api-basic)
   - [Basic Usage with Object Result (**preferred way**)](#remote-api-basic-with-object-result)
-  - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](#remote-api-with-renderitem--custom-layout-tworows-or-fourcorners)
-  - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
+  - [with `renderItem` + custom Layout (`twoRows` or `fourCorners`)](#remote-api-renderitem-callback--custom-layout-tworows-or-fourcorners)
   - [Custom Styling - SASS variables](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L141)
 - [Force User Input](#autocomplete---force-user-input)
 - [How to change drop container dimensions?](#how-to-change-drop-container-dimensions)
@@ -96,7 +95,7 @@ this.columnDefinitions = [
 ```
 
 ### Editor Options (`AutocompleterOption` interface)
-All the available options that can be provided as `editorOptions` to your column definitions can be found under this [AutocompleterOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/autocompleterOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the jQueryUI autocomplete library. 
+All the available options that can be provided as `editorOptions` to your column definitions can be found under this [AutocompleterOption interface](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/interfaces/autocompleterOption.interface.ts) and you should cast your `editorOptions` to that interface to make sure that you use only valid options of the autocomplete library. 
 
 ```ts
 editor: {
@@ -111,7 +110,7 @@ editor: {
 You could also use external 3rd party Web API (can be JSONP query or regular JSON). This will make a much shorter result since it will only return a small subset of what will be displayed in the AutoComplete Editor or Filter. For example, we could use GeoBytes which provide a JSONP Query API for the cities of the world, you can imagine the entire list of cities would be way too big to download locally, so this is why we use such API.
 
 ### Remote API (basic)
-The basic functionality will use built-in jQuery UI styling that is to display a label/value pair item result.
+The basic functionality will use built-in 3rd party lib styling that is to display a label/value pair item result.
 
 ##### Component
 ```javascript
@@ -240,12 +239,12 @@ export class GridBasicComponent {
 }
 ```
 
-### Remote API with jQuery UI `_renderItem` callback + custom layout (`twoRows` or `fourCorners`)
+### Remote API `renderItem` callback + custom layout (`twoRows` or `fourCorners`)
 #### See animated gif ([twoRows](#with-tworows-custom-layout-without-optional-left-icon) or [fourCorners](#with-fourcorners-custom-layout-with-extra-optional-left-icon))
-The previous example can also be written using the jQuery UI `_renderItem` callback and adding `classes`, this is actually what Slickgrid-Universal does internally, you can do it yourself if you wish to have more control on the render callback result. 
+The previous example can also be written using the `renderItem` callback and adding `classes`, this is actually what Slickgrid-Universal does internally, you can do it yourself if you wish to have more control on the render callback result. 
 
 ##### Component
-```javascript
+```typescript
 export class GridBasicComponent {
   columnDefinitions: Column[];
   gridOptions: GridOption;
@@ -297,28 +296,26 @@ export class GridBasicComponent {
             },
           } as AutocompleterOption,
           callbacks: {
-             // callback on the jQuery UI AutoComplete on the instance, example from https://jqueryui.com/autocomplete/#custom-data
-             _renderItem: (ul: HTMLElement, item: any) => {
-                const template = `<div class="autocomplete-container-list">
-                      <div class="autocomplete-left">
-                        <!--<img src="http://i.stack.imgur.com/pC1Tv.jpg" width="50" />-->
-                        <span class="mdi ${item.icon} mdi-26px"></span>
-                      </div>
-                      <div>
-                        <span class="autocomplete-top-left">
-                          <span class="mdi ${item.itemTypeName === 'I' ? 'mdi-information-outline' : 'mdi-content-copy'} mdi-14px"></span>
-                          ${item.itemName}
-                        </span>
-                      <div>
+             // callback on the AutoComplete on the instance
+             renderItem: {
+                templateCallback: (item: any) => {
+                  return `<div class="autocomplete-container-list">
+                    <div class="autocomplete-left">
+                      <!--<img src="http://i.stack.imgur.com/pC1Tv.jpg" width="50" />-->
+                      <span class="mdi ${item.icon} mdi-26px"></span>
                     </div>
                     <div>
-                      <div class="autocomplete-bottom-left">${item.itemNameTranslated}</div>
-                    </div>`;
-
-                return $('<li></li>')
-                  .data('item.autocomplete', item)
-                  .append(template)
-                  .appendTo(ul);
+                      <span class="autocomplete-top-left">
+                        <span class="mdi ${item.itemTypeName === 'I' ? 'mdi-information-outline' : 'mdi-content-copy'} mdi-14px"></span>
+                        ${item.itemName}
+                      </span>
+                      <span class="autocomplete-top-right">${formatNumber(item.listPrice, 2, 2, false, '$')}</span>
+                    <div>
+                  </div>
+                  <div>
+                    <div class="autocomplete-bottom-left">${item.itemNameTranslated}</div>
+                    <span class="autocomplete-bottom-right">Type: <b>${item.itemTypeName === 'I' ? 'Item' : item.itemTypeName === 'C' ? 'PdCat' : 'Cat'}</b></span>
+                  </div>`;
               }
           },
         },
@@ -453,7 +450,7 @@ this.columnDefinitions = [
 ```
 
 ## Animated Gif Demo
-### Basic (default jQuery UI layout)
+### Basic (default layout)
 ![](https://user-images.githubusercontent.com/643976/50624023-d5e16c80-0ee9-11e9-809c-f98967953ba4.gif)
 
 ### with `twoRows` custom layout (without optional left icon)
