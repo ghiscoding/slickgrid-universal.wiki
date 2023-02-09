@@ -10,6 +10,7 @@
   - [with jQueryUI `_renderItem` callback + custom Layout (`twoRows` or `fourCorners`)](#remote-api-with-jquery-ui-_renderitem-callback--custom-layout-tworows-or-fourcorners)
   - [Custom Styling - SASS variables](/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss#L141)
 - [Force User Input](#autocomplete---force-user-input)
+- [How to change drop container dimensions?](#how-to-change-drop-container-dimensions)
 - [Animated Gif Demo](#animated-gif-demo)
   - See the [Editors - Wiki](https://github.com/ghiscoding/slickgrid-universal/wiki/Editors) for more general info about Editors (validators, event handlers, ...)
 
@@ -423,6 +424,33 @@ If you want to add the autocomplete functionality but want the user to be able t
   ];
 ```
 You can also use the `minLength` to limit the autocomplete text to `0` characters or more, the default number is `3`.
+
+### How to change drop container dimensions?
+You might want to change the dimensions of the drop container, this 3rd party library has a `customize` method to deal with such a thing. Slickgrid-Universal itself is removing the width using this method, you can however override this method to change the drop container dimensions
+
+```ts
+this.columnDefinitions = [
+  {
+    id: 'product', name: 'Product', field: 'product', filterable: true, 
+    editor: {
+      model: Editors.autocompleter,
+      alwaysSaveOnEnterKey: true,
+
+      // example with a Remote API call
+      editorOptions: {
+        minLength: 1,
+        fetch: (searchTerm, callback) => {
+          // ...
+        },
+        customize: (_input, _inputRect, container) => {
+          // change drop container dimensions
+          container.style.width = '250px';
+          container.style.height = '325px';
+        },
+      } as AutocompleterOption,
+    },
+];
+```
 
 ## Animated Gif Demo
 ### Basic (default jQuery UI layout)
