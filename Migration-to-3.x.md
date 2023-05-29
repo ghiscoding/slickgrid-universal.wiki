@@ -16,7 +16,7 @@ In our previous v2.0 release (see [Migration to v2.0](https://github.com/ghiscod
 **NOTE:** if you come from an earlier version other than 1.x, please make sure to follow each migration in their respected order
 
 ## Changes
-### Replaced `multiple-select-modified` with [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla)
+### Replaced `multiple-select` with [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla)
 This change was required because the previous library was a jQuery based lib, so I rewrote the lib as a new native lib to drop jQuery. However with this change, there were a couple of options that were dropped and/or modified. 
 
 ```diff
