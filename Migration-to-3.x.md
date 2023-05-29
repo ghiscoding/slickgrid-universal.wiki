@@ -65,7 +65,7 @@ and that's about it, the migration is relatively simple as you can see :)
 ---
 
 ### File Size Comparisons
-Comparing with the folder properties with "size on disk" on Windows, it looks we're averaging 4-5% smaller in our new release without jQuery.
+The comparison below was made by looking at the folder properties from "size on disk" on Windows, and it looks like we're averaging 4-5% smaller size in our new release by removing jQuery.
 
 ###### Slickgrid-Universal
 | File                        | before | after | diff | % diff |
