@@ -70,5 +70,5 @@ The comparison below was made by looking at the folder properties from "size on 
 ###### Slickgrid-Universal
 | File                        | before | after | diff | % diff |
 |---------------------|--------|-------|-----|----|
-| [SF Bundle Zip File](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/vanilla-force-bundle/dist-grid-bundle-zip) | 624Kb (638,976) | 596Kb (610,304) | 28Kb | 4.48% smaller |
-| [GitHub Vite Demo Website](https://ghiscoding.github.io/slickgrid-universal/) | 4.99Mb (5,234,688) | 4.72Mb (4,956,160) | 0.27Mb (or 272Kb) | 4.07% smaller |
+| [SF Bundle Zip File](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/vanilla-force-bundle/dist-grid-bundle-zip) | 624Kb (638,976) | 596Kb (610,304) | -28Kb | 4.48% smaller |
+| [GitHub Vite Demo Website](https://ghiscoding.github.io/slickgrid-universal/) | 4.99Mb (5,234,688) | 4.72Mb (4,956,160) | -0.27Mb (or -272Kb) | 4.07% smaller |
