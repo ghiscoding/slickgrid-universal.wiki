@@ -6,10 +6,10 @@ In our previous v2.0 release (see [Migration to v2.0](https://github.com/ghiscod
 2. build size should be smaller (see table below) 
 
 #### Major Changes - Quick Summary
-- minimum requirements
-  - `@slickgrid-universal/rxjs` dependency now requires RxJS `>=8.7.1`
+- minimum requirements bump
+  - [`@slickgrid-universal/rxjs-observable`](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/rxjs-observable) package now requires RxJS `>=8.7.1`
 - we dropped jQuery requirement
-  - it also required us to rewrite the `multiple-select-modified` (jQuery based lib) into a new [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla) lib which is native and has zero dependencies
+  - it also required us to rewrite the multiple-select (jQuery based lib) into a brand new [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla) lib which is native and has zero dependency
 
 ---
 
