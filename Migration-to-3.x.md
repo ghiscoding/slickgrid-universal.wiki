@@ -9,7 +9,7 @@ In our previous v2.0 release (see [Migration to v2.0](https://github.com/ghiscod
 - minimum requirements bump
   - [`@slickgrid-universal/rxjs-observable`](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/rxjs-observable) package now requires RxJS `>=8.7.1`
 - we dropped jQuery requirement
-  - it also required us to rewrite the multiple-select (jQuery based lib) into a brand new [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla) lib which is native and has zero dependency
+  - it also required us to rewrite the `multiple-select` (jQuery based lib) into a brand new [`multiple-select-vanilla`](https://github.com/ghiscoding/multiple-select-vanilla) lib which is now native and has zero dependency
 
 ---
 
@@ -60,7 +60,7 @@ this.columnDefinitions = [{
 ```
 
 ### Final Note
-and that's about it, the migration should be quick to complete
+and that's about it, the migration is relatively simple as you can see :)
 
 ---
 
