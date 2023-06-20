@@ -232,7 +232,7 @@ So if we take all of these informations and we want to create our own Custom Edi
 ```ts
 const myCustomTitleValidator: EditorValidator = (value: any, args: EditorArgs) => {
   // you can get the Editor Args which can be helpful, e.g. we can get the Translate Service from it
-  const grid = args && args.grid;
+  const grid = args?.grid;
   const gridOptions = (grid && grid.getOptions) ? grid.getOptions() : {};
   const i18n = gridOptions.i18n;
 
@@ -285,8 +285,8 @@ This can be answered by searching on Stack Overflow Stack Overflow and this is t
   }
 
   handleOnBeforeEditVerifyCellIsEditable(event) {
-        const eventData = event.detail.eventData;
-        const args = event && event.detail && event.detail.args;
+        const eventData = event?.detail?.eventData;
+        const args = event?.detail?.args;
         const { column, item, grid } = args;
 
         if (column && item) {
