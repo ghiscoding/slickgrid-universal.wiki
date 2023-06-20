@@ -22,11 +22,15 @@ export class GridExample {
     this.sgb = new Slicker.GridBundle(gridContainerElm, this.columnDefinitions, this.gridOptions, dataset);
   }
 
-  handleOnCellClicked(e, args) {
+  handleOnCellClicked(event) {
+    const args = event?.detail?.args;
+    const eventData = event?.detail?.eventData;
     // do something
   }
 
-  handleOnCellChanged(e, args) {
+  handleOnCellChanged(event) {
+    const args = event?.detail?.args;
+    const eventData = event?.detail?.eventData;
     this.updatedObject = args.item;
     this.sgb.resizerService.resizeGrid(10);
   }
