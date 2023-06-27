@@ -178,6 +178,17 @@ customTooltip: {
 },
 ```
 
+#### Regular tooltip max length
+By default the custom tooltip text will be limited, and potentially truncated, to 650 characters in order to keep the tooltip with a size that is not too large. You could change the grid option setting with this
+
+```ts
+this.gridOptions = {
+  customTooltip: {
+    tooltipTextMaxLength: 650,
+  },
+}
+```
+
 ### How to delay the opening of a tooltip?
 #### delay a Tooltip with Formatter 
 There are no built-in option to delay a custom tooltip because it would add too much code complexity to the codebase, however you can simply do that by taking advantage of the Async Custom Tooltip. The only thing you might want to do though is to have the first custom tooltip `formatter` to return an empty string (so it won't show a loading tooltip) and then use the `asyncPostFormatter` for the tooltip (note that it will **not** read the cell formatter, if you have requirement for that then simply combined formatter into an external formatter function, see 2nd examples below).
