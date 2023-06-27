@@ -8,6 +8,7 @@
   - [on Column Header (title)](#column-header-custom-tooltip-with-headerformatter) with `headerFormatter`
   - [on Column Header row (filter)](#column-header-custom-tooltip-with-headerrowformatter) with `headerRowFormatter`
   - [with regular `[title]` attribute](#regular-tooltip-with-a-title-attribute)
+  - [tooltip text length](#regular-tooltip-max-length)
 - [How to delay the opening of a tooltip?](#how-to-delay-the-opening-of-a-tooltip)
   - [delay a tooltip with Formatter](#delay-a-tooltip-with-formatter)
   - [delay a Regular Tooltip](#delay-a-regular-tooltip)
