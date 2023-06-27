@@ -54,6 +54,7 @@ For a [UI sample](#ui-sample), scroll down below.
 - `dollarColoredBoldFormatter`: Display the value as 2 decimals formatted with dollar sign '$' at the end of of the value, change color of text to red/green on negative/positive value, show it in bold font weight as well
 - `editIcon`: add an edit icon using Font Awesome (`fa-pencil`), you can change the color via the CSS class `edit-icon`.
 - `fakeHyperlink`: takes any text value and display it as a fake a hyperlink
+   - it simply wraps the value like this `<span class="fake-hyperlink">value</span>` you then need to provide global CSS for it `.fake-hyperlink:hover { text-decoration: underline; }`
 - `hyperlink`: takes a URL cell value and wraps it into a clickable hyperlink `<a href="value">value</a>`
    - the cell value **must contain** (`ftp://abc`, `http://abc` or `https://abc`), if it doesn't then use `fakeHyperlink`
 - `hyperlinkUriPrefix`: format a URI prefix into an hyperlink
