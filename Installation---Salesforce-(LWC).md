@@ -2,7 +2,7 @@
 This document shows how to get this Slickgrid bundle working with Salesforce LWC (Lighning Web Component). 
 
 ### Step 1. install dependencies (static resources) one time setup in your org
-The first thing you'll need to do is to add 3 different dependencies as static resources, you can see below the name of each static resources we use in our Salesforce org (you can name then differently). The resource named `Sf_SlickGrid` comes from the zip file that gets created every time a new dist build is updated, the zip file can be downloaded [here](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/vanilla-force-bundle/dist-grid-bundle-zip). 
+The first thing you'll need to do is to add the slickgrid bundle zip file as a new static resource, you can see below the name that we used in our Salesforce org (you can name then differently). The resource named `Sf_SlickGrid` comes from the zip file that gets created every time a new dist build is updated, the zip file can be downloaded [here](https://github.com/ghiscoding/slickgrid-universal/tree/master/packages/vanilla-force-bundle/dist-grid-bundle-zip). 
 
 #### Here are the 3 static resource files
 Click on the `zip` link and then the `Download` button on the top right to download it locally, then upload it to your org.
@@ -13,7 +13,7 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 
 | Static Resource Name | Zip | Notes |
 | -------- | --- | ----------- |
-| `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | the file name is `slickgrid-vanilla-bundle.zip` and we named our static resource **`Sf_SlickGrid`** but it could any name |
+| `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | the file name is `slickgrid-vanilla-bundle.zip` and we named our static resource as **`Sf_SlickGrid`** but it could be any name really |
 
 ### Step 2. load Slickgrid
 
@@ -43,7 +43,7 @@ Notice below that in the `gridOptions`, there is a flag `useSalesforceDefaultGri
 
 ###### Component
 
-_*Note* loading of static files could be handled by an external helper component (see [section 2.2](#22-second-approach-much-easier-implementation-recommended) which is our recommended approach)_
+_*Note* loading of static files could be handled by an external helper component (**also see [section 2.2](#22-second-approach-much-easier-implementation-recommended) below, which is our recommended approach**)_
 
 ```js
 import { LightningElement, api, wire } from 'lwc';
@@ -130,7 +130,7 @@ export default class YourComponent extends LightningElement {
 ```
 
 #### 2.2 Second Approach for loading Static Resources (Recommended Approach)
-**NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allowed us to have a much simpler imports in our external components (see next paragraph below).
+**NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allowed us to have much simpler imports in our external components (see next paragraph below).
 
 ```javascript
 import sf_slickGrid_bundle from '@salesforce/resourceUrl/Sf_SlickGrid';
@@ -166,7 +166,7 @@ export async function loadResources(component) {
 }
 ```
 
-and finally the setup of Slickgrid becomes a lot more simplified in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace and is closer to what we do in TypeScript)
+and finally the setup of Slickgrid becomes a lot more simplified in our external component (the other advantage is that all Wikis are written with this approach, that is without the `Slicker` namespace and it is closer to what we could do with TypeScript since all Wikis are actually written with TypeScript code)
 
 ```javascript
 import { Editors, Filters, Formatters, GridBundle, loadResources } from 'c/slickGridHelper';
