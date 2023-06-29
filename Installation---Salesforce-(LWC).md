@@ -9,7 +9,7 @@ Click on the `zip` link and then the `Download` button on the top right to downl
 
 **Note** Slickgrid-Universal 2.0 dropped jQueryUI requirement. If you come from Slickgrid-Universal version 1.x, then you will also need to follow the [Migration Guide 2.0](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 2.x
 
-**Note** Slickgrid-Universal 3.0 dropped jQuery requirement, now the only requirement left is really the slickgrid bundle itself (see static resource below). Also note that if you come from an earlier version then make sure to follow [Migration Guide 3.0](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 3.x
+**Note** Slickgrid-Universal 3.0 dropped jQuery requirement, now the only requirement left is really the slickgrid bundle itself (see static resource below). Also note that if you come from an earlier version then make sure to follow [Migration Guide 3.0](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-3.x) to upgrade to 3.x
 
 | Static Resource Name | Zip | Notes |
 | -------- | --- | ----------- |
