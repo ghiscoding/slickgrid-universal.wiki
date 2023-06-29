@@ -49,7 +49,8 @@ export class Example1 {
     }
   }
 
-  handleRowSelection(event, args) {
+  handleRowSelection(event) {
+    const args = event?.detail?.args;
     console.log(event, args);
   }
 }
@@ -112,7 +113,8 @@ export class Example1 {
     }
   }
 
-  handleRowSelection(event, args) {
+  handleRowSelection(event) {
+    const args = event?.detail?.args;
     console.log(event, args);
   }
 }
@@ -158,11 +160,13 @@ SlickGrid is so powerful and customizable, you could if you wish mix the multipl
 #### ViewModel
 ```ts
 export class Example1 {
-  handleMultipleRowSelections(event, args) {
+  handleMultipleRowSelections(event) {
+    const args = event?.detail?.args;
     console.log('multiple row checkbox selected', event, args);
   }
 
-  handleSingleRowClick(event, args) {
+  handleSingleRowClick(event) {
+    const args = event?.detail?.args;
     console.log('multiple row checkbox selected', event, args);
 
     // when clicking on any cell, we will make it the new selected row
@@ -212,8 +216,8 @@ When having an external button that you want to work only when there's row selec
 isMyButtonDisabled = false;
 
 handleOnSelectedRowsChanged(event) {
-  const args = event && event.detail && event.detail.args || {};
-  this.isMyButtonDisabled = args.rows && args.rows.length === 0;
+  const args = event?.detail?.args;
+  this.isMyButtonDisabled = args.rows?.length === 0;
 }
 ```
 2. use the `onGridStateChanged` event (see [Grid State & Presets](/ghiscoding/slickgrid-universal/wiki/Grid-State-&-Preset) Wiki)
