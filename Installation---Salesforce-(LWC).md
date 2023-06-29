@@ -7,14 +7,13 @@ The first thing you'll need to do is to add 3 different dependencies as static r
 #### Here are the 3 static resource files
 Click on the `zip` link and then the `Download` button on the top right to download it locally, then upload it to your org.
 
-**Note:** Slickgrid-Universal 2.x dropped jQueryUI requirement, however it now requires a new dependency named [SortableJS](https://github.com/SortableJS/Sortable) which need to be added as a static file in Salesforce (see below). If you come from Slickgrid-Universal version 1.x, then you will also need to follow the [Migration Guide](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 2.x
+**Note** Slickgrid-Universal 2.0 dropped jQueryUI requirement. If you come from Slickgrid-Universal version 1.x, then you will also need to follow the [Migration Guide 2.0](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 2.x
+
+**Note** Slickgrid-Universal 3.0 dropped jQuery requirement, now the only requirement left is really the slickgrid bundle itself (see static resource below). Also note that if you come from an earlier version then make sure to follow [Migration Guide 3.0](https://github.com/ghiscoding/slickgrid-universal/wiki/Migration-to-2.x) to upgrade to 3.x
 
 | Static Resource Name | Zip | Notes |
 | -------- | --- | ----------- |
-| `jQuery3` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQuery3.zip) | jQuery version 3.4.1 |
-| ~`jQueryUI`~ | ~[zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/jQueryUI.zip)~ | ~jQuery UI version 1.12.x (for SlickGrid-Universal 1.x)~ |
 | `Sf_SlickGrid` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/dist-grid-bundle-zip/slickgrid-vanilla-bundle.zip) | the file name is `slickgrid-vanilla-bundle.zip` and we named our static resource **`Sf_SlickGrid`** but it could any name |
-| `SortableJS` | [zip](/ghiscoding/slickgrid-universal/blob/master/packages/vanilla-force-bundle/external-libs/sf_SortableJS.zip) | [SortableJS](https://github.com/SortableJS/Sortable) version 1.15.0 (new for SlickGrid-Universal >=2.x) |
 
 ### Step 2. load Slickgrid
 
@@ -51,10 +50,7 @@ import { LightningElement, api, wire } from 'lwc';
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
-// Static Resources (jQuery, jQueryUI, Slickgrid, and Icon Font)
-import jQuery_bundle from '@salesforce/resourceUrl/jQuery3';
-// import jQueryUI_bundle from '@salesforce/resourceUrl/jQueryUI'; // for 1.x only
-import sf_sortablejs_bundle from '@salesforce/resourceUrl/sf_SortableJS'; // for >=2.x
+// Static Resources (Slickgrid, and Icon Font)
 import sf_slickGrid_bundle from '@salesforce/resourceUrl/Sf_SlickGrid'; // the zip described at step 1.1
 
 import getSomeData from '@salesforce/apex/SomeService.getSomeData';
@@ -91,9 +87,6 @@ export default class YourComponent extends LightningElement {
         await loadStyle(this, `${sf_slickGrid_bundle}/styles/css/slickgrid-theme-salesforce.css`);
 
         // load all JS files
-        await loadScript(this, `${jQuery_bundle}/jquery.min.js`);
-        // await loadScript(this, `${jQueryUI_bundle}/jquery-ui.min.js`); // for 1.x only
-        await loadScript(component, `${sf_sortablejs_bundle}/Sortable.min.js`); // for >=2.x
         await loadScript(this, `${sf_slickGrid_bundle}/slickgrid-vanilla-bundle.js`);
 
         // create the grid (column definitions, grid options & dataset)
@@ -140,9 +133,6 @@ export default class YourComponent extends LightningElement {
 **NOTE:** in our implementation, we moved all the common css/script imports into a `slickGridHelper` LWC component, this allowed us to have a much simpler imports in our external components (see next paragraph below).
 
 ```javascript
-import jQuery_bundle from '@salesforce/resourceUrl/jQuery3';
-// import jQueryUI_bundle from '@salesforce/resourceUrl/jQueryUI'; for 1.x only
-import sf_sortablejs_bundle from '@salesforce/resourceUrl/sf_SortableJS'; // for >=2.x
 import sf_slickGrid_bundle from '@salesforce/resourceUrl/Sf_SlickGrid';
 import { loadStyle, loadScript } from 'lightning/platformResourceLoader';
 
@@ -162,9 +152,6 @@ export const GridBundle = {};
 /** Load all necessary SlickGrid resources (css/scripts) */
 export async function loadResources(component) {
     await loadStyle(component, `${sf_slickGrid_bundle}/styles/css/slickgrid-theme-salesforce.css`);
-    await loadScript(component, `${jQuery_bundle}/jquery.min.js`);
-    // await loadScript(component, `${jQueryUI_bundle}/jquery-ui.min.js`); // for 1.x only
-    await loadScript(component, `${sf_sortablejs_bundle}/Sortable.min.js`); // for >=2.x
     await loadScript(component, `${sf_slickGrid_bundle}/slickgrid-vanilla-bundle.js`);
     Aggregators = Slicker.Aggregators;
     BindingService = Slicker.BindingService;
