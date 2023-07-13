@@ -25,7 +25,9 @@ export class GridExample {
   handleOnCellClicked(event) {
     const args = event?.detail?.args;
     const eventData = event?.detail?.eventData;
-    // do something
+
+    // cellClick event only returns row/cell, use DataView to get its context
+    const dataContext = this.sgb.dataView.getItem(args.row);
   }
 
   handleOnCellChanged(event) {
