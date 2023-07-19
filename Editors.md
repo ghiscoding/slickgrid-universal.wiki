@@ -19,7 +19,7 @@
 **Note:** For the Float Editor, you can provide decimal places with `params: { decimals: 2 }` to your column definition else it will be 0 decimal places by default.
 
 ### Required Grid Option
-Editors won't work without the flag `enableCellNavigation: true` set in your Grid Options, so make sure to always add that enabled.
+Editors won't work without the flag `enableCellNavigation: true` and `editable: true` must both be set in your Grid Options, so make sure to always add that enabled.
 
 ### Demo
 ##### with plain javascript/jQuery
