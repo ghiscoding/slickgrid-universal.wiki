@@ -4,6 +4,7 @@
 - [Custom Column Width](#custom-column-width)
 - [Custom Cell Styling](#custom-cell-styling)
   - [Cell Value Parser](#cell-value-parser)
+- [Cell Format Auto-Detect]()
 - [Styling the Header Titles](#styling-the-header-titles)
 - [Provide Custom Header Title](#provide-a-custom-header-title)
 - [Export from Button Click](#export-from-a-button-click-event)
@@ -349,4 +350,24 @@ this.columnDefinitions = [
     },
   }
 ];
+```
+
+### Cell Format Auto-Detect Disable
+##### requires `v3.2.0` or higher
+The system will auto-detect the Excel format to use for Date and Number field types, if for some reason you wish to disable it then you provide the excel export options below
+
+```ts
+// via column
+this.columnDefinitions = [
+  {
+    id: 'cost', name: 'Cost', field: 'cost', type: FieldType.number
+    excelExportOptions: { autoDetectCellFormat: false }
+  }
+];
+
+// OR via grid options (column option always win)
+this.gridOptions = {
+  // ...
+  excelExportOptions: { autoDetectCellFormat: false }
+};
 ```
