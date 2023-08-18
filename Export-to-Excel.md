@@ -4,7 +4,7 @@
 - [Custom Column Width](#custom-column-width)
 - [Custom Cell Styling](#custom-cell-styling)
   - [Cell Value Parser](#cell-value-parser)
-- [Cell Format Auto-Detect]()
+- [Cell Format Auto-Detect Disable](#cell-format-auto-detect-disable)
 - [Styling the Header Titles](#styling-the-header-titles)
 - [Provide Custom Header Title](#provide-a-custom-header-title)
 - [Export from Button Click](#export-from-a-button-click-event)
