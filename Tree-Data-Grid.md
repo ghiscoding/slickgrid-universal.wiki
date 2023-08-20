@@ -246,7 +246,7 @@ You can calculate Tree Totals by adding Aggregators to your `treeDataOptions` co
 
 > **Note** if you were thinking to add both `AvgAggregator` and `SumAggregator`, the latter can be omitted since the `AvgAggregator` will use and add the exact same tree totals properties, that is `sum`, `count` to calculate its average. So if you want to improve perf, you can skip the `SumAggregator` and add only `AvgAggregator` to still benefit the usage of all 3 totals props that become available (`sum`, `count` and `avg`) and that is just by calling the Average (and it was intentional and not a coincidence). Incidentally, the same goes for `CountAggregator` as well.
 
-The available Aggregators that were modified to support Tree Totals aggregations (including all leafs) are
+The available Aggregators that were modified to support Tree Totals aggregations are
 - `AvgAggregator`: average of a tree 
 - `CountAggregator`: count all items of a tree
 - `SumAggregator`: sum of a tree
