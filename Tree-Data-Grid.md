@@ -8,6 +8,7 @@
 - Filtering Options
   - [`excludeChildrenWhenFilteringTree`](#excludechildrenwhenfilteringtree-boolean-option)
   - [`autoApproveParentItemWhenTreeColumnIsValid`](#autoapproveparentitemwhentreecolumnisvalid-boolean-option)
+- [Tree Totals with Aggregators]()
 
 ## Description
 Tree Data allows you to display a hierarchical (tree) dataset into the grid, it is visually very similar to Grouping but also very different in its implementation. A hierarchical dataset is commonly used for a parent/child relation and a great example is a Bill of Material (BOM), which you can't do with Grouping because parent/child relationship could be infinite tree level while Grouping is a defined and known level of Grouping.
@@ -232,3 +233,101 @@ as described in previous paragraph on the number 3), we can auto-approve item if
 For demo purpose, let's take [Example 6](https://ghiscoding.github.io/slickgrid-universal/#/example06) live demo, if we filter with the word `music` on the "Files" column and also a Size that is `> 15` nothing will show up unless we have this flag enabled. The reason is because none of the files have both criteria passing at the same time, however the "Files" column (which is the Tree column) does pass the filter criteria of `music` and so this flag will work and show the folder "music" because we skipped all other criteria, in our case `> 15` on that line, note however that on the following lines (all children), it will require all filters to be valid (and so we are able to see any files under the "music" folder that have a size greater than 15Mb).
 
 ![ub4bGMF8XR](https://user-images.githubusercontent.com/643976/135165158-c5111104-4578-4fa8-8a1c-53755aded53a.gif)
+
+### Tree Totals with Aggregators
+##### requires `v3.2.0` or higher
+
+You can calculate Tree Totals by adding Aggregators to your `treeDataOptions` configuration. The Aggregators are the same that you can use for Tree Data and/or Grouping (they were modified internally to work for both use case). This feature comes with other options that you can choose to enable or not, below is a list of these options that can be configured
+- `aggregators`: array of Aggregators (one or more Aggregators)
+- `autoRecalcTotalsOnFilterChange`: do we want to auto-recalculate the tree totals anytime a filter changes
+   - option defaults to `false` for perf reason, so by default the totals will not be recalculated while filtering unless this option is enabled (opt-in option)
+   - unless you add/remove an item, in which occasion it will recalculate every time
+- `autoRecalcTotalsDebounce`: when previous option is enabled, we can also add a debounce value to avoid calling too many recalculations for each filter chars typed (this can be useful to improve perf on large tree dataset)
+
+> **Note** if you were thinking to add both `AvgAggregator` and `SumAggregator`, the latter can be omitted since the `AvgAggregator` will use and add the exact same tree totals properties, that is `sum`, `count` to calculate its average. So if you want to improve perf, you can skip the `SumAggregator` and add only `AvgAggregator` to still benefit the usage of all 3 totals props that become available (`sum`, `count` and `avg`) and that is just by calling the Average (and it was intentional and not a coincidence). Incidentally, the same goes for `CountAggregator` as well.
+
+The available Aggregators that were modified to support Tree Totals aggregations (including all leafs) are
+- `AvgAggregator`: average of a tree 
+- `CountAggregator`: count all items of a tree
+- `SumAggregator`: sum of a tree
+- `MinAggregator`: minimum value found in the tree
+- `MaxAggregator`: maximum value found in the tree
+
+For example, let say that we want to have Sum and Average in our tree, we can use the code below
+```ts
+this.gridOptions = {
+  treeDataOptions: {
+    columnId: 'file',
+    // ...
+
+    // aggregators: [new Aggregators.Avg('size'), new Aggregators.Sum('size')],
+
+    // OR EVEN BETTER, for better perf, you can simply use Avg to get both totals
+    aggregators: [new Aggregators.Avg('size')], // produce the same as [new Aggregators.Avg('size'), new Aggregators.Sum('size')]
+
+    // do we want to auto-recalc Tree Totals when using filters, that is anytime a filter changes
+    autoRecalcTotalsOnFilterChange: true, // defaults to FALSE
+
+    // add optional debounce time to limit number of execution that recalc is called, mostly useful on large dataset
+    // autoRecalcTotalsDebounce: 250,
+  },
+};
+```
+
+### Tree Totals Formatter
+There is also a new and optional Formatter, `Formatters.treeParseTotals`, that was created to allow the use of the same existing `GroupTotalsFormatter`, you also have the option to use your own custom Formatter, the choice is yours and Example 6 demos both. You can provide the new `treeTotalsFormatter` (or use `groupTotalsFormatter` since it's an alias) option to your column definition by providing a `GroupTotalFormatters`
+
+#### with `Formatters.treeParseTotals`
+```ts
+this.columnDefinitions = [
+  {
+    id: 'size', name: 'Size', field: 'size', minWidth: 90,
+
+    // Formatter option #1 (treeParseTotalFormatters)
+    // if you wish to use any of the GroupTotalFormatters (or even regular Formatters), we can do so with the code below
+    // use `treeTotalsFormatter` or `groupTotalsFormatter` to show totals in a Tree Data grid
+    // provide any regular formatters inside the params.formatters
+    formatter: Formatters.treeParseTotals,
+    treeTotalsFormatter: GroupTotalFormatters.sumTotalsBold,
+    // groupTotalsFormatter: GroupTotalFormatters.sumTotalsBold, // alias 
+
+    // you can add extra settings to your regular GroupTotalFormatters via the `params`
+    params: {
+      formatters: [
+      groupFormatterSuffix: ' MB',
+      minDecimal: 0,
+      maxDecimal: 2,
+    },
+];
+```
+
+#### with Custom Formatter
+```ts
+this.columnDefinitions = [
+  {
+    id: 'size', name: 'Size', field: 'size', minWidth: 90,
+
+    // OR option #2 (custom Formatter)
+    formatter: (_row, _cell, value, column, dataContext) => {
+      // parent items will a "__treeTotals" property (when creating the Tree and running Aggregation, it mutates all items, all extra props starts with "__" prefix)
+      const fieldId = column.field;
+
+      // Tree Totals, if exists, will be found under `__treeTotals` prop
+      if (dataContext?.__treeTotals !== undefined) {
+        const treeLevel = dataContext[this.gridOptions?.treeDataOptions?.levelPropName || '__treeLevel'];
+        const sumVal = dataContext?.__treeTotals?.['sum'][fieldId];
+        const avgVal = dataContext?.__treeTotals?.['avg'][fieldId];
+
+        if (avgVal !== undefined && sumVal !== undefined) {
+          // when found Avg & Sum, we'll display both
+          return isNaN(sumVal) ? '' : `<span class="color-primary bold">sum: ${decimalFormatted(sumVal, 0, 2)} MB</span> / <span class="avg-total">avg: ${decimalFormatted(avgVal, 0, 2)} MB</span> <span class="total-suffix">(${treeLevel === 0 ? 'total' : 'sub-total'})</span>`;
+        } else if (sumVal !== undefined) {
+          // or when only Sum is aggregated, then just show Sum
+          return isNaN(sumVal) ? '' : `<span class="color-primary bold">sum: ${decimalFormatted(sumVal, 0, 2)} MB</span> <span class="total-suffix">(${treeLevel === 0 ? 'total' : 'sub-total'})</span>`;
+        }
+      }
+      // reaching this line means it's a regular dataContext without totals, so regular formatter output will be used
+      return !isNumber(value) ? '' : `${value} MB`;
+    },
+];
+```
