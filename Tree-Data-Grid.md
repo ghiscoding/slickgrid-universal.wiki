@@ -237,16 +237,16 @@ For demo purpose, let's take [Example 6](https://ghiscoding.github.io/slickgrid-
 ### Tree Totals with Aggregators
 ##### requires `v3.2.0` or higher
 
-You can calculate Tree Totals by adding Aggregators to your `treeDataOptions` configuration. The Aggregators are the same that you can use for Tree Data and/or Grouping (they were modified internally to work for both use case). This feature comes with other options that you can choose to enable or not, below is a list of these options that can be configured
-- `aggregators`: array of Aggregators (one or more Aggregators)
+You can calculate Tree Totals by adding Aggregators to your `treeDataOptions` configuration in your grid options. The Aggregators are the same ones that can be used for both Tree Data and/or Grouping usage (they were modified internally to work for both use case). This feature also comes with other options that you can choose to enable or not, below is a list of these extra options that can be configured
+- `aggregators`: list of Aggregators (one or more Aggregators), must be an array
 - `autoRecalcTotalsOnFilterChange`: do we want to auto-recalculate the tree totals anytime a filter changes
    - option defaults to `false` for perf reason, so by default the totals will not be recalculated while filtering unless this option is enabled (opt-in option)
    - unless you add/remove an item, in which occasion it will recalculate every time
 - `autoRecalcTotalsDebounce`: when previous option is enabled, we can also add a debounce value to avoid calling too many recalculations for each filter chars typed (this can be useful to improve perf on large tree dataset)
 
-> **Note** if you were thinking to add both `AvgAggregator` and `SumAggregator`, the latter can be omitted since the `AvgAggregator` will use and add the exact same tree totals properties, that is `sum`, `count` to calculate its average. So if you want to improve perf, you can skip the `SumAggregator` and add only `AvgAggregator` to still benefit the usage of all 3 totals props that become available (`sum`, `count` and `avg`) and that is just by calling the Average (and it was intentional and not a coincidence). Incidentally, the same goes for `CountAggregator` as well.
+> **Note** if you were thinking to add both `AvgAggregator` and `SumAggregator`, well the latter can be omitted since the `AvgAggregator` will automatically give you access to the exact same tree totals properties which are `sum`, `count` and `avg` since it needs them all to calculate its average. So if you want to improve perf, you can skip the `SumAggregator` and keep only `AvgAggregator` to still gain access to all 3 totals props simply by calling the Average Aggregator (and that was intentional and not a coincidence). Incidentally, the same is true for `CountAggregator` as well.
 
-The available Aggregators that were modified to support Tree Totals aggregations are
+The available Aggregators that were modified to support Tree Totals aggregations are:
 - `AvgAggregator`: average of a tree 
 - `CountAggregator`: count all items of a tree
 - `SumAggregator`: sum of a tree
