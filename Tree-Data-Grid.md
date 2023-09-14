@@ -8,6 +8,8 @@
 - Filtering Options
   - [`excludeChildrenWhenFilteringTree`](#excludechildrenwhenfilteringtree-boolean-option)
   - [`autoApproveParentItemWhenTreeColumnIsValid`](#autoapproveparentitemwhentreecolumnisvalid-boolean-option)
+- [Tree Data Service Methods](#tree-data-service-methods) - extra methods to work with Tree Data
+  - `getItemCount(x)`, `getToggledItems()`, `getCurrentToggleState()`, `dynamicallyToggleItemState(x)`, `applyToggledItemStateChanges(x)`, ...
 - [Tree Totals with Aggregators](#tree-totals-with-aggregators)
 
 ## Description
@@ -233,6 +235,30 @@ as described in previous paragraph on the number 3), we can auto-approve item if
 For demo purpose, let's take [Example 6](https://ghiscoding.github.io/slickgrid-universal/#/example06) live demo, if we filter with the word `music` on the "Files" column and also a Size that is `> 15` nothing will show up unless we have this flag enabled. The reason is because none of the files have both criteria passing at the same time, however the "Files" column (which is the Tree column) does pass the filter criteria of `music` and so this flag will work and show the folder "music" because we skipped all other criteria, in our case `> 15` on that line, note however that on the following lines (all children), it will require all filters to be valid (and so we are able to see any files under the "music" folder that have a size greater than 15Mb).
 
 ![ub4bGMF8XR](https://user-images.githubusercontent.com/643976/135165158-c5111104-4578-4fa8-8a1c-53755aded53a.gif)
+
+### Tree Data Service Methods
+There are a few methods available from the `TreeDataService` (only listing the important ones below)
+- `getItemCount(x)`: returns item count of a group
+- `getToggledItems()`: returns all toggled items
+- `getCurrentToggleState()`: get the current toggle state that includes the toggled type and toggled items
+- `dynamicallyToggleItemState(x)`: dynamically toggle and change state of certain parent items by providing an array of parentIds 
+- `applyToggledItemStateChanges(x)`: apply different tree toggle state changes (to ALL rows, the entire dataset) by providing an array of parentIds
+
+For example
+```ts
+export class Example1 {
+  angularGrid?: AngularGridInstance;
+
+  angularGridReady(angularGrid: AngularGridInstance) {
+    this.angularGrid = angularGrid;
+  }
+
+  getTreeDataState() {
+    // for example get current Tree Data toggled state
+    console.log(this.angularGrid.getCurrentToggleState());
+  }
+}
+```
 
 ### Tree Totals with Aggregators
 ##### requires `v3.2.0` or higher
