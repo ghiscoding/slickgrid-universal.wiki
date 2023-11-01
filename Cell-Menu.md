@@ -38,7 +38,22 @@ this.columnDefinitions = [
             console.log(args.dataContext, args.column); // action callback.. do something
           }
         },
-        { command: 'help', title: 'HELP', iconCssClass: 'fa fa-question-circle', positionOrder: 62 }
+        { command: 'help', title: 'HELP', iconCssClass: 'fa fa-question-circle', positionOrder: 62 },
+        // you can add sub-menus by adding nested `commandItems`
+        {
+         // we can also have multiple nested sub-menus
+         command: 'export', title: 'Exports', positionOrder: 99,
+         commandItems: [
+           { command: 'exports-txt', title: 'Text (tab delimited)' },
+           {
+              command: 'sub-menu', title: 'Excel', cssClass: 'green', subMenuTitle: 'available formats', subMenuTitleCssClass: 'text-italic orange',
+              commandItems: [
+                { command: 'exports-csv', title: 'Excel (csv)' },
+                { command: 'exports-xlsx', title: 'Excel (xlsx)' },
+             ]
+           }
+         ]
+        },
       ],
     }
   }
