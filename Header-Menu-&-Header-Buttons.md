@@ -88,3 +88,38 @@ this.columnDefinitions = [
   { id: 'duration', name: 'Duration (days)', field: 'duration', sortable: true },
 ];
 ```
+
+### Sample
+You can add Header Menu to 1 column or all columns like shown below. You can also add sub-menus by nesting `commandItems`
+
+```ts
+// add custom Header Menu to all columns except "Action"
+this.columnDefinitions.forEach(col => {
+  col.header = {
+    menu: {
+      commandItems: [
+        { command: 'sort-ascending', title: 'Sort Ascending' },
+        { command: 'sort-descending', title: 'Sort Descending' },
+        'divider',
+        {
+          // we can also have multiple nested sub-menus
+          command: 'custom-actions', title: 'Hello', positionOrder: 99,
+          commandItems: [
+            { command: 'hello-world', title: 'Hello World' },
+            { command: 'hello-slickgrid', title: 'Hello SlickGrid' },
+            {
+              command: 'sub-menu', title: `Let's play`, cssClass: 'green', subMenuTitle: 'choose your game', subMenuTitleCssClass: 'text-italic salmon',
+              commandItems: [
+                { command: 'sport-badminton', title: 'Badminton' },
+                { command: 'sport-tennis', title: 'Tennis' },
+                { command: 'sport-racquetball', title: 'Racquetball' },
+                { command: 'sport-squash', title: 'Squash' },
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  };
+});
+```
