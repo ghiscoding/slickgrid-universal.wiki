@@ -1,4 +1,4 @@
-###### index
+##### index
 - [Extra Query Arguments](#extra-query-arguments)
 - [Changing/Updating Options Dynamically](#changingupdating-options-dynamically)
 - [GraphQL without Pagination](#graphql-without-pagination)
@@ -7,7 +7,7 @@
   - [Sorting](/ghiscoding/slickgrid-universal/wiki/GraphQL-Sorting)
   - [Filtering](/ghiscoding/slickgrid-universal/wiki/GraphQL-Filtering)
 
-#### Description
+### Description
 GraphQL Backend Service (for Pagination purposes) to get data from a backend server with the help of GraphQL.
 
 ### Demo
