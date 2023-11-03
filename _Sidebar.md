@@ -60,5 +60,3 @@
       * [Filtering Schema](/ghiscoding/slickgrid-universal/wiki/GraphQL-Filtering)
       * [Pagination Schema](/ghiscoding/slickgrid-universal/wiki/GraphQL-Pagination)
       * [Sorting Schema](/ghiscoding/slickgrid-universal/wiki/GraphQL-Sorting)
----
-* [TODOs](/ghiscoding/slickgrid-universal/wiki/TODOs)
