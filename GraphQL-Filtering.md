@@ -1,5 +1,3 @@
-##### updated for version `3.0.0`
-
 ##### index
 - [filterBy](#filterby)
 - [Complex Objects](#complex-objects)
