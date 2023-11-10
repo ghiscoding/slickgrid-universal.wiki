@@ -20,7 +20,7 @@ For example
   }
 ```
 
-### With Cursor
+### With Cursor `useCursor`
 Cursor Pagination is more generally used for real-time data scenarios. It usually reads sequentially from the head or tail of a list. It cannot navigate directly to the middle of a list. It conceptually treats the data similarly to a LinkedList as opposed to a Vector.
 
 Pagination with cursor, the query can have any of the 4 arguments:
