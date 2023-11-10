@@ -62,8 +62,8 @@ export interface GraphqlServiceOption extends BackendServiceOption {
   /** Column definitions, you can pass this instead of "columnIds" */
   columnDefinitions?: Column[];
 
-  /** (NOT FULLY IMPLEMENTED) Is the GraphQL Server using cursors? */
-  isWithCursor?: boolean;
+  /** Use Pagination Cursor in the GraphQL Server. Note: previously named `isWithCursor */
+  useCursor?: boolean;
 
   /** What are the pagination options? ex.: (first, last, offset) */
   paginationOptions?: GraphqlPaginationOption | GraphqlCursorPaginationOption;
