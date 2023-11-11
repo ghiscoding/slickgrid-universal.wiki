@@ -7,7 +7,7 @@
 - [Compound Operator List (custom list)](#compound-operator-list-custom-list)
 - [Filter Complex Object](/ghiscoding/slickgrid-universal/wiki/Input-Filter#how-to-filter-complex-objects)
 - [Update Filters Dynamically](/ghiscoding/slickgrid-universal/wiki/Input-Filter#update-filters-dynamically)
-- [How avoid filtering when only Operator dropdown is changed?](#how-avoid-filtering-when-only-operator-dropdown-is-changed)
+- [How to avoid filtering when only Operator dropdown is changed?](#how-to-avoid-filtering-when-only-operator-dropdown-is-changed)
 
 ### Description
 Compound filters are a combination of 2 elements (Operator Select + Input Filter) used as a filter on a column. This is very useful to make it obvious to the user that there are Operator available and even more useful with a date picker (`Flatpickr`).
@@ -161,7 +161,24 @@ this.columnDefinitions = [
 ];
 ```
 
-### How avoid filtering when only Operator dropdown is changed?
+### Compound Operator Alternate Texts
+You can change any of the compound operator text or description shown in the select dropdown list by using `compoundOperatorAltTexts` to provide alternate texts. 
+
+**Note** make sure to not use more than 2 or 3 characters for the operator text, exceeding that will require CSS style changes.
+
+```ts
+this.gridOptions = {
+  compoundOperatorAltTexts: {
+    // where '=' is any of the `OperatorString` type shown above
+    numeric: { '=': { operatorAlt: 'eq', descAlt: 'alternate numeric equal description' } },
+    text: { '=': { operatorAlt: 'eq', descAlt: 'alternate text equal description' } }
+  },
+}
+```
+
+![image](https://github.com/ghiscoding/slickgrid-universal/assets/643976/8f5cb431-d148-4c78-92fc-f1e3e48e64c4)
+
+### How to avoid filtering when only Operator dropdown is changed?
 Starting with version `>=2.1.x`, you can now enable `skipCompoundOperatorFilterWithNullInput` that can be provided to your Grid Options (or via global grid options) and/or your Column Definition. 
 
 What will this option do really? 
