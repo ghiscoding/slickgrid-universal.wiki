@@ -19,11 +19,11 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 
 ### Deprecated code
 
-##### GraphQL Service
-- `isWithCursor` was renamed to `useCursor`
-
 ##### Column
 - `exportColumnWidth` was removed, please use `excelExportOptions` instead
+
+##### GraphQL Service
+- `isWithCursor` was renamed to `useCursor`
 
 ##### Header Menu
 - `items` list was renamed as `commandItems` to align with all other Menu extensions
