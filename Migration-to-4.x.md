@@ -13,8 +13,8 @@ This new major release is dropping SlickGrid entirely and is instead moving the 
 **NOTE:** if you come from an earlier version, please make sure to follow each migration in their respected order
 
 ## Changes
-### dist folder
-The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and follow the convention used in the industry.
+### Distribution folder
+The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also follow the new convention used in the industry.
 - this should be transparent to the users
 
 ### Deprecated code
