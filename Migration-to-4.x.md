@@ -14,9 +14,8 @@ This new major release is dropping SlickGrid entirely and is instead moving the 
 
 ## Changes
 ### dist folder
-The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and follow the other builds (cjs, esm), it is also following the convention used in the industry.
-- not sure if it affects any users? Style is in a separate folder, so this rename should be transparent? 
-   - Needs verification...
+The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and follow the convention used in the industry.
+- this should be transparent to the users
 
 ### Deprecated code
 
