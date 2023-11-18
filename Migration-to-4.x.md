@@ -44,3 +44,7 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 - import { BindingEventService } from '@slickgrid-universal/common';
 + import { BindingEventService } from '@slickgrid-universal/binding';
 ```
+
+### Removed Options
+- remove leftover jQuery slide/fade animations in all toggle methods, use CSS animation instead. We are removing the last `animate` boolean argument on all methods
+  - `setTopPanelVisibility`, `setHeaderRowVisibility`, `setColumnHeaderVisibility`, `setFooterRowVisibility`, `setPreHeaderPanelVisibility`
