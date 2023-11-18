@@ -28,6 +28,26 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 ##### Header Menu
 - `items` list was renamed as `commandItems` to align with all other Menu extensions
 
+##### Slider Filter/Editor
+- external options were migrated from `params` to `filterOptions` or `editorOptions` 
+```diff
+this.columnDefinitions = {
+{
+  id: 'duration', name: 'Duration', field: 'duration',
+  filterable: true,
+  filter: {
+    model: Filters.slider,
+-   params: { hideSliderNumber: true } as SliderOption
++   filterOptions: { hideSliderNumber: true } as SliderOption
+  },
+  editor: {
+    model: Editors.slider,
+-   params: { hideSliderNumber: true } as SliderOption
++   editorOptions: { hideSliderNumber: true } as SliderOption
+  },
+}
+```
+
 ### Moved Code
 - `BindingEventService` moved from `@slickgrid-universal/common` to `@slickgrid-universal/binding`, you will also need to check your dependencies and make you have it installed.
 ```diff
