@@ -17,7 +17,7 @@ This new major release is dropping SlickGrid entirely and is instead moving the 
 The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also follow the new convention used in the industry.
 - this should be transparent to the users
 
-### Deprecated code
+### Remove Deprecated code
 
 ##### Column
 - `exportColumnWidth` was removed, please use `excelExportOptions` instead
@@ -28,3 +28,19 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 ##### Header Menu
 - `items` list was renamed as `commandItems` to align with all other Menu extensions
 
+### Moved Code
+- `BindingEventService` moved from `@slickgrid-universal/common` to `@slickgrid-universal/binding`, you will also need to check your dependencies and make you have it installed.
+```diff
+// package.json
+{
+  "dependencies": {
++   "@slickgrid-universal/binding": "4.0.0",
+    "@slickgrid-universal/common": "4.0.0",
+  }
+}
+
+// ...
+// Component
+- import { BindingEventService } from '@slickgrid-universal/common';
++ import { BindingEventService } from '@slickgrid-universal/binding';
+```
