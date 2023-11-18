@@ -28,8 +28,8 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 ##### Header Menu
 - `items` list was renamed as `commandItems` to align with all other Menu extensions
 
-##### Slider Filter/Editor
-- external options were migrated from `params` to `filterOptions` or `editorOptions` 
+##### Filter/Editor
+Any Editor/Filter options (internal or 3rd party lib like Flatpickr, Autocompleter, ...) were migrated from `params` to `filterOptions` or `editorOptions`. You can still use `params` for other things though.
 ```diff
 this.columnDefinitions = {
 {
