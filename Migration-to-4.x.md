@@ -10,7 +10,7 @@ This new major release is dropping SlickGrid entirely and is instead moving the 
 
 ---
 
-**NOTE:** if you come from an earlier version, please make sure to follow each migration in their respected order (see Wiki index)
+**NOTE:** if you come from an earlier version, please make sure to follow each migration in their respected order, see Wiki index =>
 
 ## Changes
 ### Distribution folder
