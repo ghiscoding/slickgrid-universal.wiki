@@ -52,6 +52,8 @@ this.columnDefinitions = {
 SlickGrid had implemented its own column AutoSize code but we never used it, or at least it was hidden for most users. The thing is that Slickgrid-Universal had its own column auto-resize and for that reasons there's no advantage in keeping 2 similar solutions, so we'll keep only the Slickgrid-Universal code, for more info see Slickgrid-Universal [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14).
 
 ### Moved Code
+This should be transparent and irrelevant to most users...
+
 - `BindingEventService` moved from `@slickgrid-universal/common` to `@slickgrid-universal/binding`, you will also need to check your dependencies and make you have it installed.
 ```diff
 // package.json
