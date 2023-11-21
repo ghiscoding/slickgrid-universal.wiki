@@ -6,7 +6,7 @@ This new major release is dropping SlickGrid entirely and is instead moving the 
 #### Major Changes - Quick Summary
 - minimum requirements bump
   - Node 18 is now required
-  - TypeScript build is now targeting ES2021 (bumped from ES2018)
+  - TypeScript builds are now targeting ES2021 (bumped from ES2018)
 
 ---
 
