@@ -1,7 +1,7 @@
 # WIP (see [Roadmap 4.0](https://github.com/ghiscoding/slickgrid-universal/discussions/1108))
 ## Merging SlickGrid into Slickgrid-Universal (dropping `6pac/slickgrid` dep)
 
-This new major release is dropping SlickGrid entirely and is instead moving the SlickGrid core library code directly into Slickgrid-Universal to avoid being dependent on one another. The reason to move core lib into the project is for simplicity but is also allowing us to drop code that we never used in Slickgrid-Universal (i.e. SlickGrid has its own `autosize` which is different than our `ResizerService`, migrating SlickGrid to native JS also required a few utils that also exists and are exactly the same in Slickgrid-Universal, so we end up eliminating a few areas of duplicated code). This new release also improves CSP (Content Security Policy) compliance.
+This new major release is dropping SlickGrid dependency entirely and is instead moving the SlickGrid core library directly into Slickgrid-Universal project to avoid being dependent on one another. The reason to move core lib into the project is for simplicity but it is also allowing us to drop code that we never used in Slickgrid-Universal (i.e. SlickGrid had its own `autosize` which is different than ours in `ResizerService`, migrating SlickGrid to native JS also required a few DOM utils (when we dropped jQuery) and many of these methods were duplicated but now we can drop all these duplicate methods, so we end up eliminating a bunch of duplicated lines). This new release also improves CSP (Content Security Policy) compliance.
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
