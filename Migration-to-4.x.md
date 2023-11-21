@@ -49,6 +49,8 @@ this.columnDefinitions = {
 ```
 
 ### Remove SlickGrid (core) unused code
+This should be transparent and irrelevant to most users...
+
 SlickGrid had implemented a different column AutoSize implementation after Slickgrid-Universal own implementation and so we never actually used the core implementation, or at least it was hidden for most users. Since we had 2 implementation with similar approach, I decided to remove core implementation and keep Slickgrid-Universal own implementation which exists in the Resizer Service, for more info and live demo, see Slickgrid-Universal [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14).
 
 ### Moved Code
