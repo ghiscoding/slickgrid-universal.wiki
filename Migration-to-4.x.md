@@ -73,5 +73,17 @@ This should be transparent and irrelevant to most users...
 ```
 
 ### Removed Options
+This should be transparent and irrelevant to most users...
 - remove leftover jQuery slide/fade animations in all toggle methods, use CSS animation instead. We are removing the last `animate` boolean argument on all methods
   - `setTopPanelVisibility`, `setHeaderRowVisibility`, `setColumnHeaderVisibility`, `setFooterRowVisibility`, `setPreHeaderPanelVisibility`
+
+### Rename Util functions (shorter names)
+This should be transparent and irrelevant to most users...
+
+Some of the DomUtils Service function were renamed, if you use any of them then rename them (the first 2 are used in multiple places)
+- `getHtmlElementOffset` renamed to `getOffset`
+- `sanitizeHtmlToText` renamed to `removeHtmlTags`
+- `destroyObjectDomElementProps` renamed to `destroyAllElementProps`
+- `getElementOffsetRelativeToParent` renamed to `getOffsetRelativeToParent`
+- `findFirstElementAttribute` renamed to `findFirstAttribute`
+- `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
