@@ -1,3 +1,5 @@
+> **Note** Deprecated and probably removed, please use AutoComplete (Kraaden lib) instead
+
 #### Index
 - [Using fixed `collection` or `collectionAsync`](#using-collection-or-collectionasync)
 - [Editor Options (`AutocompleteOption` interface)](#editor-options-autocompleteoption-interface)
