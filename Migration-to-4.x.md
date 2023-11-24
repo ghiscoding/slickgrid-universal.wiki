@@ -19,7 +19,7 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 
 ### Regular Changes
 ##### Grid Options
-`sanitizeHtmlOptions` was renamed to `sanitizerOptions`
+`sanitizeHtmlOptions` was renamed to `sanitizerOptions` (useful to provide extra sanitizer options like DOMPurify)
 
 ### Deprecated code removed/renamed
 
