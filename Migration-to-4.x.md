@@ -24,7 +24,7 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 ### Deprecated code removed/renamed
 
 ##### Column
-- `exportColumnWidth` was removed, please use `excelExportOptions` instead
+- `exportColumnWidth` was removed, just use `excelExportOptions` instead
 
 ##### GraphQL Service
 - `isWithCursor` was renamed to `useCursor`
