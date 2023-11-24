@@ -17,7 +17,11 @@ This new major release is dropping SlickGrid dependency entirely and is instead 
 The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also follow the new convention used in the industry.
 - this should be transparent to the users
 
-### Remove Deprecated code
+### Regular Changes
+##### Grid Options
+`sanitizeHtmlOptions` was renamed to `sanitizerOptions`
+
+### Deprecated code removed/renamed
 
 ##### Column
 - `exportColumnWidth` was removed, please use `excelExportOptions` instead
