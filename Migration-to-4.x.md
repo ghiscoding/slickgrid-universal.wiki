@@ -7,6 +7,8 @@ This new major release is dropping SlickGrid dependency entirely and is instead 
 - minimum requirements bump
   - Node 18 is now required
   - TypeScript builds are now targeting ES2021 (bumped from ES2018)
+  - more CSP (Content Security Policy) safe
+  - you can create custom Formatter with native HTML element (to be more CSP safe), HTML strings are still accepted
 
 ---
 
