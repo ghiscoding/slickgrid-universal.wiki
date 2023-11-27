@@ -115,5 +115,5 @@ this.columnDefinitions = [
 | `Formatters.alignRight` | `cssClass: 'text-right'` |
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
-| `Formatters.fakeHyperlink` | `cssClass: 'text-underline'` | `cssClass: 'fake-hyperlink'` or `cssClass: 'text-underline color-primary'` |
-| `Formatters.yesNo` | n/a | removed, you will need to create your own custom Formatter |
+| `Formatters.fakeHyperlink` | `cssClass: 'text-underline color-primary'` | `cssClass: 'fake-hyperlink'` |
+| `Formatters.yesNo` | n/a | rarely used, please create your own custom Formatter |
