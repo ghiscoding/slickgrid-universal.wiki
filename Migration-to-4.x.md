@@ -113,6 +113,11 @@ this.columnDefinitions = [
 -   formatter: Formatters.multiple, params: { formatters: [Formatters.uppercase, Formatters.bold] },
 +   cssClass: 'text-uppercase text-bold'
   },
+  {
+    id: 'deleteIcon', name: '', field: '',
+-   formatter: Formatters.deleteIcon, 
++   formatter: Formatters.icon, params: { iconCssClass: 'fa fa-trash pointer' }
+  },
 ];
 ```
 | Formatter removed | `cssClass` equivalent | alternative |
@@ -124,7 +129,7 @@ this.columnDefinitions = [
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
 | `Formatters.fakeHyperlink` | `cssClass: 'text-underline'` | `cssClass: 'fake-hyperlink'` |
-| `Formatters.deleteIcon` | n/a ... removed | use the new `Formatters.icon` |
-| `Formatters.editIcon` | n/a ... removed | use the new `Formatters.icon` |
-| `Formatters.infoIcon` | n/a ... removed | use the new `Formatters.icon` |
+| `Formatters.deleteIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
+| `Formatters.editIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
+| `Formatters.infoIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
 | `Formatters.yesNo` | n/a ... rarely used, so it was removed |  create a custom Formatter |
