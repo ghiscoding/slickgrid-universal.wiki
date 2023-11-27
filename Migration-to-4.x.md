@@ -108,7 +108,12 @@ this.columnDefinitions = [
   },
 ];
 ```
-| Formatter removed | `cssClass` equivalent |
-| ------------------|-----------------------|
+| Formatter removed | `cssClass` equivalent | `cssClass` alternative |
+| ------------------|-----------------------|------------------------|
 | `Formatters.bold` | `cssClass: 'text-bold'`|
+| `Formatters.center` | `cssClass: 'text-center'` |
+| `Formatters.alignRight` | `cssClass: 'text-right'` |
+| `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
+| `Formatters.fakeHyperlink` | `cssClass: 'text-underline'` | `cssClass: 'fake-hyperlink'` or `cssClass: 'text-underline color-primary'` |
+| `Formatters.yesNo` | n/a | removed, you will need to create your own custom Formatter |
