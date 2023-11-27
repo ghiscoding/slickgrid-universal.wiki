@@ -106,6 +106,11 @@ this.columnDefinitions = [
 -   formatter: Formatters.bold
 +   cssClass: 'text-bold'
   },
+  { 
+    id: 'lastName', name: 'Last Name', field: 'lastName',
+-   formatter: Formatters.multiple, params: { formatters: [Formatters.uppercase, Formatters.bold] },
++   cssClass: 'text-uppercase text-bold'
+  },
 ];
 ```
 | Formatter removed | `cssClass` equivalent | `cssClass` alternative |
