@@ -97,7 +97,8 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 ### Removed Formatters
 I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option, which is a lot more lightweight. The benefits are non negligible since it will first decrease the project size and using CSS classes are much more performant compare to having to apply a formatter to each cells. Below is a list of deleted Formatters and equivalent CSS classes to use (you might have different CSS classes depending on which UI Framework you use, for example Bootstrap)
 
-Quick demo of the changes to do in your code
+Quick demo of the changes to do in your code 
+> **Note** the CSS class name might be different depending on which framework you use, i.e. Bootstrap/Bulma/Material
 ```diff
 this.columnDefinitions = [
   { 
