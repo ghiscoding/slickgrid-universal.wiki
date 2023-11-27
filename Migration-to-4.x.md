@@ -116,6 +116,7 @@ this.columnDefinitions = [
   {
     id: 'deleteIcon', name: '', field: '',
 -   formatter: Formatters.deleteIcon, 
+    // NOTE: we previously accepted "icon" and "formatterIcon" in the past but param name was removed
 +   formatter: Formatters.icon, params: { iconCssClass: 'fa fa-trash pointer' }
   },
 ];
