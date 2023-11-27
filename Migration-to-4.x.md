@@ -115,7 +115,7 @@ this.columnDefinitions = [
   },
 ];
 ```
-| Formatter removed | `cssClass` equivalent | `cssClass` alternative |
+| Formatter removed | `cssClass` equivalent | alternative |
 | ------------------|-----------------------|------------------------|
 | `Formatters.bold` | `cssClass: 'text-bold'`|
 | `Formatters.center` | `cssClass: 'text-center'` |
