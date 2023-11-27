@@ -124,4 +124,4 @@ this.columnDefinitions = [
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
 | `Formatters.fakeHyperlink` | `cssClass: 'text-underline color-primary'` | `cssClass: 'fake-hyperlink'` |
-| `Formatters.yesNo` | n/a (rarely used, so removed) |  create a custom Formatter |
+| `Formatters.yesNo` | n/a ... rarely used, so it was removed |  create a custom Formatter |
