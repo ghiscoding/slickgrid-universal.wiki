@@ -123,5 +123,8 @@ this.columnDefinitions = [
 | `Formatters.alignRight` | `cssClass: 'text-right'` |
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
-| `Formatters.fakeHyperlink` | `cssClass: 'text-underline color-primary'` | `cssClass: 'fake-hyperlink'` |
+| `Formatters.fakeHyperlink` | `cssClass: 'text-underline'` | `cssClass: 'fake-hyperlink'` |
+| `Formatters.deleteIcon` | n/a ... removed | use the new `Formatters.icon` |
+| `Formatters.editIcon` | n/a ... removed | use the new `Formatters.icon` |
+| `Formatters.infoIcon` | n/a ... removed | use the new `Formatters.icon` |
 | `Formatters.yesNo` | n/a ... rarely used, so it was removed |  create a custom Formatter |
