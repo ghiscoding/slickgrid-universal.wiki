@@ -95,10 +95,12 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
 ### Removed Formatters
-I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option, which is a lot more lightweight. The benefits are non negligible since it will first decrease the project size and using CSS classes are much more performant compare to having to apply a formatter to each cells. Below is a list of deleted Formatters and equivalent CSS classes to use (you might have different CSS classes depending on which UI Framework you use, for example Bootstrap)
+I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option, I was basically myself not using SlickGrid properly and I'm correcting this in this new release. This removes not necessary code and makes the project a little more lightweight with less code to support. 
 
-Quick demo of the changes to do in your code 
+The benefits are non negligible since it will slightly decrease the project size and the most important is that using CSS classes is a lot more performant versus the need to parse a formatter for each cells. Below is a list of deleted Formatters and their equivalent Column `cssClass` property to use.
+
 > **Note** the CSS class name might be different depending on which framework you use, i.e. Bootstrap/Bulma/Material
+
 ```diff
 this.columnDefinitions = [
   { 
