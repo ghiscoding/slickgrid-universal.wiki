@@ -112,6 +112,7 @@ this.columnDefinitions = [
 | ------------------|-----------------------|------------------------|
 | `Formatters.bold` | `cssClass: 'text-bold'`|
 | `Formatters.center` | `cssClass: 'text-center'` |
+| `Formatters.italic` | `cssClass: 'text-italic'` |
 | `Formatters.alignRight` | `cssClass: 'text-right'` |
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
