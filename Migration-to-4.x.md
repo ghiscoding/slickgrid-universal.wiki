@@ -94,7 +94,39 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `findFirstElementAttribute` renamed to `findFirstAttribute`
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
-### Formatters Cleanup & Removal
+## Formatters 
+### All Formatters were rewritten as native HTML
+The previous Formatters implementation were all returning HTML strings, however that is not CSP (Content Security Policy) safe and we have to do some transformation to be CSP safe. The transformation is to take the HTML string, sanitize it (we use DOMPurify, internally unless you provide a different custom `sanitizer`), once sanitize DOMPurify will return `TrustedHTML` which we then pass to the cell `innerHTML` and that is a lot steps. If on the other hand, if our Formatter returns native HTML then there's no transformation to do, the bonus is that it's more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML.
+
+Since all Formatters were rewritten as HTML, you might get unwanted behavior in your UI, you will have to inspect your UI and make changes accordingly. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string but it now returns a native HTML element. Below is the adjustment I had to do.
+
+> **Note** some Formatters return `HTMLElement` or `DocumentFragment`, you can add a condition check with `instanceof HTMLElement` or `instanceof DocumentFragment`, however please also note that a `DocumentFragment` does not have `innerHTML`/`outerHTML` (you can write a function to get it though, see this [SO](https://stackoverflow.com/a/51017093/1212166))
+
+```diff
+const customEditableInputFormatter: Formatter = (_row, _cell, value, columnDef, dataContext, grid) => {
+  const isEditableLine = checkItemIsEditable(dataContext, columnDef, grid);
+  value = (value === null || value === undefined) ? '' : value;
+-  return isEditableLine ? `<div class="editing-field">${value}</div>` : value;
++  const divElm = document.createElement('div');
++  divElm.className = 'editing-field';
++  if (value instanceof HTMLElement) {
++    divElm.appendChild(value);
++  } else {
++    divElm.innerHTML = value;
++  }
+};
+
+init() {
+  // ...
+  this.gridOptions = {
+    editable: true,
+    autoAddCustomEditorFormatter: customEditableInputFormatter,
+  }
+}
+```
+
+
+### Cleanup & Removal
 I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not use the best practice when creating soo many Formatters and did not realized that we could simply use `cssClass` in a much more efficient way, so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with some more generic alternatives.
 
 The benefits of using `cssClass` are non negligible since it will slightly decrease the project size but most important it is a lot more performant, because applying CSS is a lot quicker in comparison to parse and apply a formatter for each cells. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use.
