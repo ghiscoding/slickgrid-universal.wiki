@@ -95,8 +95,10 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
 ## Formatters 
-### All Formatters were rewritten as native HTML
-The previous Formatters implementation were all returning HTML strings, however that is not CSP (Content Security Policy) safe and we have to do some transformation to be CSP safe. The transformation is to take the HTML string, sanitize it (we use DOMPurify, internally unless you provide a different custom `sanitizer`), once sanitize DOMPurify will return `TrustedHTML` which we then pass to the cell `innerHTML` and that is a lot steps. If on the other hand, if our Formatter returns native HTML then there's no transformation to do, the bonus is that it's more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML.
+### All Formatters were rewritten as native HTML (CSP Safe)
+The previous Formatters implementation were all returning HTML strings, however that is not CSP (Content Security Policy) safe and we have to do some transformation in order to be CSP safe. The transformation is to take the HTML string, sanitize it (we use DOMPurify, internally unless you provide a different custom `sanitizer`), once sanitize DOMPurify will return `TrustedHTML` which we then pass to the cell `innerHTML` and that is a lot steps. If on the other hand, if our Formatter returns native HTML then there's no transformation to do, the bonus is that it's more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML.
+
+> **Note** prior to this release, Slickgrid-Universal only supported returning HTML string (or a `FormatterResultObject`). With this release, we still support returning HTML string but we also support returning native HTML (or a `FormatterResultWithHtml`)
 
 Since all Formatters were rewritten as HTML, you might get unwanted behavior in your UI, you will have to inspect your UI and make changes accordingly. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string but it now returns a native HTML element. Below is the adjustment I had to do.
 
