@@ -16,8 +16,8 @@ This new major release is dropping SlickGrid dependency entirely and is instead 
 
 ## Changes
 ### Distribution folder
-The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also follow the new convention used in the industry.
-- this should be transparent to the users
+The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also to follow the new convention used in the JS world.
+- this should be transparent to most users
 
 ### Regular Changes
 ##### Grid Options
@@ -57,7 +57,7 @@ this.columnDefinitions = {
 ### Remove SlickGrid (core) unused code
 This should be transparent and irrelevant to most users...
 
-SlickGrid had implemented a different column AutoSize implementation after Slickgrid-Universal own implementation and so we never actually used the core implementation, or at least it was hidden for most users. Since we had 2 implementation with similar approach, I decided to remove core implementation and keep Slickgrid-Universal own implementation which exists in the Resizer Service, for more info and live demo, see Slickgrid-Universal [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14).
+6pac/SlickGrid (external core lib) had implemented its own and different column AutoSize which was implemented after Slickgrid-Universal (here) with its own implementation and so we never actually used the core implementation, or at least it was hidden and not known for most users. Since we had 2 similar implementations, I just decided to remove core implementation and keep Slickgrid-Universal own implementation which exists in the Resizer Service, for more info and live demo, see Slickgrid-Universal [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14).
 
 ### Package Location Change
 This should be transparent and irrelevant to most users...
@@ -94,13 +94,13 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `findFirstElementAttribute` renamed to `findFirstAttribute`
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
-## Formatters 
+## Formatters / CSP (Content Security Policy) Compliance
 ### All Formatters were rewritten as native HTML (CSP Safe)
-The previous Formatters implementation were all returning HTML strings, however that is not CSP (Content Security Policy) safe and we have to do some transformation in order to be CSP safe. The transformation is to take the HTML string, sanitize it (we use DOMPurify, internally unless you provide a different custom `sanitizer`), once sanitize DOMPurify will return `TrustedHTML` which we then pass to the cell `innerHTML` and that is a lot steps. If on the other hand, if our Formatter returns native HTML then there's no transformation to do, the bonus is that it's more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML.
+The previous Formatters implementation were all returning HTML strings, however that is not CSP safe and we have to do some transformations in order to be CSP safe. The transformation is to take the HTML string, sanitize it (we use DOMPurify internally, unless you provided a custom `sanitizer`) and with DOMPurify that will return `TrustedHTML` which is now CSP and we can then take this `TrustedHTML` and apply it the cell via `innerHTML` but that is a lot steps. If on the other hand our Formatter returns native HTML then there's no transformation to do and we can just use `.appendChild()` to the cell div, the bonus is that it's much more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML.
 
-> **Note** prior to this release, Slickgrid-Universal only supported returning HTML string (or a `FormatterResultObject`). With this release, we still support returning HTML string but we also support returning native HTML (or a `FormatterResultWithHtml`)
+> **Note** prior to this release, Slickgrid-Universal only supported returning HTML string (or a `FormatterResultObject`). With this release, we still support returning HTML string but we also support returning native HTML (or a new `FormatterResultWithHtml`)
 
-Since all Formatters were rewritten as HTML, you might get unwanted behavior in your UI, you will have to inspect your UI and make changes accordingly. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string but it now returns a native HTML element. Below is the adjustment I had to do.
+Since all Formatters were rewritten as HTML, you might get unwanted behavior in your UI, you will have to inspect your UI and make changes accordingly. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string and I was concatenating them to an HTML string but that was now outputting `[object HTMLElement]`, so I had to detect if Formatter output is a native then do something or else do something else... Below is the adjustment I had to do to fix my own demo (your use case may vary)
 
 > **Note** some Formatters return `HTMLElement` or `DocumentFragment`, you can add a condition check with `instanceof HTMLElement` or `instanceof DocumentFragment`, however please also note that a `DocumentFragment` does not have `innerHTML`/`outerHTML` (you can write a function to get it though, see this [SO](https://stackoverflow.com/a/51017093/1212166))
 
