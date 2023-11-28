@@ -94,7 +94,7 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `findFirstElementAttribute` renamed to `findFirstAttribute`
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
-### Removed Formatters
+### Formatters Cleanup & Removal
 I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option, I was basically myself not using SlickGrid properly and I'm correcting this in this new release. This removes not necessary code and makes the project a little more lightweight with less code to support. 
 
 The benefits are non negligible since it will slightly decrease the project size and the most important is that using CSS classes is a lot more performant versus the need to parse a formatter for each cells. Below is a list of deleted Formatters and their equivalent Column `cssClass` property to use.
@@ -130,6 +130,7 @@ this.columnDefinitions = [
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
 | `Formatters.fakeHyperlink` | `cssClass: 'text-underline cursor'` | `cssClass: 'fake-hyperlink'` |
+| `Formatters.checkbox` | n/a ... removed | use the `Formatters.iconBoolean` |
 | `Formatters.deleteIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
 | `Formatters.editIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
 | `Formatters.infoIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
