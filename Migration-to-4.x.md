@@ -126,7 +126,37 @@ init() {
   }
 }
 ```
+here's also another use case from [Example 18](https://ghiscoding.github.io/slickgrid-universal/#/example18)
+```diff
+const priceFormatter: Formatter = (_cell, _row, value, _col, dataContext) => {
+  const direction = dataContext.priceChange >= 0 ? 'up' : 'down';
+-  return `<span class="mdi mdi-arrow-${direction} color-${direction === 'up' ? 'success' : 'danger'}"></span> ${value}`;
++  const fragment = document.createDocumentFragment();
++  const spanElm = document.createElement('span');
++  spanElm.className = `mdi mdi-arrow-${direction} color-${direction === 'up' ? 'success' : 'danger'}`;
++  fragment.appendChild(spanElm);
++  if (value instanceof HTMLElement) {
++    fragment.appendChild(value);
++  }
++  return fragment;
+};
 
+init() {
+ this.columnDefinitions = [
+   {
+      id: 'priceChange', name: 'Change', field: 'priceChange', filterable: true, sortable: true, minWidth: 80, width: 80,
+      filter: { model: Filters.compoundInputNumber }, type: FieldType.number,
+      formatter: Formatters.multiple,
+      params: {
+        formatters: [Formatters.dollarColored, priceFormatter],
+        maxDecimal: 2,
+      }
+    },
+  },
+];
+```
+
+> **Note** you might be wondering, why do I use a `DocumentFragment` and not just `HTMLElement`? The reason is simply because in some cases you just want to return multiple elements without having to wrap them in a div container and you guessed it, a `DocumentFragment` allows you to do just that. 
 
 ### Cleanup & Removal
 I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not use the best practice when creating soo many Formatters and did not realized that we could simply use `cssClass` in a much more efficient way, so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with some more generic alternatives.
