@@ -95,11 +95,11 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
 ### Formatters Cleanup & Removal
-I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option, I was basically myself not using SlickGrid properly and I'm correcting this in this new release. This removes not necessary code and makes the project a little more lightweight with less code to support. 
+I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I made an error when creating soo many Formatters and did not realized that we could simply use `cssClass` in a much more efficient way, so I'm correcting this inadvertence in this new release. So I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with more generic alternatives.
 
-The benefits are non negligible since it will slightly decrease the project size and the most important is that using CSS classes is a lot more performant versus the need to parse a formatter for each cells. Below is a list of deleted Formatters and their equivalent Column `cssClass` property to use.
+The benefits of using `cssClass` are non negligible since it will slightly decrease the project size but most important it is a lot more performant, because applying CSS is a lot quicker in comparison to parse and apply a formatter for each cells. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use.
 
-> **Note** the CSS class name might be different depending on which framework you use, i.e. Bootstrap/Bulma/Material
+> **Note** the CSS class name to use might be different depending on which framework you use in your project, i.e. Bootstrap/Bulma/Material
 
 ```diff
 this.columnDefinitions = [
