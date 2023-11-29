@@ -20,7 +20,6 @@ This new major release is dropping SlickGrid dependency entirely and is rather m
 The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also to follow the new convention used in the JS world.
 - this should be transparent to most users
 
-### Regular Changes
 #### `Slick` namespace on the `window` object is gone
 By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes and we dropped the `Slick` namespace and so you will not find it anymore on the `window` object. The main usage of this for most users, is when you have an editable grid with "undo" functionality, you will need changes on the `Slick.GlobalEditorLock` as shown below.
 
@@ -38,13 +37,13 @@ undo() {
 }
 ```
 
-##### Grid Options
-`sanitizeHtmlOptions` was renamed to `sanitizerOptions` (useful to provide extra sanitizer options like DOMPurify)
-
 ### Deprecated code removed/renamed
 
 ##### Column
 - `exportColumnWidth` was removed, just use `excelExportOptions` instead
+
+##### Grid Options
+`sanitizeHtmlOptions` was renamed to `sanitizerOptions` (can be useful to provide extra sanitizer options like DOMPurify)
 
 ##### GraphQL Service
 - `isWithCursor` was renamed to `useCursor`
