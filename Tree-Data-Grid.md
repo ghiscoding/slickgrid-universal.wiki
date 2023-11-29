@@ -158,6 +158,9 @@ this.gridOptions = {
 ```
 
 ### Tree Formatter
+
+> **Note** is it mandatory to add a Formatter on the column holding the tree, the Formatter is what creates the expand/collapse icon the parents. This the biggest error that many users forget to do.
+
 You would typically use the built-in `Formatters.tree` to show the tree but in some cases you might want to use your own Formatter and that is fine, it's like any other Custom Formatter. Here's a demo of the [Example 6](https://ghiscoding.github.io/slickgrid-universal/#/example06) Custom Formatter which is specific for showing the collapsing icon and folder and files icons.
 ```ts
 treeFormatter: Formatter = (row, cell, value, columnDef, dataContext, grid) => {
