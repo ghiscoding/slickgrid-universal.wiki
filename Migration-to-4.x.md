@@ -1,6 +1,6 @@
 # WIP (see [Roadmap 4.0](https://github.com/ghiscoding/slickgrid-universal/discussions/1108))
 ## Merging SlickGrid into Slickgrid-Universal (dropping `6pac/slickgrid` dep)
-### The aim of this release is to be standalone & more CSP safe
+### The aim of this release is to be standalone, use best practice code & be move towards CSP compliance
 
 This new major release is dropping SlickGrid dependency entirely and is rather moving the SlickGrid core library directly into Slickgrid-Universal project to avoid being dependent on one another. The reason to move the core lib into the project is for simplicity but it is also allowing us to drop code that we never used in Slickgrid-Universal (i.e. SlickGrid had its own `autosize` which is different than ours in `ResizerService`, migrating SlickGrid to native JS also required a few DOM utils (when we dropped jQuery) and many of these methods were duplicated but now we can drop all these duplicate methods, so we end up eliminating a bunch of duplicated lines). The reason that we can now finally migrate the SlickGrid core files into the project is that I recently migrated the core SlickGrid to TypeScript and by doing so is allowing me to also merge it in here more easily and it's also been tested in the wild for couple months already. This new release also improves CSP (Content Security Policy) compliance. 
 
@@ -21,6 +21,23 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 - this should be transparent to most users
 
 ### Regular Changes
+#### `Slick` namespace on the `window` object is gone
+By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes and we dropped the `Slick` namespace and so you will not find it anymore on the `window` object. The main usage of this for most users, is when you have an editable grid with "undo" functionality, you will need changes on the `Slick.GlobalEditorLock` as shown below.
+
+```diff
++ { SlickGlobalEditorLock }  from '@slickgrid-universal/common';
+- declare const Slick: SlickNamespace;
+
+// ..
+undo() {
+    const command = this.editCommandQueue.pop();
+-    if (command && Slick.GlobalEditorLock.cancelCurrentEdit()) {
++    if (command && SlickGlobalEditorLock.cancelCurrentEdit()) {
+      command.undo();
+    }
+}
+```
+
 ##### Grid Options
 `sanitizeHtmlOptions` was renamed to `sanitizerOptions` (useful to provide extra sanitizer options like DOMPurify)
 
