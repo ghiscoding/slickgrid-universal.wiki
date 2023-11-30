@@ -105,7 +105,7 @@ This should be transparent and irrelevant to most users...
 
 Some of the DomUtils Service function were renamed, if you use any of them then rename them (the first 2 are used in multiple places)
 - `getHtmlElementOffset` renamed to `getOffset`
-- `sanitizeHtmlToText` renamed to `removeHtmlTags`
+- `sanitizeHtmlToText` reimplemented as `stripTags`
 - `destroyObjectDomElementProps` renamed to `destroyAllElementProps`
 - `getElementOffsetRelativeToParent` renamed to `getOffsetRelativeToParent`
 - `findFirstElementAttribute` renamed to `findFirstAttribute`
