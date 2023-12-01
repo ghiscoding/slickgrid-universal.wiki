@@ -43,7 +43,8 @@ undo() {
 - `exportColumnWidth` was removed, just use `excelExportOptions` instead
 
 ##### Grid Options
-`sanitizeHtmlOptions` was renamed to `sanitizerOptions` (can be useful to provide extra sanitizer options like DOMPurify)
+- `registerExternalResources` was renamed to `externalResources`
+- `sanitizeHtmlOptions` was renamed to `sanitizerOptions` (can be useful to provide extra sanitizer options like DOMPurify)
 
 ##### GraphQL Service
 - `isWithCursor` was renamed to `useCursor`
