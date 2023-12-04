@@ -62,6 +62,9 @@ export interface GraphqlServiceOption extends BackendServiceOption {
   /** Column definitions, you can pass this instead of "columnIds" */
   columnDefinitions?: Column[];
 
+  /** Used for defining the operation name when building the GraphQL query */
+  operationName?: string;
+
   /** Use Pagination Cursor in the GraphQL Server. Note: previously named `isWithCursor */
   useCursor?: boolean;
 
@@ -79,6 +82,12 @@ export interface GraphqlServiceOption extends BackendServiceOption {
    * ex.: { field: "name", operator: EQ, value: "John" }
    */
   keepArgumentFieldDoubleQuotes?: boolean;
+
+  /**
+   * When false, searchTerms may be manipulated to be functional with certain filters eg: string only filters.
+   * When true, JSON.stringify is used on the searchTerms and used in the query "as-is". It is then the responsibility of the developer to sanitise the `searchTerms` property if necessary.
+   */
+  useVerbatimSearchTerms?: boolean;
 }
 ```
 
