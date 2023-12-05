@@ -202,7 +202,7 @@ init() {
 
 > **Note** you might be wondering, why do I use a `DocumentFragment` and not just `HTMLElement`? The reason is simply because in some cases you just want to return multiple elements without having to wrap them in a div container and you guessed it, a `DocumentFragment` allows you to do just that. 
 
-### Cleanup & Removal
+### Formatters Cleanup & Removals
 I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not myself use the best practice when creating soo many Formatters and did not realized that we could simply use `cssClass` which is a much more efficient way, so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with more generic alternatives (see below).
 
 The benefits of using `cssClass` are non negligible since it will slightly decrease the project size but most importantly it is a lot more efficient, because applying CSS is a lot quicker in comparison to parse and apply a formatter on each cell. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use (when available).
