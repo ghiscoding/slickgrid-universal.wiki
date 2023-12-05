@@ -84,12 +84,14 @@ With this release, we merged the `SlickEvent` with our own PubSub Service (which
 
 Please also note that the native event is also included under the property `nativeEvent` (it's also included under `eventData` but `nativeEvent` is more representative). Also note again that our PubSub Service is a JS `CustomEvent` based, so all arguments are under `.eventDetail`
 
-```ts
+```diff
 const containerElm = document.QuerySelector('#myGrid') as HTMLDivElement;
 this.sgb = new SlickVanillaGridBundle(containerElm, columns, gridOptions, data);
 containerElm.addEventListener('onBeforeEditCell', (e) => {
-  const nativeEvent = event.detail?.nativeEvent; // or `eventData` but that name is deprecated
-  const args = event?.detail?.args;
+  // e is a CustomEvent the data can be found under the `detail` property
+-  const nativeEvent = e.detail?.eventData; // deprecated but not removed, prefer `nativeEvent` when possible
++  const nativeEvent = e.detail?.nativeEvent; // preferred property to use
+  const args = e?.detail?.args;
   const { column, item, grid } = args;
 });
 ```
