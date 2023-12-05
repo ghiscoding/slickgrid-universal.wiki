@@ -60,7 +60,7 @@ this.gridOptions = {
 - `items` list was renamed as `commandItems` to align with all other Menu extensions
 
 ##### Filter/Editor
-Any Editor/Filter options (internal or 3rd party lib like Flatpickr, Autocompleter, ...) were migrated from `params` to `filterOptions` or `editorOptions`. You can still use `params` for other things though.
+Any Editor/Filter options (internal or 3rd party lib like Flatpickr, Autocompleter, ...) were migrated from `params` to `filterOptions` or `editorOptions`. You can still use `params` for other usage though. 
 ```diff
 this.columnDefinitions = {
 {
@@ -80,9 +80,9 @@ this.columnDefinitions = {
 ```
 
 ### SlickEvent / PubSub
-With this release, we merged the `SlickEvent` with our own PubSub Service (which uses a `CustomEvent`), this makes it easier to maintain and requires less monkey patch code. We use our own PubSub because that makes it easier to communicate with Component based framework (used in Angular-Slickgrid, Slickgrid-React, ...). Note that this only applied to SlickGrid/DataView events since all other extensions (plugins/controls) were already using the PubSub through grid options or extension configurations.
+With this release, we merged the `SlickEvent` with our own PubSub Service (which uses a `CustomEvent`), this makes it easier to maintain and requires less monkey patch code. The reason we use our own PubSub is because it makes it easier to communicate with Component based frameworks (used in Angular-Slickgrid, Slickgrid-React, ...). Note that this only applies to SlickGrid/DataView events since all other extensions (plugins/controls) were already using the PubSub through grid options or extension configurations. Note that you can still use SlickGrid `.subscribe` on SlickEvent but please remember to `.unsubscribe` each of them if you use that approach (which is not needed with a PubSub since you only have to do that once at a global level).
 
-Please also note that the native event is also included under the property `nativeEvent` (it's also included under `eventData` but `nativeEvent` is more representative). Also note again that our PubSub Service is a JS `CustomEvent` based, so all arguments are under `.eventDetail`
+Please also note that the native event is also included under the property `nativeEvent` (it's also included under `eventData`, which was the old prop name, but `nativeEvent` is preferred and more representative). Also note again that our PubSub Service is a JS [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) based, so all the data is only available through the `.eventDetail` property of a CustomEvent.
 
 ```diff
 const containerElm = document.QuerySelector('#myGrid') as HTMLDivElement;
