@@ -79,6 +79,23 @@ this.columnDefinitions = {
 }
 ```
 
+### SlickEvent / PubSub
+With this release, we merged the `SlickEvent` with our own PubSub Service (which uses a `CustomEvent`), this makes it easier to maintain and requires less monkey patch code. We use our own PubSub because that makes it easier to communicate with Component based framework (used in Angular-Slickgrid, Slickgrid-React, ...). 
+
+Please also note that the native event is also included under the property `nativeEvent` (it's also included under `eventData` but `nativeEvent` is more representative). Also note again that our PubSub Service is a JS `CustomEvent` based, so all arguments are under `.eventDetail`
+
+```ts
+const containerElm = document.QuerySelector('#myGrid') as HTMLDivElement;
+this.sgb = new SlickVanillaGridBundle(containerElm, columns, gridOptions, data);
+containerElm.addEventListener('onBeforeEditCell', (e) => {
+  const nativeEvent = event.detail?.nativeEvent; // or `eventData` but that name is deprecated
+  const args = event?.detail?.args;
+  const { column, item, grid } = args;
+});
+```
+
+What was the monkey patch anyway? The previous patch required to loop through all SlickGrid/DataView Event (`SlickEvent`), then subscribed to each of them and finally to use our own PubSub Service to publish. As you can see, that was quite a monkey patch, the new approach adds an optional PubSub Service reference to the SlickEvent, allowing us to publish right away without the monkey patch.
+
 ### Remove SlickGrid (core) unused code
 This should be transparent and irrelevant to most users...
 
