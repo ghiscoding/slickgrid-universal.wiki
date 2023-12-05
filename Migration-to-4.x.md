@@ -106,25 +106,15 @@ This should be transparent and irrelevant to most users...
 ### Package Location Change
 This should be transparent and irrelevant to most users...
 
-- `BindingEventService` moved from `@slickgrid-universal/common` to `@slickgrid-universal/binding`, you will also need to check your dependencies and make you have it installed.
+- `BindingEventService` moved from `@slickgrid-universal/common` to `@slickgrid-universal/binding`, you will also need to check your dependencies and apply changes if you have it installed.
 ```diff
-// package.json
-{
-  "dependencies": {
-+   "@slickgrid-universal/binding": "4.0.0",
-    "@slickgrid-universal/common": "4.0.0",
-  }
-}
-
-// ...
-// Component
 - import { BindingEventService } from '@slickgrid-universal/common';
 + import { BindingEventService } from '@slickgrid-universal/binding';
 ```
 
 ### Removed Options
 This should be transparent and irrelevant to most users...
-- remove leftover jQuery slide/fade animations in all toggle methods, use CSS animation instead. We are removing the last `animate` boolean argument on all methods
+- remove leftover jQuery slide/fade animations in all toggle methods, use CSS animation instead. We are removing the last `animate` boolean argument that was previously available on all of these methods:
   - `setTopPanelVisibility`, `setHeaderRowVisibility`, `setColumnHeaderVisibility`, `setFooterRowVisibility`, `setPreHeaderPanelVisibility`
 
 ### Rename Util functions (shorter names)
@@ -200,12 +190,12 @@ init() {
 ];
 ```
 
-> **Note** you might be wondering, why do I use a `DocumentFragment` and not just `HTMLElement`? The reason is simply because in some cases you just want to return multiple elements without having to wrap them in a div container and you guessed it, a `DocumentFragment` allows you to do just that. 
+> **Note** you might be wondering, why do we use a `DocumentFragment` and not just `HTMLElement`? The reason is simply because in some cases you just want to return multiple elements without having to wrap them inside a div container, so you probably guessed it that a `DocumentFragment` allows you to do just that. However please note that it might not be supported everywhere (e.g. Salesforce), so a grid option `preventDocumentFragmentUsage` flag was provided that will instead use a `span` to wrap the DOM elements (e.g. Tree Formatter uses this technique).
 
 ### Formatters Cleanup & Removals
-I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not myself use the best practice when creating soo many Formatters and did not realized that we could simply use `cssClass` which is a much more efficient way, so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with more generic alternatives (see below).
+I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not myself use the best practice available when creating soo many Formatters and I did not realized that we could simply use `cssClass` which is a much more efficient way and so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with more generic alternatives (see below).
 
-The benefits of using `cssClass` are non negligible since it will slightly decrease the project size but most importantly it is a lot more efficient, because applying CSS is a lot quicker in comparison to parse and apply a formatter on each cell. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use (when available).
+The benefits of using `cssClass` are non negligible since it will slightly decrease the project size and code to support, but most importantly it is a lot more efficient, because applying CSS is a lot quicker in comparison to parse and apply a formatter on each cell. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use (when available).
 
 > **Note** the CSS class name to use might be different depending on which framework you use in your project, i.e. Bootstrap/Bulma/Material
 
