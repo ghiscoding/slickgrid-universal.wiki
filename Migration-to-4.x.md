@@ -2,7 +2,7 @@
 ## Merging SlickGrid into Slickgrid-Universal (dropping `6pac/slickgrid` dep)
 ### The aim of this release is to be standalone, improve best practices & move towards CSP compliance while also making the project leaner. 
  
-This new major release is dropping SlickGrid dependency entirely and is rather moving the SlickGrid core library directly into Slickgrid-Universal project to avoid being dependent on one another. The reason to move the core lib into the project is for simplicity but it is also allowing us to drop code that we never used in Slickgrid-Universal (i.e. SlickGrid had its own `autosize` which is different than ours in `ResizerService`, migrating SlickGrid to native JS also required a few DOM utils (when we dropped jQuery) and many of these methods were duplicated but now we can drop all these duplicate methods, so we end up eliminating a bunch of duplicated lines). The reason that we can now finally migrate the SlickGrid core files into the project is that I recently migrated the core SlickGrid to TypeScript and by doing so is allowing me to simply copy that code and merge it in here without too much work. It's also been tested in the wild for couple months already so I know it's stable. This new release also improves CSP (Content Security Policy) compliance. 
+This new major release is dropping SlickGrid dependency entirely and is rather moving the SlickGrid core library directly into Slickgrid-Universal project to avoid being dependent on one another. The reason to move the core lib into the project is for simplicity but it is also allowing us to drop code that we never used in Slickgrid-Universal (i.e. SlickGrid had its own `autosize` which is different than our implementation in `ResizerService`, migrating SlickGrid to native JS also required a few DOM utils (when we dropped jQuery) and many of these methods were duplicated, we can now deduplicate these methods, so we end up eliminating a bunch of duplicated lines). The biggest reason that we can now finally migrate the SlickGrid core files into the project is that we recently migrated the SlickGrid project (core project) to TypeScript and by doing so, it allowed me to simply copy that code and merge it in here without too much effort. It's also been tested in the wild for couple months already and all bugs were discovered and fixed, so I know it's stable. This new release also improves CSP (Content Security Policy) compliance or at least provide ways to be compliant. 
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
@@ -18,7 +18,7 @@ This new major release is dropping SlickGrid dependency entirely and is rather m
 ## Changes
 ### Distribution folder
 The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also to follow the new convention used in the JS world.
-- this should be transparent to most users
+- this should be transparent for most users
 
 #### `Slick` namespace on the `window` object is gone
 By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes and we dropped the `Slick` namespace and so you will not find it anymore on the `window` object. The main usage of this for most users, is when you have an editable grid with "undo" functionality, you will need changes on the `Slick.GlobalEditorLock` as shown below.
@@ -146,7 +146,7 @@ The previous Formatters implementation were all returning HTML strings, however 
 
 Since all Formatters were rewritten as HTML, you might get unexpected behavior in your UI, you will have to inspect your UI and make changes accordingly. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string and I was concatenating them to an HTML string but that was now outputting `[object HTMLElement]`, so I had to detect if Formatter output is a native then do something or else do something else... Below is the adjustment I had to do to fix my own demo (your use case may vary)
 
-> **Note** some Formatters return `HTMLElement` or `DocumentFragment`, you can add a condition check with `instanceof HTMLElement` or `instanceof DocumentFragment`, however please also note that a `DocumentFragment` does not have `innerHTML`/`outerHTML` (you can write a function to get it though, see this [SO](https://stackoverflow.com/a/51017093/1212166))
+> **Note** some Formatters now return `HTMLElement` or `DocumentFragment`, you can add a condition check with `instanceof HTMLElement` or `instanceof DocumentFragment`, however please also note that a `DocumentFragment` does not have `innerHTML`/`outerHTML` (you can write a simple function for loop to get them, see this [SO](https://stackoverflow.com/a/51017093/1212166) or use `getHTMLFromFragment(elm)` from Slickgrid-Universal)
 
 ```diff
 const customEditableInputFormatter: Formatter = (_row, _cell, value, columnDef, dataContext, grid) => {
