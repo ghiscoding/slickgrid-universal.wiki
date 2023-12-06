@@ -1,8 +1,16 @@
 # WIP (see [Roadmap 4.0](https://github.com/ghiscoding/slickgrid-universal/discussions/1108)) 🚧
 ## Merging SlickGrid into Slickgrid-Universal (dropping `6pac/slickgrid` dep)
 ### The aim of this release is to be standalone, improve best practices & move towards CSP compliance while also making the project leaner. 
- 
-This new major release is dropping SlickGrid dependency entirely and is rather moving the SlickGrid core library directly into Slickgrid-Universal project to avoid being dependent on one another. The reason to move the core lib into the project is for simplicity but it is also allowing us to drop code that we never used in Slickgrid-Universal (i.e. SlickGrid had its own `autosize` which is different than our implementation in `ResizerService`, migrating SlickGrid to native JS also required a few DOM utils (when we dropped jQuery) and many of these methods were duplicated, we can now deduplicate these methods, so we end up eliminating a bunch of duplicated lines). The biggest reason that we can now finally migrate the SlickGrid core files into the project is that we recently migrated the SlickGrid project (core project) to TypeScript and by doing so, it allowed me to simply copy that code and merge it in here without too much effort. It's also been tested in the wild for couple months already and all bugs were discovered and fixed, so I know it's stable. This new release also improves CSP (Content Security Policy) compliance or at least provide ways to be compliant. 
+
+There are a few changes, but it's for good reasons 😉 
+
+This new major release is dropping SlickGrid dependency (`6pac/slickgrid`) dependency entirely and no longer relies on external SlickGrid code. All core files are now included into the Slickgrid-Universal project instead of being an external dependency which was sometime hard to troubleshoot (which was the case for the past couple years). The main reason to move the core lib into the project is for simplicity but it also allows us to drop code that we never really used in Slickgrid-Universal (e.g. SlickGrid had its own `autosize` which is different than our implementation in `ResizerService`. Migrating SlickGrid to native JS (dropping jQuery) also required a few DOM utils that were duplicated in both projects, with this release we can now deduplicate these methods. It was hard or impossible to achieve earlier because SlickGrid was always written as a JavaScript library while our project was written in TypeScript, but now that SlickGrid core lib was also migrated to TypeScript (I'm actually the person who worked on that), this is now allowing me to simply copy the new TypeScript code and merge it in here without too much effort. It's also been tested in the wild for couple months already and all bugs were discovered and fixed already, so I know the new code is stable already.
+
+Another great feature of this new major release is that I made a lot of improvement on the library on the CSP (Content Security Policy) compliance side, or at least provide ways to be compliant. One of the biggest change in that regard is that you can now create custom Formatter to return native HTML element (I rewrote a few built-in Formatters with that approach) and this is mostly to avoid the use of `innerHTML` which is not CSP safe.
+
+With this new major version release, we can now say that the journey to modernize the project is now, for the most part, completed (jQueryUI was removed v2, then jQuery removal followed in v3 and now in v4 Slickgrid-Universal is no longer relying on external SlickGrid dependency and it is fully written in TypeScript) and with that said, I do not expect any major (aka breaking) versions for the foreseeable future... we're pretty much done!!!
+
+> **Note** the unit test coverage is no longer 100% and that will be addressed in the coming months, the fact is that the external SlickGrid/DataView never had any unit tests coverage and now that they are included in Slickgrid-Universal, it lowered the test coverage which was expected. 
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
@@ -21,7 +29,7 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 - this should be transparent for most users
 
 #### `Slick` namespace on the `window` object is gone
-By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes and we dropped the `Slick` namespace and so you will not find it anymore on the `window` object. The main usage of this for most users, is when you have an editable grid with "undo" functionality, you will need changes on the `Slick.GlobalEditorLock` as shown below.
+By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes but that also mean that we dropped the `Slick` namespace and you will not longer it anymore on the `window` object. The main usage of the `Slick` namespace for most users, is when you have an editable grid with the "undo" functionality, you will need to update your code as shown below.
 
 ```diff
 + { SlickGlobalEditorLock }  from '@slickgrid-universal/common';
