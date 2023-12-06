@@ -82,19 +82,7 @@ this.columnDefinitions = {
 ### SlickEvent / PubSub
 With this release, we merged the `SlickEvent` with our own PubSub Service (which uses a `CustomEvent`), this makes it easier to maintain and requires less monkey patch code. The reason we use our own PubSub is because it makes it easier to communicate with Component based frameworks (used in Angular-Slickgrid, Slickgrid-React, ...). Note that this only applies to SlickGrid/DataView events since all other extensions (plugins/controls) were already using the PubSub through grid options or extension configurations. Note that you can still use SlickGrid `.subscribe` on SlickEvent but please remember to `.unsubscribe` each of them if you use that approach (which is not needed with a PubSub since you only have to do that once at a global level).
 
-Please also note that the native event is also included under the property `nativeEvent` (it's also included under `eventData`, which was the old prop name, but `nativeEvent` is preferred and more representative). Also note again that our PubSub Service is a JS [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) based, so all the data is only available through the `.eventDetail` property of a CustomEvent.
-
-```diff
-const containerElm = document.QuerySelector('#myGrid') as HTMLDivElement;
-this.sgb = new SlickVanillaGridBundle(containerElm, columns, gridOptions, data);
-containerElm.addEventListener('onBeforeEditCell', (e) => {
-  // e is a CustomEvent the data can be found under the `detail` property
--  const nativeEvent = e.detail?.eventData; // deprecated but not yet removed, prefer `nativeEvent` when possible
-+  const nativeEvent = e.detail?.nativeEvent; // preferred property to use
-  const args = e?.detail?.args;
-  const { column, item, grid } = args;
-});
-```
+Also note that our PubSub Service is a JS [`CustomEvent`](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) based, so all the data is only available through the `.eventDetail` property of a CustomEvent. We use our PubSub to publish all events in the project, however the SlickGrid/DataView are the only events following this structure `{ eventData: SlickEventData; args: any; }`, all other extensions also publish events but the arguments are directly in the root.
 
 _What was the monkey patch anyway? The previous patch required to loop through all SlickGrid/DataView events (`SlickEvent`), we were then subscribing to each of them and whenever they were dispatching an event (through SlickEvent notify), we were then using our own PubSub Service to publish the event (similar to a middleware would do). As you can see, that was quite a monkey patch, the new approach simply adds an optional PubSub Service reference to the SlickEvent, allowing us to publish right away without the monkey patch or middleware._
 
