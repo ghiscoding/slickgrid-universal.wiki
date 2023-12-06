@@ -34,6 +34,9 @@
         * [Single Search Filter](/ghiscoding/slickgrid-universal/wiki/Single-Search-Filter)
     * [Formatters](/ghiscoding/slickgrid-universal/wiki/Formatters)
     * [Sorting](/ghiscoding/slickgrid-universal/wiki/Sorting)
+* Events
+   * [[Available Events]]
+    * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
 * Grid Functionalities
     * [Auto-Resize / Resizer Service](/ghiscoding/slickgrid-universal/wiki/Grid-Auto-Resize)
     * [Resize by Cell Content](/ghiscoding/slickgrid-universal/wiki/Resize-by-Cell-Content)
@@ -48,7 +51,6 @@
     * [Grid State & Presets](/ghiscoding/slickgrid-universal/wiki/Grid-State-&-Preset)
     * [Grouping & Aggregators](/ghiscoding/slickgrid-universal/wiki/Grouping-&-Aggregators)
     * [Header Menu & Header Buttons](/ghiscoding/slickgrid-universal/wiki/Header-Menu-&-Header-Buttons)
-    * [On Events](/ghiscoding/slickgrid-universal/wiki/Grid-&-DataView-Events)
     * [Pinning (frozen) of Columns/Rows](/ghiscoding/slickgrid-universal/wiki/Pinned-(aka-Frozen)-Columns-Rows)
     * [Row Selection](/ghiscoding/slickgrid-universal/wiki/Row-Selection)
     * [Tree Data Grid](/ghiscoding/slickgrid-universal/wiki/Tree-Data-Grid)
