@@ -43,6 +43,8 @@ undo() {
 - `exportColumnWidth` was removed, just use `excelExportOptions` instead
 
 ##### Grid Options
+- `defaultComponentEventPrefix` - no longer available
+- `defaultSlickgridEventPrefix` - no longer available
 - `sanitizeHtmlOptions` was renamed to `sanitizerOptions` (can be useful to provide extra sanitizer options like DOMPurify)
 - `registerExternalResources` was renamed to `externalResources`
 
