@@ -4,7 +4,7 @@
 
 There are a few changes, but it's for good reasons 😉 
 
-This new major release is dropping SlickGrid dependency (`6pac/slickgrid`) dependency entirely and no longer relies on external SlickGrid code. All core files are now included into the Slickgrid-Universal project instead of being an external dependency which was sometime hard to troubleshoot (which was the case for the past couple years). The main reason to move the core lib into the project is for simplicity but it also allows us to drop code that we never really used in Slickgrid-Universal (e.g. SlickGrid had its own `autosize` which is different than our implementation in `ResizerService`. Migrating SlickGrid to native JS (dropping jQuery) also required a few DOM utils that were duplicated in both projects, with this release we can now deduplicate these methods. It was hard or impossible to achieve earlier because SlickGrid was always written as a JavaScript library while our project was written in TypeScript, but now that SlickGrid core lib was also migrated to TypeScript (I'm actually the person who worked on that), this is now allowing me to simply copy the new TypeScript code and merge it in here without too much effort. It's also been tested in the wild for couple months already and all bugs were discovered and fixed already, so I know the new code is stable already.
+This new major release is dropping SlickGrid dependency (`6pac/slickgrid`) dependency entirely and no longer relies on external SlickGrid code. All core files are now included into the Slickgrid-Universal project instead of being an external dependency which was sometime hard to troubleshoot (which was the case for the past couple years). The main reason to move the core lib into the project is for simplicity but it also allows us to drop code that we never really used in Slickgrid-Universal (e.g. SlickGrid had its own `autosize` which is different than our implementation in `ResizerService`, see Slickgrid-Universal [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14)). Migrating SlickGrid to native JS (dropping jQuery) also required a few DOM utils that were duplicated in both projects, with this release we can now deduplicate these methods. It was hard or impossible to achieve earlier because SlickGrid was always written as a JavaScript library while our project was written in TypeScript, but now that SlickGrid core lib was also migrated to TypeScript (I'm actually the person who worked on that), this is now allowing me to simply copy the new TypeScript code and merge it in here without too much effort. It's also been tested in the wild for couple months already and all bugs were discovered and fixed already, so I know the new code is stable already.
 
 Another great feature of this new major release is that I made a lot of improvement on the library on the CSP (Content Security Policy) compliance side, or at least provide ways to be compliant. One of the biggest change in that regard is that you can now create custom Formatter to return native HTML element (I rewrote a few built-in Formatters with that approach) and this is mostly to avoid the use of `innerHTML` which is not CSP safe.
 
@@ -89,13 +89,8 @@ this.columnDefinitions = {
 }
 ```
 
-### Remove SlickGrid (core) unused code
-This should be transparent and irrelevant to most users...
-
-6pac/SlickGrid (external core lib) had implemented its own and different column AutoSize which was implemented after Slickgrid-Universal (here) with its own implementation and so we never actually used the core implementation, or at least it was hidden and not known for most users. Since we had 2 similar implementations, I just decided to remove core implementation and keep Slickgrid-Universal own implementation which exists in the Resizer Service, for more info and live demo, see Slickgrid-Universal [Example 14](https://ghiscoding.github.io/slickgrid-universal/#/example14).
-
 ### Package Location Change
-This should be transparent and irrelevant to most users...
+_This should be transparent and irrelevant to most users..._
 
 - `BindingEventService` moved from `@slickgrid-universal/common` to `@slickgrid-universal/binding`, you will also need to check your dependencies and apply changes if you have it installed.
 ```diff
@@ -103,13 +98,13 @@ This should be transparent and irrelevant to most users...
 + import { BindingEventService } from '@slickgrid-universal/binding';
 ```
 
-### Removed Options
-This should be transparent and irrelevant to most users...
+### Removed functions
+_This should be transparent and irrelevant to most users..._
 - remove leftover jQuery slide/fade animations in all toggle methods, use CSS animation instead. We are removing the last `animate` boolean argument that was previously available on all of these methods:
   - `setTopPanelVisibility`, `setHeaderRowVisibility`, `setColumnHeaderVisibility`, `setFooterRowVisibility`, `setPreHeaderPanelVisibility`
 
 ### Rename Util functions (shorter names)
-This should be transparent and irrelevant to most users...
+_This should be transparent and irrelevant to most users..._
 
 Some of the DomUtils Service function were renamed, if you use any of them then rename them (the first 2 are used in multiple places)
 - `getHtmlElementOffset` renamed to `getOffset`
@@ -121,11 +116,11 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 
 ## Formatters / CSP (Content Security Policy) Compliance
 ### All Formatters were rewritten as native HTML (CSP Safe)
-The previous Formatters implementation were all returning HTML strings, however that is not CSP safe and we have to do some transformations in order to be CSP safe. The transformation is to take the HTML string, sanitize it (we use DOMPurify internally, unless you provided a custom `sanitizer`) and with DOMPurify that will return `TrustedHTML` which is now CSP and we can then take this `TrustedHTML` and apply it the cell via `innerHTML` but that is a lot of steps. However, if on the other hand our we were to return native HTML from our Formatter then there would be no transformation to do and we could just use `.appendChild()` to the cell div and that is what were are doing now, the bonus is that it's much more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML and for the most part that shouldn't affect you unless you chain Formatters (e.g. `Formatters.multiple`) or if you were concatenating string to a buil-in Formatter result and that won't work anymore since it returns native HTML.
+The previous Formatters implementation were all returning HTML strings, however that approach is not CSP safe by default and we have to do some extra transformations in order to be CSP safe. The transformation is to take the HTML string, sanitize it (unless a custom `sanitizer` is provided, DOMPurify internally by default except in Salesforce) and with DOMPurify that will transformation will return `TrustedHTML` which is now CSP safe and we can then take this `TrustedHTML` and finally assign it the cell content via `innerHTML` but that requires couple of extra steps. However, if on the other hand our we were to return native HTML from our Formatter, we could then simply use `.appendChild()` without requiring any transformations whatsoever and so that is why some built-in Formatters were rewritten as native, the bonus is that this is much more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML and for the most part that shouldn't affect you unless you chained some of these Formatters (e.g. with `Formatters.multiple`) or if you were concatenating string to a built-in Formatter result, then that might break you will have to update your code.
 
-> **Note** prior to this release, Slickgrid-Universal only supported returning HTML string (or via an object of type `FormatterResultObject`). With this release, we still support returning HTML string but we also support returning native HTML (or a new `FormatterResultWithHtml`)
+> **Note** prior to this release, Slickgrid-Universal only supported returning HTML string (or via an object of type `FormatterResultObject`). With this release, we still support returning HTML string but now we also support returning native HTML in addition (or as `FormatterResultWithHtml`)
 
-Since all Formatters were rewritten as HTML, you might get unexpected behavior in your UI, you will have to inspect your UI and make changes accordingly. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string and I was concatenating them to an HTML string but that was now outputting `[object HTMLElement]`, so I had to detect if Formatter output is a native then do something or else do something else... Below is the adjustment I had to do to fix my own demo (your use case may vary)
+**Since all Formatters were rewritten as HTML, you might get unexpected behavior in your UI, you will have to inspect your UI and make changes accordingly**. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string and I was concatenating them to an HTML string but that was now outputting `[object HTMLElement]`, so I had to detect if Formatter output is a native then do something or else do something else... Below is the adjustment I had to do to fix my own demo (your use case may vary)
 
 > **Note** some Formatters now return `HTMLElement` or `DocumentFragment`, you can add a condition check with `instanceof HTMLElement` or `instanceof DocumentFragment`, however please also note that a `DocumentFragment` does not have `innerHTML`/`outerHTML` (you can write a simple function for loop to get them, see this [SO](https://stackoverflow.com/a/51017093/1212166) or use `getHTMLFromFragment(elm)` from Slickgrid-Universal)
 
