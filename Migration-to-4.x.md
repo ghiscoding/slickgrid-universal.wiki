@@ -207,10 +207,10 @@ this.columnDefinitions = [
 ```
 | Formatter removed | `cssClass` equivalent | alternative |
 | ------------------|-----------------------|------------------------|
-| `Formatters.bold` | `cssClass: 'text-bold'`|
+| `Formatters.bold` | `cssClass: 'text-bold'` or `fw-bold` |
 | `Formatters.center` | `cssClass: 'text-center'` |
-| `Formatters.italic` | `cssClass: 'text-italic'` |
-| `Formatters.alignRight` | `cssClass: 'text-right'` |
+| `Formatters.italic` | `cssClass: 'text-italic'` or `fst-italic` |
+| `Formatters.alignRight` | `cssClass: 'text-right'` or `text-end` |
 | `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
 | `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
 | `Formatters.fakeHyperlink` | `cssClass: 'text-underline cursor'` | `cssClass: 'fake-hyperlink'` |
