@@ -146,7 +146,7 @@ init() {
   }
 }
 ```
-here's also another use case from [Example 18](https://ghiscoding.github.io/slickgrid-universal/#/example18)
+here's also another use case from [Example 18](https://ghiscoding.github.io/slickgrid-universal/#/example18) using a `DocumentFragment`
 ```diff
 const priceFormatter: Formatter = (_cell, _row, value, _col, dataContext) => {
   const direction = dataContext.priceChange >= 0 ? 'up' : 'down';
