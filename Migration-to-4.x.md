@@ -124,6 +124,48 @@ Some of the DomUtils Service function were renamed, if you use any of them then 
 - `htmlEncodedStringWithPadding` renamed to `htmlEncodeWithPadding`
 
 ## Formatters / CSP (Content Security Policy) Compliance
+### Formatters Cleanup & Removals
+I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not myself use the best practice available when creating soo many Formatters and I did not realized that we could simply use `cssClass` which is a much more efficient way and so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with more generic alternatives (see below).
+
+The benefits of using `cssClass` are non negligible since it will slightly decrease the project size and code to support, but most importantly it is a lot more efficient, because applying CSS is a lot quicker in comparison to parse and apply a formatter on each cell. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use (when available).
+
+> **Note** the CSS class name to use might be different depending on which framework you use in your project, i.e. Bootstrap/Bulma/Material
+
+```diff
+this.columnDefinitions = [
+  { 
+    id: 'firstName', name: 'First Name', field: 'firstName',
+-   formatter: Formatters.bold
++   cssClass: 'text-bold'
+  },
+  { 
+    id: 'lastName', name: 'Last Name', field: 'lastName',
+-   formatter: Formatters.multiple, params: { formatters: [Formatters.uppercase, Formatters.bold] },
++   cssClass: 'text-uppercase text-bold'
+  },
+  {
+    id: 'deleteIcon', name: '', field: '',
+-   formatter: Formatters.deleteIcon, 
+    // NOTE: we previously accepted "icon" and "formatterIcon" in the past but these names are now removed
++   formatter: Formatters.icon, params: { iconCssClass: 'fa fa-trash pointer' }
+  },
+];
+```
+| Formatter removed | `cssClass` equivalent | alternative |
+| ------------------|-----------------------|------------------------|
+| `Formatters.bold` | `cssClass: 'text-bold'` or `fw-bold` |
+| `Formatters.center` | `cssClass: 'text-center'` |
+| `Formatters.italic` | `cssClass: 'text-italic'` or `fst-italic` |
+| `Formatters.alignRight` | `cssClass: 'text-right'` or `text-end` |
+| `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
+| `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
+| `Formatters.fakeHyperlink` | `cssClass: 'text-underline cursor'` | `cssClass: 'fake-hyperlink'` |
+| `Formatters.checkbox` | n/a ... removed | use the `Formatters.iconBoolean` |
+| `Formatters.deleteIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
+| `Formatters.editIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
+| `Formatters.infoIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
+| `Formatters.yesNo` | n/a ... rarely used, so it was removed |  create a custom Formatter |
+
 ### All Formatters were rewritten as native HTML (CSP Safe)
 The previous Formatters implementation were all returning HTML strings (or `FormatterResultObject`), however that approach was not CSP safe by default and we have to do some extra transformations in order to be CSP safe. The transformation is to take the HTML string, sanitize it (DOMPurify is used by default unless a custom `sanitizer` is provided, e.g. DOMPurify doesn't work in Salesforce so it has its own sanitizer) and with DOMPurify that transformation will return `TrustedHTML` which is CSP safe and we can finally assign it the cell content via `innerHTML` but as you can see, that required couple of extra steps. However, if on the other hand we were to return native HTML from our Formatter, we could then simply use `.appendChild()` without requiring any transformations whatsoever and that is the reason why I decided to rewrite some built-in Formatters as native, the bonus is that this is much more efficient (no transformation) and is also 100% CSP safe since it's already native.. hence why I decided to rewrite all Formatters to native HTML and for the most part that shouldn't affect you unless you chained some of these Formatters (e.g. with `Formatters.multiple`) or if you were concatenating string to a built-in Formatter result, then that might break you will have to update your code.
 
@@ -186,45 +228,3 @@ init() {
 ```
 
 > **Note** you might be wondering, why do we use a `DocumentFragment` and not just `HTMLElement`? The reason is simply because in some cases you just want to return multiple elements without having to wrap them inside a div container, so you probably guessed it that a `DocumentFragment` allows you to do just that. However please note that it might not be supported everywhere (e.g. Salesforce), so a grid option `preventDocumentFragmentUsage` flag was provided that will instead use a `span` to wrap the DOM elements (e.g. Tree Formatter uses this technique).
-
-### Formatters Cleanup & Removals
-I decided to remove a bunch of Formatters (like `Formatters.bold`, `Formatters.uppercase`, ...) because they could and should be using the column `cssClass` option. Basically, I did not myself use the best practice available when creating soo many Formatters and I did not realized that we could simply use `cssClass` which is a much more efficient way and so I'm correcting this inadvertence in this new release. With that in mind, I decided to do a big cleanup in the list of Formatters to make the project a little more lightweight with less code to support and replace some of them with more generic alternatives (see below).
-
-The benefits of using `cssClass` are non negligible since it will slightly decrease the project size and code to support, but most importantly it is a lot more efficient, because applying CSS is a lot quicker in comparison to parse and apply a formatter on each cell. See below for the list of deleted (or replaced) Formatters and their equivalent Column `cssClass` property to use (when available).
-
-> **Note** the CSS class name to use might be different depending on which framework you use in your project, i.e. Bootstrap/Bulma/Material
-
-```diff
-this.columnDefinitions = [
-  { 
-    id: 'firstName', name: 'First Name', field: 'firstName',
--   formatter: Formatters.bold
-+   cssClass: 'text-bold'
-  },
-  { 
-    id: 'lastName', name: 'Last Name', field: 'lastName',
--   formatter: Formatters.multiple, params: { formatters: [Formatters.uppercase, Formatters.bold] },
-+   cssClass: 'text-uppercase text-bold'
-  },
-  {
-    id: 'deleteIcon', name: '', field: '',
--   formatter: Formatters.deleteIcon, 
-    // NOTE: we previously accepted "icon" and "formatterIcon" in the past but these names are now removed
-+   formatter: Formatters.icon, params: { iconCssClass: 'fa fa-trash pointer' }
-  },
-];
-```
-| Formatter removed | `cssClass` equivalent | alternative |
-| ------------------|-----------------------|------------------------|
-| `Formatters.bold` | `cssClass: 'text-bold'` or `fw-bold` |
-| `Formatters.center` | `cssClass: 'text-center'` |
-| `Formatters.italic` | `cssClass: 'text-italic'` or `fst-italic` |
-| `Formatters.alignRight` | `cssClass: 'text-right'` or `text-end` |
-| `Formatters.lowercase` | `cssClass: 'text-lowercase'`|
-| `Formatters.uppercase` | `cssClass: 'text-uppercase'`|
-| `Formatters.fakeHyperlink` | `cssClass: 'text-underline cursor'` | `cssClass: 'fake-hyperlink'` |
-| `Formatters.checkbox` | n/a ... removed | use the `Formatters.iconBoolean` |
-| `Formatters.deleteIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
-| `Formatters.editIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
-| `Formatters.infoIcon` | n/a ... removed | use the `Formatters.icon` (see above) |
-| `Formatters.yesNo` | n/a ... rarely used, so it was removed |  create a custom Formatter |
