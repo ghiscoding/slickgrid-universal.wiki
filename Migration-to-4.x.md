@@ -46,10 +46,10 @@ undo() {
 ```
 
 ### Composite Editor 
-If you were using `instanceof CompositeEditor`, that was renamed to `SlickCompositeEditor`.
+The `CompositeEditor` class got renamed to `SlickCompositeEditor`, so if you were using it with an `instanceof` then you will have to update your code.
 ```diff
-- if (instanceof args.editor CompositeEditor) {
-+ if (instanceof args.editor SlickCompositeEditor) {
+- if (args.editor instanceof CompositeEditor) {
++ if (args.editor instanceof SlickCompositeEditor) {
   // ...
 }
 ```
