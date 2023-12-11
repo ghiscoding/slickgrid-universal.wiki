@@ -54,6 +54,7 @@ If you were using `instanceof CompositeEditor`, that was renamed to `SlickCompos
 + if (instanceof args.editor SlickCompositeEditor) {
   // ...
 }
+```
 
 ### Deprecated code removed/renamed
 
