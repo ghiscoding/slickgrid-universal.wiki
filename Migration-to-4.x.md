@@ -49,8 +49,6 @@ undo() {
 If you were using `instanceof CompositeEditor`, that was renamed to `SlickCompositeEditor`.
 ```diff
 - if (instanceof args.editor CompositeEditor) {
-  // ...
-}
 + if (instanceof args.editor SlickCompositeEditor) {
   // ...
 }
