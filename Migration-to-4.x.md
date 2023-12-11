@@ -29,7 +29,7 @@ The `dist/commonjs` folder was renamed as `dist/cjs` to make it shorter and also
 - this should be transparent for most users
 
 #### `Slick` namespace on the `window` object is gone
-By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes but that also mean that we dropped the `Slick` namespace and you will not longer it anymore on the `window` object. The main usage of the `Slick` namespace for most users, is when you have an editable grid with the "undo" functionality, you will need to update your code as shown below.
+By migrating the SlickGrid core files into the project, we are now taking full advantage of TypeScript classes but that is also indirectly drops the `Slick` namespace on the `window` object. The main usage of the `Slick` namespace for most users, is when you have an editable grid with the "undo" functionality, you will need to update your code as shown below.
 
 ```diff
 + { SlickGlobalEditorLock }  from '@slickgrid-universal/common';
@@ -44,6 +44,16 @@ undo() {
     }
 }
 ```
+
+### Composite Editor 
+If you were using `instanceof CompositeEditor`, that was renamed to `SlickCompositeEditor`.
+```diff
+- if (instanceof args.editor CompositeEditor) {
+  // ...
+}
++ if (instanceof args.editor SlickCompositeEditor) {
+  // ...
+}
 
 ### Deprecated code removed/renamed
 
@@ -120,7 +130,7 @@ The previous Formatters implementation were all returning HTML strings (or `Form
 
 > **Note** prior to this release, Slickgrid-Universal only supported returning HTML string (or via an object of type `FormatterResultObject`). With this release, we still support returning HTML string but now we also support returning native HTML in addition (or as `FormatterResultWithHtml`)
 
-**Since all Formatters were rewritten as HTML, you might get unexpected behavior in your UI, you will have to inspect your UI and make changes accordingly**. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string and I was concatenating them to an HTML string but that was now outputting `[object HTMLElement]`, so I had to detect if Formatter output is a native then do something or else do something else... Below is the adjustment I had to do to fix my own demo (your use case may vary)
+**Since all Formatters were rewritten as HTML, you might get unexpected behavior in your UI, you will have to inspect your UI and make changes accordingly**. For example, I had to adjust [Example 12](https://ghiscoding.github.io/slickgrid-universal/#/example12) `customEditableInputFormatter` because it was expecting all Formatters to return an HTML string and I was concatenating them to an HTML string but that code was now resulting in `[object HTMLElement]`, so I had to update the code and detect if Formatter output is a native element then do something or else do something else... Below is the adjustment I had to do to fix my own demo (your use case may vary)
 
 > **Note** some Formatters now return `HTMLElement` or `DocumentFragment`, you can add a condition check with `instanceof HTMLElement` or `instanceof DocumentFragment`, however please also note that a `DocumentFragment` does not have `innerHTML`/`outerHTML` (you can write a simple function for loop to get them, see this [SO](https://stackoverflow.com/a/51017093/1212166) or use `getHTMLFromFragment(elm)` from Slickgrid-Universal)
 
