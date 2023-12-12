@@ -1,6 +1,6 @@
 ## Full list of Events by Categories
 
-All the events are published with a data payload in a `CustomEvent`, so typically the payload will be found under the `detail` property of the `CustomEvent`. However please note that the events from `SlickGrid` and `SlickDataView`, shown at the bottom of the list, are published with a different structure which is also including the JS event that it was published with under the property `eventData` and the payload itself is under the `args` property. To subscribe to all events, you can use your PubSub instance (if available) or add listeners on your grid container DOM element.
+All the events are published with a data payload in a `CustomEvent`, so you will typically find the payload under the `detail` property of the `CustomEvent`. However please note that the events from `SlickGrid` and `SlickDataView`, shown at the bottom of the list, are published with a different structure which is also including the JS event that it was triggered with under the property `eventData` and the payload itself is under the `args` property (which follows original SlickGrid structure). To subscribe to all events, you can use your PubSub instance (if available) or add listeners on your grid container DOM element.
 
 #### `SlickGrid` and `SlickDataView`
 ```ts
