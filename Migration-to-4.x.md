@@ -1,4 +1,3 @@
-# WIP (see [Roadmap 4.0](https://github.com/ghiscoding/slickgrid-universal/discussions/1108)) 🚧
 ## Merging SlickGrid into Slickgrid-Universal (dropping `6pac/slickgrid` dep)
 ### The aim of this release is to be standalone, improve best practices & move towards CSP compliance while also making the project leaner. 
 
