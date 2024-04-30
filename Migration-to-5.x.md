@@ -77,7 +77,18 @@ More info and automated migrator: https://sass-lang.com/d/slash-div
 #### No more Font-Awesome references
 Since this release now has pure CSS SVG icons, I decided to delete any Font-Awesome references (mostly in the Bootstrap Theme) because all the built-in icons are now all SVG icons (sort, grouping, row detail, row move, row selection) (you can change them using SASS). However, there are a few plugins that use external icons via CSS classes (mostly all menu plugins like Header Menu, Grid Menu, Content Menu, ...) and for that reason **all Styling Themes now include default SVG icons** (even the Bootstrap Theme). 
 
-What if you want to use your own font/SVG library? In that case you can use the "lite" Themes and then make sure to update all the menu plugins with the correct CSS classes, for example the global grid options of the Grid Menu is now configured with the following (notice there's no more Font-Awesome "fa" icons reference):
+You should delete Font-Awesome if you no longer need it
+
+```diff
+# package.json
+{
+  dependencies: {
+-   "font-awesome": "^4.7.0"
+  }
+}
+```
+
+What if you don't want to use the Slickgrid-Universal icons subset and want to use a different font/SVG library? In that case, it's suggested to use the "lite" Theme(s) and then make sure to update all the menu plugins with the correct CSS classes, for example the global grid options of the Grid Menu is now configured with the following (notice that we no longer provide any Font-Awesome "fa" icon references in our global grid options):
 
 ```ts
 // default global grid options
@@ -103,7 +114,7 @@ and here's the file size difference with the "lite" version
 ![image](https://github.com/ghiscoding/slickgrid-universal/assets/643976/0edc9962-d881-49d2-bc47-1f698213ad5e)
 
 ##### jQueryUI CSS class leftovers
-There were a few `.ui-state-default` and other jQueryUI CSS classes leftovers in the core lib, they were all removed in this release. If you were querying any of them for styling purposes, you can simply rename them to `.slick-state-*`
+We had a few `.ui-state-default` and other jQueryUI CSS classes leftovers in the core lib, they were all removed in this release. If you were querying any of them for styling purposes, you can simply rename them to `.slick-state-*`
 
 ```diff
 - .ui-state-default, .ui-state-hover {
@@ -184,7 +195,7 @@ prepareGrid() {
 > **Note** the `'today'` shortcut currently only exist in `Vanilla-Calendar-Picker` fork, however the rest of the settings should be similar, visit `Vanilla-Calendar-Pro` [settings](https://vanilla-calendar.pro/docs/reference/additionally/settings) website for all other options. The hope is to drop the fork whenever the original project receives all missing features.
 
 ### Multiple-Select
-Please note that in previous version we were re-exporting the `MultipleSelectOption` interface from the `Multiple-Select-Vanilla` library, however re-exporting is typically discouraged by the TypeScript team and so it was removed. The change is quite simple, you simply need to import the `MultipleSelectOption` interface from the `multiple-select-vanilla` external library.
+Please note that in previous version we were simply re-exporting the `MultipleSelectOption` interface from the `Multiple-Select-Vanilla` library for convenience, however re-exporting is typically discouraged by the TypeScript team and so it was removed in this release. The change is quite simple, you simply need to import the `MultipleSelectOption` interface from the `multiple-select-vanilla` external library.
 
 ```diff
 - import { MultipleSelectOption } from '@slickgrid-universal/common';
