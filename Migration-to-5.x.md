@@ -153,7 +153,7 @@ const myCheckmarkFormatter: Formatter = (row: number, cell: number, value: any, 
 }
 ```
 
-## Grid Functionalities
+## Column Functionalities
 
 ### Native Select Filter (removed)
 I would be very surprised if anyone have ever used the `Filters.select` and so it was removed in this release. You should simply use the `Filters.singleSelect` or `Filters.multipleSelect`
