@@ -232,4 +232,4 @@ complexityEditor.collection.push({ value: 9, label: 'Hard' });
 complexityEditor.collection.push({ value: 9, label: 'Hard' });
 ```
 
-if you want to read the Editor class, you can reference it via `column.editor.model` or via `column.editorClass`
+if you want to read the Editor class (e.g. `Editors.longText`), you can now reference it via `column.editor.model` or via `column.editorClass`
