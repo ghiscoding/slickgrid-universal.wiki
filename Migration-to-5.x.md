@@ -1,94 +1,103 @@
-## Version 5 - Better UI and Dark Mode with Pure CSS SVG icons
-This new release brings a lot of changes oriented towards better UI/UX, our SVG icons are now pure CSS and can be colorized like any other text via the `color` CSS property (which helps a lot for the Dark Mode Theme).
+#### index
+- [Using built-in Themes](#using-built-in-themes)
+- [Using CSS Variables (CSS hooks in LWC)](#using-css-variables-instead-of-sass)
+- [Using SVG with SASS](#using-custom-svgs-with-sass)
+- [How to change SVG color?](#how-to-change-svg-color)
+- [List of included Material SVG Icons](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slickgrid-icons.scss)
+  - We only included the most popular icons for a grid, about 200 out of the 5000+ available [Material Design icons](https://materialdesignicons.com/)
+  - [Icon List & Utilities Demo](https://ghiscoding.github.io/slickgrid-universal/#/icons)
+- [SVG Colors CSS Classes](#svg-colors---css-classes)
 
-Another noticeable UI change is the migration from [Flatpickr](https://flatpickr.js.org/) to [Vanilla-Calendar-Picker](https://github.com/ghiscoding/vanilla-calendar-picker) (which is in fact a fork of [Vanilla-Calendar-Pro](https://vanilla-calendar.pro/) and we'll hopefully drop the fork in the near future if possible), there are multiple reasons to migrate our date picker to another library:
-- Flatpickr cons:
-  - barely supported (lots of opened PR but nothing merged for the past 2 years)
-  - not fully ESM ready (it's only partially ESM, for example it is detected as CJS in Angular-Slickgrid and requires to be added to `allowedCommonJsDependencies`)
-  - styling could be a bit more modern (the use of native select/input to change year/month/time is a bit outdated and rudimentary)
-  - date range selection is not very user friendly (UX)
-- Vanilla-Calendar pros:
-  - ESM ready
-  - modern styling and also include Dark Mode theme
-  - date range becomes a lot more easy by displaying a picker with 2 months
-- Vanilla-Calendar cons:
-  - build size is slightly larger but its UI/UX is awesome
-  - settings are named differently and are not using flat config (complex object settings)
-    - for example Flatpickr `minDate: 'today'` is instead `range: { min: 'today' }`
-  - some settings were missing, like the `'today'` shortcut which is why I forked the project
-    - I did open a few PRs on the main project, so the hope is to drop the fork in the future while being a totally transparent change to you when it happens.
+### Description
+Slickgrid-Universal was originally using Font-Awesome to display internal icons but we now use SVG only for icons and the font was dropped completely. Our SVG are now also using pure CSS which mean that you can colorize them the same way that you would change text color (which is also helpful in dark mode). Slickgrid-Universal has 3 Styling Themes (Bootstrap, Material and Salesforce) and we also optionally provide extra SVG icons, which are a tiny a subset of [Material Design Icons](https://materialdesignicons.com/) SVGs. These extra SVG icons are optionals and can be imported manually (note however, they are part of the Material and Salesforce themes by default), when imported you'll want to use the `.mdi` CSS classes.
 
-With this release, I believe that I have achieved all goals and even more than I originally expected to accomplish (I'm not expecting to roll new major releases as often anymore). The recent goals was to improve UI/UX but also make it full ESM ready and this release is improving on that goal. Also, at this point, the project has a smaller size in comparison to what it was in v2.x (that is when the user had to install jQuery/jQueryUI separately). So, considering that we're no longer using jQuery/jQueryUI in the project, and also considering that these 2 dependencies were well over a total of 200Kb, then our project build size is in fact a lot smaller than it was 2 years ago in v2.x. This is really nice to see especially since we keep adding features (like Dark Mode and others) while still maintainging or slightly decreasing its size :)
+> **Note** some icons are built-ins (sorting, grouping, row selections, ...) while some other icons are defined by CSS classes (grid menu, column picker, header menu, context menu, ...) and you could use `.mdi` icons or any other icons framework (if you do, then you'll want to override global grid options).
 
-#### Major Changes - Quick Summary
-- minimum requirements bump
-  - Node 18 is required
-  - Bootstrap 5 or higher (or any other UI framework)
-  - SASS 1.35 or higher (dart-sass)
-  - migrated from Flatpickr to Vanilla-Calendar (visit [Vanilla-Calendar-Pro](https://vanilla-calendar.pro/) for demos and docs)
+If you use SASS and you want to change some of the default SVGs, you will find out it super easy to simply replace the SVG path via associated SASS variable, more on further down.
 
-> **Note** for the entire list of tasks & code changes applied in this release, you may want to take a look at the [Roadmap to 5.0](https://github.com/ghiscoding/slickgrid-universal/discussions/1482) Discussion.
+### Demo
+- Material Theme - [demo](https://ghiscoding.github.io/slickgrid-universal/#/example05)
+- Salesforce Theme - [demo](https://ghiscoding.github.io/slickgrid-universal/#/example06)
+- Bootstrap Theme - visit [Angular-Slickgrid](https://github.com/ghiscoding/Angular-Slickgrid), [Aurelia-Slickgrid](https://github.com/ghiscoding/arelia-slickgrid) or [Slickgrid-React](https://github.com/ghiscoding/slickgrid-react)
 
----
+### Using built-in Themes
+The Material & Salesforce Themes are using SVGs internally for the icons used by the grid. Each built-in Themes have CSS and SASS files associated with each theme. To take benefit of this, just import whichever CSS/SASS file associated with the Theme you wish to use.
 
-**NOTE:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
+##### with CSS
+```scss
+/* style.css */
+@import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-bootstrap.css';
 
-## Changes
-
-### Styling
-
-#### CSS classes `.color-xx` are all removed (use `.text-color-xx` instead)
-> **Note** these extra colors are only available in the Material and Salesforce Themes (not in the Bootstrap Theme since Bootstrap has its own coloring utils).
-
-Since the SVG icons are now pure CSS, we can now colorize any of them the same way that we would do for any other text via the `color` CSS property. For that reason, we no longer need any of the `.color-xx` CSS classes (which were created via CSS [filter](https://developer.mozilla.org/en-US/docs/Web/CSS/filter)). They were useful to override the SVG icon colors, but since we can now use the regular `color` property, the `color-xx` are no longer necessary and are all removed (just use `text-color-xx` instead or use plain colors).
-
-```diff
-<button class="button is-small">
-- <span class="icon"><i class="mdi mdi-undo color-primary"></i></span>
-+ <span class="icon"><i class="mdi mdi-undo text-color-primary"></i></span>
-  <span class="text-color-primary">Undo Last Edit</span>
-</button>
-```
-or move the class to the parent container and have both the icon & the text inherit the color :)
-```diff
-+ <button class="button is-small text-color-primary">
-- <span class="icon"><i class="mdi mdi-undo color-primary"></i></span>
-+ <span class="icon"><i class="mdi mdi-undo"></i></span>
-- <span class="text-color-primary">Undo Last Edit</span>
-</button>
+// or other Themes
+// @import '@slickgrid-universal/common/dist/styles/styles/css/slickgrid-theme-material.css';
+// @import '@slickgrid-universal/common/dist/styles/css/slickgrid-theme-salesforce.css';
 ```
 
-#### SASS variables
-A lot of SASS variables were changed, we recommend that you take a look at the [_variables.scss](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file to compare them with yours SASS overrides and fix any SASS build issues. For example a lot of the ms-select variables were deleted and all Flatpickr related variables were all deleted. Also a lot of the icon related variables changed.
+##### with SASS
+```scss
+/* change any SASS variables before loading the theme */
+$slick-primary-color: green;
+$slick-cell-odd-background-color: lightyellow;
+$slick-row-mouse-hover-color: lightgreen;
 
-#### SASS (dart-sass) `math` polyfills are removed
-When Dart-SASS released their version 1.33, it caused a lot of console warnings (and lot of unhappy users) in projects that were using `/` in their SASS files (for math division) instead of their new `math.div` function. To avoid seeing all these warnings, I added a temporary polyfill at the time (that piece of code was actually copied from the Bootstrap project). This change happened 3 years ago, so I'm assuming that most users have already upgraded their SASS version and already fixed all of these warnings. So, I think it's time to remove this polyfill because it was always meant to be a temp patch. If you see these warnings coming back, you can use the SASS option `--quiet-upstream`.
+/* style.scss */
+@import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
 
-For reference, below is an example of these old Math warnings when we used to compile it with SASS CLI
-
-```sh
-Recommendation: math.div($m, $columns)
-More info and automated migrator: https://sass-lang.com/d/slash-div
-╷
-94 │ margin-right: $m / $columns * 100%
-│ ^^^^^^^^^^^^^^^^^^
+// or other Themes
+// @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-material.scss';
+// @import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-salesforce.scss';
 ```
 
-#### No more Font-Awesome references
-Since this release now has pure CSS SVG icons, I decided to delete any Font-Awesome references (mostly in the Bootstrap Theme) because all the built-in icons are now all SVG icons (sort, grouping, row detail, row move, row selection) (you can change them using SASS). However, there are a few plugins that use external icons via CSS classes (mostly all menu plugins like Header Menu, Grid Menu, Content Menu, ...) and for that reason **all Styling Themes now include default SVG icons** (even the Bootstrap Theme). 
+### Using CSS Variables _(instead of SASS)_
+You could change the SlickGrid styling with your own customization using [CSS Variables](https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties). The variables that you can use (over 800 of them) are all predefined as SASS variables in the [_variables.scss](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file, you will simply have to rename the `$slick-` prefix with a `--slick-` prefix to the variable name to use them as CSS Variables. To be clear, you don't need SASS but the variables names were all declared as SASS and that is what the lib will use internally but you can optionally use them all as plain CSS Variables.
 
-You should delete Font-Awesome if you no longer need it
+For example, if we take the following 3 SASS variables (`$slick-header-menu-display`, `$slick-primary-color-dark` and `$slick-header-filter-row-border-bottom`) we can use the CSS Variables equivalent as the following
 
-```diff
-# package.json
-{
-  dependencies: {
--   "font-awesome": "^4.7.0"
-  }
+```css
+/* use :host (local) or :root (global) */
+:root {
+    --slick-header-menu-display: inline-block;
+    --slick-primary-color-dark: pink;
+    --slick-header-filter-row-border-bottom: 2px solid pink;
 }
 ```
 
-What if you don't want to use the Slickgrid-Universal icons subset and want to use a different font/SVG library? In that case, it's suggested to use the "lite" Theme(s) and then make sure to update all the menu plugins with the correct CSS classes, for example the global grid options of the Grid Menu is now configured with the following (notice that we no longer provide any Font-Awesome "fa" icon references in our global grid options):
+> **Note:** you could use `:host` to only change current grid styling, **however** there are many DOM elements that are appended to the DOM `body` (Grid Menu, Column Picker, Select Filter/Editor, Context Menu, ...) and the styles **will not** be applied when simply using `:host` and so in most cases you would want to use `:root` (if possible) to make a global change which will also work with elements appended to the `body`. Also note that `:root` is not available in Salesforce LWC and so you unfortunately won't be able to style everything in Salesforce.
+
+### Using Custom SVGs with SASS
+You could use Custom SVGs and create your own Theme and/or a different set of SVG Icons, each of the icons used in Slickgrid-Universal has an associated SASS variables ending with the suffix `"icon-svg-path"` which allow you to override any of the SVG vector path. All SVG icons are generated by following AntFu's [icons in pure CSS](https://antfu.me/posts/icons-in-pure-css) approach. If you want create your own SVGs in pure CSS, you can use the `generateSvgStyle()` function from our [`sass-utilities.scss`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/sass-utilities.scss) (take a look at the [`slickgrid-icons.scss`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slickgrid-icons.scss) on its usage)
+
+##### with SVG
+```scss
+$slick-primary-color: blue;
+$slick-icon-group-color: $slick-primary-color;
+$slick-icon-group-collapsed-svg-path: "M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z";
+$slick-icon-group-expanded-svg-path: "M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z";
+$slick-icon-group-font-size:   13px;
+
+// then on the last line, import the Theme that you wish to override
+@import '@slickgrid-universal/common/dist/styles/sass/slickgrid-theme-bootstrap.scss';
+```
+
+> **Note** since the SVG are generated by a SASS function, you can easily override an SVG path in SASS but that is not the case with CSS variable. We still have a way to override an SVG via CSS variable but it requires to override the entire SVG content (not just its path) as can be seen below (also notice that the CSS variable is named without the `"-path"` suffix and also note that the URL must be encoded)
+
+```css
+:root {
+  --slick-checkbox-icon-checked-svg: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 24 24" display="inline-block" height="1em" width="1em" vertical-align="text-bottom" xmlns="http://www.w3.org/2000/svg" %3E%3Cpath fill="currentColor" d="M10,17L5,12L6.41,10.58L10,14.17L17.59,6.58L19,8M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z"/%3E%3C/svg%3E');
+}
+```
+the SASS equivalent is a lot easier to override
+```scss
+$slick-checkbox-icon-checked-svg-path: "M10,17L5,12L6.41,10.58L10,14.17L17.59,6.58L19,8M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3Z"
+```
+
+### SVG icons
+The project has a few built-in icons (sort, grouping, row detail, row move, row selection) and you can change them via SASS (or CSS with a bit more work). For that reason, all Styling Themes  Since this release now has pure CSS SVG icons, I decided to delete any Font-Awesome references (mostly in the Bootstrap Theme) because all the built-in icons are now all SVG icons (sort, grouping, row detail, row move) (you can change them using SASS). However, there are a few plugins that use external icons via CSS classes (mostly all menu plugins like Header Menu, Grid Menu, Content Menu, ...) and for that reason **all Styling Themes now include default SVG icons** (even the Bootstrap Theme). 
+
+What if you want to use your own font/SVG library? 
+This can be answered in 2 parts:
+1. the built-in icons can only be changed via SASS (or CSS with extra work), see above on how to change them.
+2. for all other area using icons via CSS classes (e.g. all menu plugins), you can use the "lite" Themes and then make sure to update all the menu plugins with the correct CSS classes, for example the global grid options of the Grid Menu is configured with the following CSS classes and you'll want to remap them with the correct CSS classes to fit your need:
 
 ```ts
 // default global grid options
@@ -113,102 +122,127 @@ and here's the file size difference with the "lite" version
 
 ![image](https://github.com/ghiscoding/slickgrid-universal/assets/643976/0edc9962-d881-49d2-bc47-1f698213ad5e)
 
-##### jQueryUI CSS class leftovers
-We had a few `.ui-state-default` and other jQueryUI CSS classes leftovers in the core lib, they were all removed in this release. If you were querying any of them for styling purposes, you can simply rename them to `.slick-state-*`
+### How to change SVG color?
+#### The following works for both CSS and SASS
+The new version 5.x of this project is now creating SVG icons as pure CSS, this mean that you can colorize the icons the same way that you would change a text color. We also provide a few different color CSS classes which start with the prefixes `$color-` or `$text-color-` (e.g. `$color-primary`).
 
-```diff
-- .ui-state-default, .ui-state-hover {
-+ .slick-state-default, .slick-state-hover {
-}
+### SVG Colors - CSS Classes
+Since SVG can now be colorize via the `color` the same as any other text, there isn't much to do. However a small subset of default colors is provided that can be used with the SVG icons or any text (basically took the same colors used by Bootstrap [here](https://getbootstrap.com/docs/4.5/utilities/colors/)). We also added a `light` and `dark` shades for of each colors (except `color-light`, `color-dark` since there's no need), they both use a 6% lighter/darker shades (you can override the shade with `$color-lighten-percentage` and the same for darken). These colors can be used with the `color-X` (for example `color-primary`), also note that the primary color will follow your `$slick-primary-color` that you might have already overriden (it could also be different in each styling theme, shown below is the Salesforce theme colors). If you find that the colors are not exactly the colors you're looking for, we've also took some colors taken from [UiKit](https://getuikit.com/) and tagged them as `color-alt-X`.
+
+**NOTE 1:** The `colors.scss` is **only** included in the Material and Salesforce Themes since those are the only 2 themes currently using SVGs. If you wish to use these colors then simply add the necessary css/scss file.
+
+![image](https://github.com/ghiscoding/slickgrid-universal/assets/643976/986f16af-4e2b-4961-b2b5-32afc780b078)
+
+```scss
+// SASS colors
+$text-color-primary: $slick-primary-color;
+$text-color-secondary: #6c757d;
+$text-color-success: #28a745;
+$text-color-danger: #dc3545;
+$text-color-warning: #ffc107;
+$text-color-info: #17a2b8;
+$text-color-light: #f8f9fa;
+$text-color-dark: #343a40;
+$text-color-body: #212529;
+$text-color-muted: #6c757d;
+$text-color-white: #ffffff;
+$text-color-alt-default: #1e87f0;
+$text-color-alt-warning: #faa05a;
+$text-color-alt-danger: #f0506e;
+$text-color-alt-success: #32d296;
+$text-color-se-primary: #3dcd58;
+$text-color-se-link: #42b4e6;
+$text-color-se-link-dark: #337ab7;
+$text-color-se-danger: #b10043;
+$text-color-se-secondary: #9fa0a4;
+$text-color-se-warning: #e47f00;
+$text-color-se-warning-light: #ffd100;
+
+// lighter/darker shades
+$text-color-lighten-percentage: 6%;
+$text-color-darken-percentage: 6%;
 ```
 
-### Deprecated code removed/renamed
-##### `getHTMLFromFragment()` removed
-The function `getHTMLFromFragment()` was removed in favor of `getHtmlStringOutput()`, the new function will auto-detect if it's a DocumentFragment, an HTMLElement or an HTML string and will execute the appropriate action.
-
-#### Formatters Cleanup & Removals
-
-Since we now only use SVG and we got rid of any Font usage (no more Font-Awesome code anywhere), the `checkmark` Formatter no longer has any reason to exist and was removed. If you were using and still use Font-Awesome in your project, you'll have to either recreate the Formatter yourself or use alternatives. You could use the `Formatters.icon` or `Formatters.iconBoolean` which require the CSS classes to be provided via `params`. As a last alternative, and if you are importing the optional SVG icons `.mdi`, then we recommend you simply use the `checkmarkMaterial` Formatter.
-
-```diff
-this.columnDefinitions = [
-  {
-    id: 'isActive', name: 'Active', field: 'isActive',
--   formatter: Formatters.checkmark
-+   formatter: Formatters.checkmarkMaterial
-  },
-];
-```
-or create a Custom Formatter
-
-```ts
-// create a custom Formatter and returning a string and/or an object of type FormatterResultObject
-const myCheckmarkFormatter: Formatter = (row: number, cell: number, value: any, columnDef: Column, dataContext: any) => {
-  const iconElm = document.createElement('i');
-  iconElm.className = value ? 'mdi mdi-check' : '';
-  return iconElm;
-
-  // simple HTML string
-  return value ? '<i class="mdi mdi-check"></i>' : '';
-}
-```
-
-## Grid Functionalities
-
-### Native Select Filter (removed)
-I would be surprised if anyone uses the `Filters.select` and so it was removed, you should simply use the `Filters.singleSelect` or `Filters.multipleSelect`
-
-```diff
-prepareGrid() {
-  this.columnDefinitions = [{
-    id: 'isActive', name: 'Active', field: 'isActive',
-    filter: {
--      model: Filters.select,
-+      model: Filters.singleSelect,
-       collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
-    }
-  }];
-}
-```
-
-### Date Editor/Filter
-We migrated from Flatpicker to Vanilla-Calendar and this require some changes since the option names are different. The changes are the same for both the Filter and the Editor.
-
-The biggest change that you will have to do is the min/max date setting when using the `'today'` shortcut as shown below:
-
-```diff
-- import { type FlatpickrOption } from '@slickgrid-universal/common';
-+ import { type VanillaCalendarOption } from '@slickgrid-universal/common';
-
-prepareGrid() {
-  this.columnDefinitions = [{
-    id: 'finish', name: 'Finish', field: 'finish',
-    editor: {
-      model: Editors.date,
--      editorOptions: { minDate: 'today' } as FlatpickrOption,
-+      editorOptions: { range: { min: 'today' } } as VanillaCalendarOption,
-    }
-  }];
-}
-```
-
-> **Note** the `'today'` shortcut currently only exist in `Vanilla-Calendar-Picker` fork, however the rest of the settings should be similar, visit `Vanilla-Calendar-Pro` [settings](https://vanilla-calendar.pro/docs/reference/additionally/settings) website for all other options. The hope is to drop the fork whenever the original project receives all missing features.
-
-### Multiple-Select
-Please note that in previous version we were simply re-exporting the `MultipleSelectOption` interface from the `Multiple-Select-Vanilla` library for convenience, however re-exporting is typically discouraged by the TypeScript team and so it was removed in this release. The change is quite simple, you simply need to import the `MultipleSelectOption` interface from the `multiple-select-vanilla` external library.
-
-```diff
-- import { MultipleSelectOption } from '@slickgrid-universal/common';
-+ import { MultipleSelectOption } from 'multiple-select-vanilla';
-
-prepareGrid() {
-  this.columnDefinitions = [{
-    id: 'isActive', name: 'Active', field: 'isActive',
-    editor: {
-      model: Editors.singleSelect,
-      collection: [ { value: '', label: '' }, { value: true, label: 'true' }, { value: false, label: 'false' } ],
-      editorOptions: { maxHeight: 400 } as MultipleSelectOption
-    }
-  }];
-}
+##### HTML Color Test
+```html
+<div>
+  <span class="text-color-primary"> text-color-primary <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-primary-light"> text-color-primary-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-primary-dark"> text-color-primary-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-secondary"> text-color-secondary <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-secondary-light"> text-color-secondary-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-secondary-dark"> text-color-secondary-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-success"> text-color-success <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-success-light"> text-color-success-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-success-dark"> text-color-success-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-danger"> text-color-danger <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-danger-light"> text-color-danger-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-danger-dark"> text-color-danger-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-warning"> text-color-warning <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-warning-light"> text-color-warning-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-warning-dark"> text-color-warning-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-info"> text-color-info <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-info-light"> text-color-info-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-info-dark"> text-color-info-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-body"> text-color-body <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-body-light"> text-color-body-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-body-dark"> text-color-body-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-muted"> text-color-muted <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-muted-light"> text-color-muted-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-muted-dark"> text-color-muted-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-dark"> text-color-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div style="background-color: rgb(34, 34, 34)">
+  <span class="text-color-light"> text-color-light <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div style="background-color: rgb(34, 34, 34)">
+  <span class="text-color-white"> text-color-white <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-alt-default"> text-color-alt-default <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-default-light"> text-color-alt-default-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-default-dark"> text-color-alt-default-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-alt-warning"> text-color-alt-warning <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-warning-light"> text-color-alt-warning-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-warning-dark"> text-color-alt-warning-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-alt-success"> text-color-alt-success <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-success-light"> text-color-alt-success-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-success-dark"> text-color-alt-success-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div>
+  <span class="text-color-alt-danger"> text-color-alt-danger <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-danger-light"> text-color-alt-danger-light <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-alt-danger-dark"> text-color-alt-danger-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div><span class="text-color-se-primary"> text-color-se-primary <i class="mdi mdi-help-circle"></i></span></div>
+<div>
+  <span class="text-color-se-link"> text-color-se-link <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-se-link-dark"> text-color-se-link-dark <i class="mdi mdi-help-circle"></i></span>
+</div>
+<div><span class="text-color-se-secondary"> text-color-se-secondary <i class="mdi mdi-help-circle"></i></span></div>
+<div><span class="text-color-se-danger"> text-color-se-danger <i class="mdi mdi-help-circle"></i></span></div>
+<div>
+  <span class="text-color-se-warning"> text-color-se-warning <i class="mdi mdi-help-circle"></i></span> -
+  <span class="text-color-se-warning-light"> text-color-se-warning-light <i class="mdi mdi-help-circle"></i></span>
+</div>
 ```
