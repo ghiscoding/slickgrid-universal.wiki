@@ -225,6 +225,7 @@ this.columnDefinitions = [{ id: 'complexity', editor: { model: Editors.singleSel
 // then adding an item would previously require to use `internalColumnEditor` 
 // after grid init, our `editor` became `internalColumnEditor
 - const complexityEditor = this.columnDefinitions[0].internalColumnEditor; 
+complexityEditor.collection.push({ value: 9, label: 'Hard' });
 
 // NOW with this new release, adding a new item to the collection is as simple as referencing the original object
 + const complexityEditor = this.columnDefinitions[0].editor; 
