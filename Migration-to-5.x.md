@@ -2,25 +2,28 @@
 This new release brings a lot of changes oriented towards better UI/UX, our SVG icons are now pure CSS and can be colorized like any other text via the native CSS `color` property (which helps a lot improving the Dark Mode Theme).
 
 Another noticeable UI change is the migration from [Flatpickr](https://flatpickr.js.org/) to [Vanilla-Calendar-Picker](https://github.com/ghiscoding/vanilla-calendar-picker) (which is in fact a fork of [Vanilla-Calendar-Pro](https://vanilla-calendar.pro/) and we'll hopefully drop the fork in the near future if possible), there are multiple reasons to migrate our date picker to another library:
+
 - Flatpickr cons:
   - barely supported (lots of opened PR but nothing merged for the past 2 years)
   - not fully ESM ready (it's only partially ESM, for example it is detected as CJS in Angular-Slickgrid and requires to be added to `allowedCommonJsDependencies`)
   - styling could be a bit more modern (the use of native select/input to change year/month/time is a bit outdated and rudimentary)
   - date range selection is not very user friendly (UX)
-- Vanilla-Calendar pros:
-  - ESM ready
-  - modern styling and also include Dark Mode theme
-  - date range becomes a lot more easy by displaying a picker with 2 months
-- Vanilla-Calendar (VC) cons:
-  - build size is slightly larger but its UI/UX is awesome
-  - settings are named differently and are not using flat config (complex object settings) and requires code change
-    - for example Flatpickr `minDate: 'today'` is instead `range: { min: 'today' }` in VC
-  - some settings were missing, like the `'today'` shortcut which is why I forked the VC project
-    - I did open a few PRs on the main project, so the hope is to drop the fork in the future while being a totally transparent change to you when it happens.
 
-With this release, I believe that I have achieved all goals and even more than I originally expected to accomplish (I'm not expecting to roll new major releases as often anymore). This release goal was to improve UI/UX but also to make it fully ESM ready and we improved towards that goal. Also, at this point, the project has a similar or smaller size in comparison to what it was in v2.x (that was when the user had to install jQuery/jQueryUI separately). So, considering that we're no longer using jQuery/jQueryUI in the project, and also considering that these 2 dependencies combined were well over a total of 200Kb, then our project build size is in fact a lot smaller than it was 2 years ago. This is really nice to see especially since we keep adding features (like Dark Mode and others) while still maintainging, or slightly decreasing, its size :)
+- Vanilla-Calendar (VC)
+  - pros:
+    - ESM ready
+    - modern styling and also include Dark Mode theme
+    - date range becomes a lot more easy by displaying a picker with 2 months
+  - cons:
+    - build size is slightly larger but its UI/UX is awesome
+    - settings are named differently and are not using flat config (complex object settings) and requires code change
+      - for example Flatpickr `minDate: 'today'` is instead `range: { min: 'today' }` in VC
+    - some settings were missing, like the `'today'` shortcut which is why I forked the VC project
+      - I did open a few PRs on the main project, so the hope is to drop the fork in the future while being a totally transparent change to you when it happens.
 
-For most breaking changes, a search & replace in your code editor should suffice. 
+With this release, and after 7 years of development with a 1 man show (myself @ghiscoding), I believe that I have achieved all goals and even more than I originally planned to accomplish. I am not expecting to roll that many new major releases for the foreseable future because most goals of this project have been accomplished. The biggest transition and challenge was the removal of jQuery/jQueryUI which took couple years to accomplish and which I am very proud to have achieved.
+
+The goal of this new release was mainly to improve UI/UX (mostly for Dark Mode) and also to make it fully ESM ready. Also noteworthy, the project now has a similar or slightly smaller size in comparison to what it was in v2.x (that was when the user had to install jQuery/jQueryUI separately). So, considering that we're no longer requiring jQuery/jQueryUI to be installed, and also considering that these 2 dependencies combined were well over 200kb. We can safely assume that our project build size is in fact a lot smaller than it was 2 years ago, that is really nice to know considering that we kept adding features (like Dark Mode and others) while still maintainging, or slightly decreasing, its size :)
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
@@ -33,6 +36,8 @@ For most breaking changes, a search & replace in your code editor should suffice
 
 > **NOTE:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
 
+For most breaking changes, a quick Search & Replace in your code editor should suffice.
+
 ## Changes
 
 ### Styling
@@ -44,22 +49,22 @@ Since the SVG icons are now pure CSS, we can now colorize any of them the same w
 
 ```diff
 <button class="button is-small">
-- <span class="icon"><i class="mdi mdi-undo color-primary"></i></span>
-+ <span class="icon"><i class="mdi mdi-undo text-color-primary"></i></span>
-  <span class="text-color-primary">Undo Last Edit</span>
+-  <span class="mdi mdi-undo color-primary"></span>
++  <span class="mdi mdi-undo text-color-primary"></span>
+   <span class="text-color-primary">Undo Last Edit</span>
 </button>
 ```
 or move the class to the parent container and have both the icon & the text inherit the color :)
 ```diff
 + <button class="button is-small text-color-primary">
-- <span class="icon"><i class="mdi mdi-undo color-primary"></i></span>
-+ <span class="icon"><i class="mdi mdi-undo"></i></span>
-- <span class="text-color-primary">Undo Last Edit</span>
-</button>
+-   <span class="mdi mdi-undo color-primary"></span>
++   <span class="mdi mdi-undo"></span>
+-   <span class="text-color-primary">Undo Last Edit</span>
+  </button>
 ```
 
 #### SASS variables
-A lot of SASS variables were changed, we recommend that you take a look at the [_variables.scss](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file to compare them with yours SASS overrides and fix any SASS build issues. For example a lot of the ms-select variables and all Flatpickr related variables were deleted. Also a lot of the icon related variables got updated (icons now have the suffix `-icon-svg-path` for the SVG vector path). If you want create your own SVGs in pure CSS, you can use the `generateSvgStyle()` function from our [`sass-utilities.scss`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/sass-utilities.scss) (take a look at the [`slickgrid-icons.scss`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slickgrid-icons.scss) on its usage)
+A lot of SASS variables were changed, we recommend that you take a look at the [_variables.scss](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/_variables.scss) file to compare them with yours SASS overrides and fix any SASS build issues. For example a lot of the ms-select variables and all Flatpickr related variables were deleted. Also a lot of the icon related variables got updated (icons now have the suffix `-icon-svg-path` for the SVG vector path). If you want create your own SVGs in pure CSS, you can use the `generateSvgStyle()` function from our [`svg-utilities.scss`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/svg-utilities.scss) (take a look at the [`slickgrid-icons.scss`](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/styles/slickgrid-icons.scss) on its usage)
 
 #### SASS (dart-sass) `math` polyfills are removed
 When SASS (dart-sass) released their version 1.33 (~3 years ago), it caused a ton of console warnings (and a lot of unhappy users) in projects that were using `/` in their SASS files (for math division) instead of their new `math.div()` function. To avoid seeing all these warnings, I added a temporary polyfill at the time (that piece of code was actually copied from the Bootstrap project). That polyfill patch was put in place about 3 years ago, so I'm assuming that most users have already upgraded their SASS version and already fixed all of these warnings. So, I think it's time to remove this polyfill because it was really meant to be a temp patch. If you see these warnings coming back, then a suggestion would be to use the SASS option `--quiet-upstream`.
@@ -88,7 +93,7 @@ If you no longer need Font-Awesome, then consider removing it completely
 }
 ```
 
-What if you don't want to use the Slickgrid-Universal icons subset and want to use a different font/SVG library? In that case, it's suggested to use the "lite" Theme(s) and then make sure to update all the menu plugins with the correct CSS classes, for example the global grid options of the Grid Menu is now configured with the following (notice that we no longer provide any Font-Awesome "fa" icon references in our global grid options). Also note that below is just 1 of the menu plugins to configure, make sure to review them all (you can review the [global-grid-options.ts](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts) file).
+What if you don't want to use the [Slickgrid-Universal icons](https://ghiscoding.github.io/slickgrid-universal/#/icons) (`.mdi`) subset and would rather use a different font/SVG library? In that case, it's suggested to use the "lite" Theme(s) and then make sure to update all the menu plugins with the correct CSS classes, for example the global grid options of the Grid Menu is now configured with the following (notice that we no longer provide any Font-Awesome "fa" icon references in our global grid options). Also note that below is just 1 of the menu plugins to configure, make sure to review them all (you can review the [global-grid-options.ts](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/global-grid-options.ts) file).
 
 ```ts
 // default global grid options
@@ -182,7 +187,7 @@ The biggest change that you will have to do is the min/max date setting when usi
 
 prepareGrid() {
   this.columnDefinitions = [{
-    id: 'finish', name: 'Finish', field: 'finish',
+    id: 'finish', field: 'finish', name: 'Finish',
     editor: {
       model: Editors.date,
 -      editorOptions: { minDate: 'today' } as FlatpickrOption,
@@ -194,42 +199,38 @@ prepareGrid() {
 
 > **Note** the `'today'` shortcut currently only exist in `Vanilla-Calendar-Picker` fork, however the rest of the settings should be similar, visit `Vanilla-Calendar-Pro` [settings](https://vanilla-calendar.pro/docs/reference/additionally/settings) website for all other options. The hope is to hopefully drop the fork whenever the original project receives all missing features.
 
-### Multiple-Select
-Please note that in previous versions we were simply re-exporting the `MultipleSelectOption` interface from the `Multiple-Select-Vanilla` library for convenience, however re-exporting is typically discouraged by the TypeScript team and so it was removed in this release. The change is quite simple, you simply need to import the `MultipleSelectOption` interface from the `multiple-select-vanilla` external library.
-
-```diff
-- import { MultipleSelectOption } from '@slickgrid-universal/common';
-+ import { MultipleSelectOption } from 'multiple-select-vanilla';
-
-prepareGrid() {
-  this.columnDefinitions = [{
-    id: 'isActive', name: 'Active', field: 'isActive',
-    editor: {
-      model: Editors.singleSelect,
-      collection: [{ value: true, label: 'true' }, { value: false, label: 'false' }],
-      editorOptions: { maxHeight: 400 } as MultipleSelectOption
-    }
-  }];
-}
-```
-
 ### `internalColumnEditor` is completely removed
-The work on this subject started over a month ago in version [v4.6.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v4.6.0) to progressively remove `internalColumnEditor` because it was confusing and it is now completely removed. This mean that the column `editor` property will remain untouch (in previous version the `editor` was moved to `internalColumnEditor` and then overriden with the `editor.model`)... in short, the `internalColumnEditor` is removed and the associated confusion is also gone with it.
+The work on this subject started over a month ago in version [v4.6.0](https://github.com/ghiscoding/slickgrid-universal/releases/tag/v4.6.0) to progressively remove `internalColumnEditor` because it was confusing and with this new release, it is now completely removed. This mean that the column `editor` property will remain untouch (in previous version the `editor` was moved to `internalColumnEditor` and then overriden with the `editor.model` for SlickGrid to work but that was confusing to the user)... in short, the `internalColumnEditor` is removed and the associated confusion is also gone with it.
 
-An example of the previous `internalColumnEditor` usage was when you wanted to modify or push a new item to the editor collection array (see below). In the past, you could not simply push directly to `collection.editor.collection`, you really had to use `collection.internalColumnEditor.collection`... this is thankfully gone, you can now use `collection.editor.collection` 🎉
+An example of the previous `internalColumnEditor` usage was when you wanted to modify or push a new item to the editor collection array (see below). In the past, you could not simply push directly to `collection.editor.collection`, you really had to use the mapping of `collection.internalColumnEditor.collection`... this is thankfully gone, you can now use the same and original `collection.editor.collection` 🎉
 
-For example, previously, to add an item to the editor/filter collection 
+For example, previously, to add an item to the editor/filter collection
 ```diff
 this.columnDefinitions = [{ id: 'complexity', editor: { model: Editors.singleSelect, collection: [{ value: 1, label: 'Simple' }, /*...*/ ] } }];
 
-// then adding an item would previously require to use `internalColumnEditor` 
+// then adding an item would previously require to use `internalColumnEditor`
 // after grid init, our `editor` became `internalColumnEditor
-- const complexityEditor = this.columnDefinitions[0].internalColumnEditor; 
+- const complexityEditor = this.columnDefinitions[0].internalColumnEditor;
 complexityEditor.collection.push({ value: 9, label: 'Hard' });
 
 // NOW with this new release, adding a new item to the collection is as simple as referencing the original object
-+ const complexityEditor = this.columnDefinitions[0].editor; 
++ const complexityEditor = this.columnDefinitions[0].editor;
 complexityEditor.collection.push({ value: 9, label: 'Hard' });
 ```
 
 if you want to read the Editor class (e.g. `Editors.longText`), you can now reference it via `column.editor.model` or via `column.editorClass`
+
+## Grid Functionalities
+
+DOMPurify is now optional via the `sanitizer` grid option and you must now provide it yourself. The main reason to make it optional was because some users might want to use `dompurify` while others might want to use `isomorphic-dompurify` instead for SSR support (or even no `sanitizer` at all, but that is **not recommended**).
+
+> **Note** even if the `sanitizer` is optional, we **strongly suggest** you to configure it as a global grid option and avoid possible XSS attacks from your data and also be CSP compliant. Note that for Salesforce users, you do not have to configure it since Salesforce already use DOMPurify internally.
+
+```diff
+// prefer the global grid options if possible
+this.gridOptions = {
+  sanitizer: (dirtyHtml) => DOMPurify.sanitize(dirtyHtml, { ADD_ATTR: ['level'], RETURN_TRUSTED_TYPE: true })
+};
+```
+
+> **Note** If you're wondering about the `ADD_ATTR: ['level']`, well the "level" is a custom attribute used by SlickGrid Grouping/Draggable Grouping to track the grouping level depth and it must be kept.
