@@ -27,9 +27,9 @@ To summarize, the goal of this new release was mainly to improve UI/UX (mostly f
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
-  - Node >=v18.x
-  - Bootstrap >=v5.x (or any other UI framework)
-  - SASS >=v1.35 (`dart-sass`)
+  - Node v18.0+
+  - Bootstrap v5.0+ (or any other UI framework)
+  - SASS v1.35+ (`dart-sass`)
   - migrated from Flatpickr to Vanilla-Calendar (visit [Vanilla-Calendar-Pro](https://vanilla-calendar.pro/) for demos and docs)
   - migrated from MomentJS to [Tempo](https://tempo.formkit.com/) (by the FormKit
 team)
