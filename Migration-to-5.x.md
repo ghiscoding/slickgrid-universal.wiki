@@ -6,24 +6,24 @@ Another noticeable UI change is the migration from [Flatpickr](https://flatpickr
 ##### Flatpickr cons:
   - barely supported (lots of opened PR but nothing merged for the past 2 years)
   - not fully ESM ready (it's only partially ESM, for example it is detected as CJS in Angular-Slickgrid and requires an exception in `allowedCommonJsDependencies`)
-  - styling could be a bit more modern (the use of native select/input to change year/month/time is a bit outdated and rudimentary)
+  - styling could be a bit more modern (the use of native select/input to change year/month/time is a bit outdated and basic)
   - date range selection is not very user friendly (UX)
 
 ##### Vanilla-Calendar (VC)
   - pros:
     - ESM ready
     - modern styling and also includes Dark Mode theme
-    - date range becomes a lot more easy by displaying a picker with 2 months
+    - date range selection is a lot easier by displaying 2 months at a time in the picker
   - cons:
-    - build size is slightly larger but its UI/UX is awesome (especially when chaning month/year)
+    - build size is slightly larger but its UI/UX is awesome (especially when changing month/year)
     - settings are named differently and are not using flat config (complex object settings) and requires code change
       - for example Flatpickr `minDate: 'today'` is instead `range: { min: 'today' }` in VC
     - some settings were missing, like the `'today'` shortcut which is why I forked the VC project
       - I did open a few PRs on the main project, so the hope is to drop the fork in the future while being a totally transparent change to you when it happens.
 
-With this release, and after 7 years of development as a 1 man show (myself @ghiscoding), I believe that I have achieved all goals and even more than I originally planned to accomplish and with that being said, I am not foreseeing any new major releases on the short term. As a recap, I think that the biggest challenge was the removal of jQuery/jQueryUI and transition to native code, that took 2-3 years to accomplish, and I am of course very proud to have achieved. All dependencies are now also all ESM and the project is CSP compliant.
+To summarize, the goal of this new release was mainly to improve UI/UX (mostly for Dark Mode) and also to make it fully ESM ready. Also noteworthy, the project is smaller in size (~100Kb smaller) compared to what it was in v2.x (that was when the user had to install jQuery/jQueryUI separately). So, considering that we're no longer requiring the install of jQuery/jQueryUI, and also considering that these 2 dependencies had a total of well over 200kb. We can safely assume that our project build size is in fact a lot smaller than it was 2 years ago, that is really nice to know considering that we kept adding features (like Dark Mode and other features) while still decreasing its size over the years :)
 
-To summarize, the goal of this new release was mainly to improve UI/UX (mostly for Dark Mode) and also to make it fully ESM ready. Also noteworthy, the project is smaller in size (~100Kb smaller) compared to what it was in v2.x (that was when the user had to install jQuery/jQueryUI separately). So, considering that we're no longer requiring the install of jQuery/jQueryUI, and also considering that these 2 dependencies had a total of well over 200kb. We can safely assume that our project build size is in fact a lot smaller than it was just 2 years ago, that is really nice to know considering that we kept adding features (like Dark Mode and other features) while still decreasing its size over the years :)
+With this release, and after 7 years of development as a 1 man show (myself @ghiscoding), I believe that I have achieved all goals and even more than I originally planned to accomplish. So with that being said, I am not foreseeing any new major releases for a while. As a recap, I think that the biggest challenge was the removal of jQuery/jQueryUI and transitioning to native code, that took 2-3 years to accomplish, and I am of course very proud to have achieved. All dependencies are now also all ESM and the project is now CSP compliant as well.
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
@@ -254,4 +254,4 @@ This migration should be transparent to most users like you. **However** if you 
 
 ### Smaller Size - Full ESM
 
-To compare size, you can take a look at BundlePhobia for previous [v1.4.0](https://bundlephobia.com/package/@slickgrid-universal/common@1.4.0) and [v5.0.0](https://bundlephobia.com/package/@slickgrid-universal/common@1.4.0) and you'll see that the gzip version went down by 17Kb (or 8.9%) and that's just for 1 dependency of the Slickgrid-Universal (there's a few more installed behind the scene). From that website you can also see that removing MomentJS & Flatpickr had a large impact.
+To compare size, you can take a look at BundlePhobia for previous [v1.4.0](https://bundlephobia.com/package/@slickgrid-universal/common@1.4.0) and [v5.0.0](https://bundlephobia.com/package/@slickgrid-universal/common@1.4.0) and you'll see that the gzip version went down by 17Kb (or 8.9%) and that's just for 1 dependency of the Slickgrid-Universal (there's a few more installed behind the scene, like the footer component, binding, utils, ...). From that website you can also see that removing MomentJS & Flatpickr had a significant impact especially since the replacements are ESM and tree shakable.
