@@ -1,5 +1,9 @@
 ### Welcome to the Slickgrid-Universal lib!
 
+## Documentations
+We have a new website (for version 4.x and higher), we recommend you visit the new [Documentions](https://ghiscoding.gitbook.io/slickgrid-universal/getting-started/quick-start) website powered by GitBook.
+
+### Getting Started
 To get started follow any of these instruction Wikis depending on your choice of Framework.
 
 | Framework | Wiki | Demo |
