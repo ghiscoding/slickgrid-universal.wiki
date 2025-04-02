@@ -1,4 +1,4 @@
-## Version 9 - ESM-only ⚡ (WIP)
+## Version 9 - ESM-only builds ⚡ (WIP)
 This new release is focused around 2 things, we now ship ESM-only package (in other words, no more CJS) which should help decrease the build size a bit more. The other main change in this release is mainly internal, all project wrappers (Angular, Aurelia, React, Vue) were moved directly into Slickgrid-Universal, this will help tremendously with the maintenance (1 PR will run all for all wrappers at once, 1 click to publish new version, 1 codebase to troubleshoot for any wrapper, etc...).
 
 Also note that we're skipping v6-8 and going straight to v9.0 and the reason is because some of the wrappers (Angular-Slickgrid, Aurelia-Slickgrid) were already at v8.x and so the next available major version bump is v9.0
