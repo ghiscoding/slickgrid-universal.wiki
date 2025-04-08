@@ -1,5 +1,5 @@
-## Version 9 - ESM-only builds ⚡ (WIP)
-This new release is focused around 2 things, we now ship ESM-only package (in other words, CJS or CommonJS builds are dropped) which should help decrease the production build size a bit more (at the minimum, npm install size would be cut by half). The other main change in this release is a big reorg internally, since we're moving all framework wrappers directly into Slickgrid-Universal (Angular, Aurelia, React, Vue wrappers are now located in the [frameworks/](https://github.com/ghiscoding/slickgrid-universal/tree/master/frameworks/) folder), this will help tremendously with the project maintenance (any new PR will run all on all wrappers at once (catching bugs early), publishing a new version is now a single execution for all at once, also 1 single codebase to test & troubleshoot any wrapper, etc...).
+## Embracing ESM-only builds ⚡ (WIP)
+This new release is focused around 2 things, we now ship ESM-only package (in other words, CJS or CommonJS builds are dropped) which should help decrease the production build size a bit more (at the minimum, npm install size would be cut by half). The other main change in this release is a big reorg internally, since we're moving all framework wrappers directly into Slickgrid-Universal (Angular, Aurelia, React, Vue wrappers are now located in the [frameworks/](https://github.com/ghiscoding/slickgrid-universal/tree/master/frameworks/) folder), this will help tremendously with the project maintenance (any new PR will run all on all frameworks all at once (catching bugs early), publishing a new version is now a single execution for all frameworks all at once, also 1 single codebase to test & troubleshoot any wrapper, etc...).
 
 Wait, what happened to version 6-8? 
 
@@ -8,8 +8,7 @@ We're skipping versions 6-8 and going straight to v9.0 because some of the wrapp
 #### Major Changes - Quick Summary
 - minimum requirements bump
   - Node v20.0+
-  - upgrade Vanilla-Calendar-Pro to v3 with flat config
-  - simplified grid inputs (`columnDefinitions` => `columns`, `gridOptions` => `options`)
+- upgrade Vanilla-Calendar-Pro to v3 with [flat config](#date-editorfilter-flat-config)
 - skipping v6-8 and going straight to v9.0
 
 > **Note:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
