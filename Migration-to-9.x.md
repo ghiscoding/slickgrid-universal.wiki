@@ -38,7 +38,7 @@ notifyTemplate(itemDetail: ItemDetail) {
   this.rowDetail.onAsyncResponse.notify(
 -   { item: itemDetail, itemDetail },
 +   { item: itemDetail },
-    undefined,
+    {}, // params
     this
   );
 }
