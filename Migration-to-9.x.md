@@ -23,7 +23,11 @@ We're skipping versions 6-8 and going straight to v9.0 because some of the wrapp
 ```diff
 gridOptions = {
 - colspanCallback: this.renderDifferentColspan.bind(this),
-+ dataView: { globalItemMetadataProvider: { getRowMetadata: this.renderDifferentColspan.bind(this) }}
++ dataView: { 
++   globalItemMetadataProvider: { 
++     getRowMetadata: this.renderDifferentColspan.bind(this) 
++   }
++ }
 }
 ```
 
