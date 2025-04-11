@@ -16,6 +16,13 @@ We're skipping versions 6-8 and going straight to v9.0 because some of the wrapp
 
 ## Changes
 
+### Grid Options
+
+We are changing the global grid option `rowTopOffsetRenderType` default to `transform` since that has better perf and that is also what Ag-Grid uses by default. Please note that you will have to change the default to `rowTopOffsetRenderType: 'top'` when using the new `rowspan` feature.
+- **before**: `rowTopOffsetRenderType: 'top'` => **after**: `rowTopOffsetRenderType: 'transform'`
+  - if you are using Cypress to get the row X in the grid, which is what we do ourselves, then you will need to adjust your tests
+     - **before** `cy.get([style="top: ${GRID_ROW_HEIGHT * 0}px;"])` => **after** `cy.get([style="transform: translateY(${GRID_ROW_HEIGHT * 0}px);"]`
+
 ## Column Functionalities
 
 ### Date Editor/Filter
