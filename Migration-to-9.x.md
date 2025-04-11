@@ -34,19 +34,21 @@ gridOptions = {
 2. Row Detail `itemDetail` property is removed, just use `item` (there's no reason to keep duplicate props). The `parent` property was also renamed as `parentRef`
 
 ```diff
-notifyTemplate(itemDetail: ItemDetail) {
-  this.rowDetail.onAsyncResponse.notify(
--   { item: itemDetail, itemDetail },
-+   { item: itemDetail },
-    {}, // params
-    this
-  );
-}
+export class Component {
+  notifyTemplate(itemDetail: ItemDetail) {
+    this.rowDetail.onAsyncResponse.notify(
+-     { item: itemDetail, itemDetail },
++     { item: itemDetail },
+      {}, // params
+      this
+    );
+  }
 
-// `parent` renamed as `parentRef`
-callParentMethod(model: any) {
--  this.parent!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
-+  this.parentRef!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
+  // `parent` renamed as `parentRef`
+  callParentMethod(model: any) {
+-    this.parent!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
++    this.parentRef!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
+  }
 }
 ```
 
