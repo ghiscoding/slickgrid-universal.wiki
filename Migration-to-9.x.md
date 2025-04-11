@@ -28,7 +28,8 @@ We are changing the global grid option `rowTopOffsetRenderType` default from `'t
 
 | Cypress before | Cypress after  |
 | -------------- | -------------- |
-| `cy.get([style="top: ${GRID_ROW_HEIGHT * 0}px;"])` | `cy.get([style="transform: translateY(${GRID_ROW_HEIGHT * 0}px);"]` |
+| `cy.get([style="top: ${GRID_ROW_HEIGHT * 0}px;"])` | `cy.get([style="transform: translateY(${GRID_ROW_HEIGHT * 0}px);"])` |
+| | OR `cy.get([data-row=0])` |
 
 > Please note that you will have to change the default to `rowTopOffsetRenderType: 'top'` when using the new `rowspan` feature.
 
