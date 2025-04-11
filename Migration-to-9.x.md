@@ -20,8 +20,8 @@ We're skipping versions 6-8 and going straight to v9.0 because some of the wrapp
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
 
-| previous default | new default | Cypress before | Cypress after  |
-| --------------- | ------------ | -------------- | -------------- |
+| previous default | new default |
+| --------------- | ------------ |
 | `rowTopOffsetRenderType: 'top'` | `rowTopOffsetRenderType: 'transform'` |
 
 - if you are using Cypress to get the row X in the grid, which is what we do ourselves, then you will need to adjust your tests
