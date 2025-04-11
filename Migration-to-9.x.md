@@ -16,6 +16,17 @@ We're skipping versions 6-8 and going straight to v9.0 because some of the wrapp
 
 ## Changes
 
+### Removed @deprecated code
+
+`colspanCallback` was deprecated and removed, please use the `globalItemMetadataProvider` instead
+
+```diff
+gridOptions = {
+- colspanCallback: this.renderDifferentColspan.bind(this),
++ dataView: { globalItemMetadataProvider: { getRowMetadata: this.renderDifferentColspan.bind(this) }}
+}
+```
+
 ### Grid Options
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
