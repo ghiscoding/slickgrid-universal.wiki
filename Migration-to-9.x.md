@@ -45,7 +45,8 @@ prepareGrid() {
 
 ## Services
 
-The `GridService` has CRUD methods that was sometime returning a single item and other times an array of items and for that reason we had to rely on code like `onItemAdded.subscribe(item => { const items = Array.isArray(item) ? item : [item] }`. So for that reason, I decided to change the event names to plural and return an array of items which is more predictable.
+The `GridService` has CRUD methods that was sometime returning a single item and other times an array of items and for that reason we had to rely on code like `onItemAdded.subscribe(item => { const items = Array.isArray(item) ? item : [item] }`. So for that reason, I decided to change the event names to plural and always return an array of items which is a lot more predictable.
+
 - `onItemAdded` renamed to `onItemsAdded`
 - `onItemDeleted` renamed to `onItemsDeleted`
 - `onItemUpdated` renamed to `onItemsUpdated`
