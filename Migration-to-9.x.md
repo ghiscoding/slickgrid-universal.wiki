@@ -46,8 +46,8 @@ export class Component {
 
   // `parent` renamed as `parentRef`
   callParentMethod(model: any) {
--    this.parent!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
-+    this.parentRef!.showFlashMessage(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
+-    this.parent!.someParentFunction(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
++    this.parentRef!.someParentFunction(`We just called Parent Method from the Row Detail Child Component on ${model.title}`);
   }
 }
 ```
