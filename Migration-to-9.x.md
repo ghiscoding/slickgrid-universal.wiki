@@ -31,7 +31,10 @@ gridOptions = {
 }
 ```
 
-2. Row Detail `itemDetail` property is removed, just use `item` (there's no reason to keep duplicate props). The `parent` property was also renamed as `parentRef`
+2. Row Detail changes
+- `itemDetail` property is removed, just use `item` (there's no reason to keep duplicate props)
+- `parent` property renamed to `parentRef`
+- `OnRowBackToViewportRangeArgs` and `OnRowOutOfViewportRangeArgs` were equal, so it was merged into a new `OnRowBackOrOutOfViewportRangeArgs` interface
 
 ```diff
 export class Component {
