@@ -55,6 +55,19 @@ export class Component {
 }
 ```
 
+3. Draggable Grouping `setDroppedGroups` was deprecated and removed, simply use `initialGroupBy` instead
+
+```diff
+this.gridOptions = {
+  enableDraggableGrouping: true,
+  // frozenColumn: 2,
+  draggableGrouping: {
+-   setDroppedGroups: () => ['duration', 'cost'],
++   initialGroupBy: ['duration', 'cost'],
+  },
+};
+```
+
 ### Grid Options
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
