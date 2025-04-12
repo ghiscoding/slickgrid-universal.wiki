@@ -68,6 +68,12 @@ this.gridOptions = {
 };
 ```
 
+4. for Header Menu, we had 2 similar events `onHeaderMenuHideColumns` and `onHideColumns` that were doing the same thing, so `onHeaderMenuHideColumns` was dropped
+- we keep only `onHideColumns`
+
+```diff
+
+
 ### Grid Options
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
