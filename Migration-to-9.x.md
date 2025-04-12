@@ -69,9 +69,11 @@ this.gridOptions = {
 ```
 
 4. for Header Menu, we had 2 similar events `onHeaderMenuHideColumns` and `onHideColumns` that were doing the same thing, so `onHeaderMenuHideColumns` was dropped
-- we keep only `onHideColumns`
 
 ```diff
+- onHeaderMenuHideColumns
++ onHideColumns
+```
 
 
 ### Grid Options
