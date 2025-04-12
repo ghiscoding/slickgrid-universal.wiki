@@ -55,7 +55,7 @@ export class Component {
 }
 ```
 
-3. Draggable Grouping `setDroppedGroups` was deprecated and removed, simply use `initialGroupBy` instead
+3. Draggable Grouping `setDroppedGroups` to load grid with initial Groups was deprecated and now removed, simply use `initialGroupBy` instead
 
 ```diff
 this.gridOptions = {
