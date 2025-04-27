@@ -129,3 +129,19 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 - `onItemDeleted` renamed to `onItemsDeleted`
 - `onItemUpdated` renamed to `onItemsUpdated`
 - `onItemUpserted` renamed to `onItemsUpserted`
+
+---
+
+## Future Changes
+### Deprecated Code (to be removed in next major)
+
+When I created the project, I used a few TypeScript Enums and I though it was great but it turns out that all these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove a few of these Enums and replace them with string literal types. You should consider using string types as much as possible in all your new grids, for example:
+
+```diff
+columns = [{
+  id: 'age', ...
+- type: FieldType.number,
++ type: 'number',
+}];
+```
+> Note that migrating from `FieldType` to string types was already doable since couple years already 
