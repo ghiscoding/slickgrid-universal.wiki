@@ -69,7 +69,7 @@ this.gridOptions = {
 };
 ```
 
-4. for Header Menu, we had 2 similar events `onHeaderMenuHideColumns` and `onHideColumns` that were doing the same thing, so `onHeaderMenuHideColumns` was dropped
+4. for Header Menu, we had 2 similar events `onHeaderMenuHideColumns` and `onHideColumns` that were doing basically the same thing, so I decided to drop `onHeaderMenuHideColumns`
 
 ```diff
 - onHeaderMenuHideColumns
@@ -135,7 +135,7 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 ## Future Changes
 ### Deprecated Code (to be removed in next major)
 
-When I created the project, I used a few TypeScript Enums and I though it was great but it turns out that all these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove a few of these Enums and replace them with string literal types. You should consider using string types as much as possible in all your new grids, for example:
+So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove some of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, these are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
 
 ```diff
 columns = [{
@@ -144,4 +144,4 @@ columns = [{
 + type: 'number',
 }];
 ```
-> Note that migrating from `FieldType` to string types was already doable since couple years already 
+> Note that migrating from `FieldType` to string types was already doable for the past couple years, so this one is far from new.
