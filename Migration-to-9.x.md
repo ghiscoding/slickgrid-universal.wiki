@@ -4,7 +4,7 @@ This new release is focused around 2 things, we now ship ESM-only builds (in oth
 
 Wait, what happened to version 6 to 8? 
 
-I'm skipping versions 6-8 and going straight to v9.0 because some of the wrappers (Angular-Slickgrid, Aurelia-Slickgrid) were already at v8.x and so the next available major version bump is v9.0
+I'm skipping versions 6-8 and going straight to v9.0 because some of the wrappers (Angular-Slickgrid, Aurelia-Slickgrid) were already at v8.x and so the next available major version bump for everyone is v9.0
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
