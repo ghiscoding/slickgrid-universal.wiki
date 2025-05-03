@@ -152,6 +152,6 @@ Other Enums are also being deprecated and you should think about migrating them 
 | ----------- | ------------------- | ------------ | 
 | `FileType`  | `FieldType.boolean` | `'boolean'`  |    
 |             | `FileType.number`   | `'number'`   |
-|  | | |
+| &nbsp; | &nbsp; | &nbsp; |
 | `FieldType` | `FileType.csv`      | `'csv'`      |
 |             | `FileType.xlsx`     | `'xlsx'`     |
