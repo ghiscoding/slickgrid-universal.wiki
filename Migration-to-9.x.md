@@ -135,7 +135,7 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 ## Future Changes
 ### Code being Deprecated (to be removed in the future)
 
-So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove most of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, these are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
+So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove most of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, they are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
 
 ```diff
 columns = [{
@@ -155,3 +155,5 @@ Other Enums are also being deprecated and you should think about migrating them 
 | - | - | - |
 | `FieldType` | `FileType.csv`      | `'csv'`      |
 |             | `FileType.xlsx`     | `'xlsx'`     |
+| `FilterMultiplePassType` | `FilterMultiplePassType.merge` | `'merge'` |
+|  | `FilterMultiplePassType.chain` | `'chain'` |
