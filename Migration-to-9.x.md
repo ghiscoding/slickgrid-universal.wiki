@@ -76,7 +76,6 @@ this.gridOptions = {
 + onHideColumns
 ```
 
-
 ### Grid Options
 
 `rowTopOffsetRenderType` default is changing from `'top'` to `'transform'` and the reason is because `transform` is known to have better styling perf,  especially on large dataset, and that is also what Ag-Grid uses by default.
@@ -155,9 +154,6 @@ Below are a list of Enums being deprecated and you should think about migrating 
 | - | - | - |
 | `FieldType` | `FileType.csv`      | `'csv'`      |
 |             | `FileType.xlsx`     | `'xlsx'`     |
-| - | - | - |
-| `FilterMultiplePassType` | `FilterMultiplePassType.merge` | `'merge'` |
-|  | `FilterMultiplePassType.chain` | `'chain'` |
 | - | - | - |
 | `GridStateType`  | `GridStateType.columns` | `'columns'`  |    
 |             | `GridStateType.filters`   | `'filters'`   |
