@@ -162,3 +162,7 @@ Below are a list of Enums being deprecated and you should think about migrating 
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'`  |    
 |             | `SortDirection.DESC`   | `'DESC'`   |
 | - | - | - |
+| `Operator`  | `Operator.GT` | `'>'`  |    
+|             | `Operator.LE`   | `'<='`   |
+|             | `Operator.Contains`   | `'Contains'` or `'CONTAINS'`  |
+| - | - | - |
