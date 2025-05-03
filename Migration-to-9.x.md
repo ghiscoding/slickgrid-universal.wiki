@@ -148,7 +148,9 @@ columns = [{
 
 Other Enums are also being deprecated and you should think about migrating them eventually, below are a list of these deprecations and replacements
 
-| from `enum`     | to `type`  | 
-| --------------- | ---------- | 
-| `FileType.csv`  | `'csv'`    |    
-| `FileType.xlsx` |  `'xlsx'`   |
+| Enum Name   | from `enum`         | to `type`    | 
+| ----------- | ------------------- | ------------ | 
+| `FileType`  | `FieldType.boolean` | `'boolean'`  |    
+|             | `FileType.number`   | `'number'`   |
+| `FieldType` | `FileType.csv`      | `'csv'`      |
+|             | `FileType.xlsx`     | `'xlsx'`     |
