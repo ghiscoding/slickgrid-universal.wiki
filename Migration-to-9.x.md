@@ -146,7 +146,7 @@ columns = [{
 ```
 > Note that migrating from `FieldType` to string types was already doable for the past couple years, so this one is far from new.
 
-Other Enums are also being deprecated and you should think about migrating them eventually because they will be removed in the next major release (whenever that happens), below are a list of some of these deprecations and replacements
+Below are a list of Enums being deprecated and you should think about migrating them eventually because they will be removed in the next major release (whenever that happens, but that won't be before another year), below are a list of some of these deprecations and replacements
 
 | Enum Name   | from `enum`         | to `type`    | 
 | ----------- | ------------------- | ------------ | 
