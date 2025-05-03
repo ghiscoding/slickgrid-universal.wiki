@@ -147,13 +147,13 @@ columns = [{
 
 Below are a list of Enums being deprecated and you should think about migrating them eventually because they will be removed in the next major release (whenever that happens, but that won't be before another year). Note that the list below are only a summary of these deprecations and replacements.
 
-| Enum Name   | from `enum`         | to `type`    | 
-| ----------- | ------------------- | ------------ | 
-| `FileType`  | `FieldType.boolean` | `'boolean'`  |    
-|             | `FileType.number`   | `'number'`   |
+| Enum Name   | from `enum`         | to string `type`    | 
+| ----------- | ------------------- | ------------------- | 
+| `FileType`  | `FieldType.boolean` | `'boolean'`         |    
+|             | `FileType.number`   | `'number'`          |
 | - | - | - |
-| `FieldType` | `FileType.csv`      | `'csv'`      |
-|             | `FileType.xlsx`     | `'xlsx'`     |
+| `FieldType` | `FileType.csv`      | `'csv'`             |
+|             | `FileType.xlsx`     | `'xlsx'`            |
 | - | - | - |
 | `GridStateType`  | `GridStateType.columns` | `'columns'`  |    
 |             | `GridStateType.filters`   | `'filters'`   |
