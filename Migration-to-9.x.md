@@ -155,5 +155,11 @@ Other Enums are also being deprecated and you should think about migrating them 
 | - | - | - |
 | `FieldType` | `FileType.csv`      | `'csv'`      |
 |             | `FileType.xlsx`     | `'xlsx'`     |
+| - | - | - |
 | `FilterMultiplePassType` | `FilterMultiplePassType.merge` | `'merge'` |
 |  | `FilterMultiplePassType.chain` | `'chain'` |
+| - | - | - |
+| `GridStateType`  | `GridStateType.columns` | `'columns'`  |    
+|             | `GridStateType.filters`   | `'filters'`   |
+|             | `GridStateType.sorters`   | `'sorters'`   |
+| - | - | - |
