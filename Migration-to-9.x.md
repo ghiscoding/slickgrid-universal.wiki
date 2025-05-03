@@ -151,4 +151,4 @@ Other Enums are also being deprecated and you should think about migrating them 
 | from `enum`     | to `type`  | 
 | --------------- | ---------- | 
 | `FileType.csv`  | `'csv'`    |    
-| `FileType.xlsx` |  'xlsx'   |
+| `FileType.xlsx` |  `'xlsx'`   |
