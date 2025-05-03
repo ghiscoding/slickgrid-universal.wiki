@@ -163,3 +163,6 @@ Other Enums are also being deprecated and you should think about migrating them 
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
 | - | - | - |
+| `SortDirection`  | `SortDirection.ASC` | `'ASC'`  |    
+|             | `SortDirection.DESC`   | `'DESC'`   |
+| - | - | - |
