@@ -147,22 +147,23 @@ columns = [{
 
 Below are a list of Enums being deprecated and you should think about migrating them eventually because they will be removed in the next major release (whenever that happens, but that won't be before another year). Note that the list below are only a summary of these deprecations and replacements.
 
-| Enum Name   | from `enum`         | to string `type`    | 
-| ----------- | ------------------- | ------------------- | 
+| Enum Name   | from `enum`         | to string `type`    | Note | 
+| ----------- | ------------------- | ------------------- | ---- |
 | `FileType`  | `FieldType.boolean` | `'boolean'`         |    
 |             | `FileType.number`   | `'number'`          |
 | - | - | - |
 | `FieldType` | `FileType.csv`      | `'csv'`             |
 |             | `FileType.xlsx`     | `'xlsx'`            |
 | - | - | - |
-| `GridStateType`  | `GridStateType.columns` | `'columns'`  |    
+| `GridStateType`  | `GridStateType.columns` | `'columns'`  |
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
 | - | - | - |
-| `Operator`  | `Operator.GT` | `'>'`  |    
-|             | `Operator.LE`   | `'<='`   |
-|             | `Operator.contains`   | `'Contains'` or `'CONTAINS'`  |
+| `Operator`  | `Operator.greaterThan` | `'>'`  |    
+|             | `Operator.lessThanOrEqual`   | `'<='`   |
+|             | `Operator.contains`   | `'Contains'` or `'CONTAINS'`  | Operators are written as PascalCase |
 |             | `Operator.equal`   | `'EQ'`  |
+|             | `Operator.rangeExclusive`   | `'RangeExclusive'`  |
 | - | - | - |
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'` or `'asc'`  |    
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
