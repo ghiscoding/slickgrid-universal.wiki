@@ -159,7 +159,7 @@ Below are a list of Enums being deprecated and you should think about migrating 
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
 | - | - | - |
-| `Operator`  | `Operator.greaterThan` | `'>'`  |    
+| `Operator`  | `Operator.greaterThan` | `'>'`  |    | See [Operator](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/enums/operatorString.type.ts) list for all available opeators |
 |             | `Operator.lessThanOrEqual`   | `'<='`   |
 |             | `Operator.contains`   | `'Contains'` or `'CONTAINS'`  | Operators are written as PascalCase |
 |             | `Operator.equal`   | `'EQ'`  |
