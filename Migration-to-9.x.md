@@ -131,8 +131,8 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 
 ---
 
-## Future Changes
-### Code being Deprecated (to be removed in the future)
+## Future Changes (next major)
+### Code being Deprecated (to be removed in the future, not before another year)
 
 So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove most of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, they are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
 
@@ -168,3 +168,29 @@ Below are a list of Enums being deprecated and you should think about migrating 
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'` or `'asc'`  |    
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
 | - | - | - |
+
+##### deprecating `editorOptions` and `filterOptions`, they are being renamed as `options`
+
+in order to make it easier to merge and simplify editor/filter options, I'm merging them into a single `options` property which will make it more easily transportable (you will be able to reuse the same `options` for both the editor/filter if need be).
+
+```diff
+import { type VanillaCalendarOption } from '@slickgrid-universal/common';
+
+prepareGrid() {
+  this.columnDefinitions = [{
+    id: 'duration', field: 'duration', name: 'Duration',
+    editor: {
+-     editorOptions: {
++     options: {
+        maxHeight: 250, useSelectOptionLabelToHtml: true,
+      } as MultipleSelectOption,
+    },
+    filter: {
+-     filterOptions: {
++     options: {
+        maxHeight: 250, useSelectOptionLabelToHtml: true,
+      } as MultipleSelectOption,
+    }
+  }];
+}
+```
