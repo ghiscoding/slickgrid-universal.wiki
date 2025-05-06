@@ -175,7 +175,7 @@ Below are a list of Enums being deprecated and you should think about migrating 
 in order to make it easier to merge and simplify editor/filter options, I'm merging them into a single `options` property which will make it more easily transportable (you will be able to reuse the same `options` for both the editor/filter if need be). You can start using `options` in v9.0 and above.
 
 ```diff
-import { type VanillaCalendarOption } from '@slickgrid-universal/common';
+import { type MultipleSelectOption } from '@slickgrid-universal/common';
 
 prepareGrid() {
   this.columnDefinitions = [{
