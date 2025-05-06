@@ -8,7 +8,7 @@ I'm skipping versions 6-8 and going straight to v9.0 because some of the wrapper
 
 #### Major Changes - Quick Summary
 - minimum requirements bump
-  - Node v20.0+
+  - Node v20+
 - upgrade Vanilla-Calendar-Pro to v3 with [flat config](#date-editorfilter-flat-config)
 - skipping v6-8 and going straight to v9.0
 - now using `clipboard` API, used in ExcelCopyBuffer/ContextMenu/CellCopy, which might requires end user permissions
