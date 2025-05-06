@@ -133,6 +133,7 @@ The `GridService` has CRUD methods that were sometime returning a single item an
 
 ## Future Changes (next major)
 ### Code being Deprecated (to be removed in the future, not before another year)
+#### You can start using new properties and options shown below in v9.0 and above.
 
 So when I created the project, I used a few TypeScript Enums and I though this was great but it turns out that all of these Enums end up in the final transpiled JS bundle. So in the next major, I'm planning to remove most of these Enums and replace them with string literal types (`type` instead of `enum`). So you should consider using string types as much and as soon as possible in all your new grids. Note that at the moment, they are only deprecations, and will only be dropped in the future (not now, but you should still consider this for the future), for example:
 
@@ -171,7 +172,7 @@ Below are a list of Enums being deprecated and you should think about migrating 
 
 ##### deprecating `editorOptions` and `filterOptions`, they are being renamed as `options`
 
-in order to make it easier to merge and simplify editor/filter options, I'm merging them into a single `options` property which will make it more easily transportable (you will be able to reuse the same `options` for both the editor/filter if need be).
+in order to make it easier to merge and simplify editor/filter options, I'm merging them into a single `options` property which will make it more easily transportable (you will be able to reuse the same `options` for both the editor/filter if need be). You can start using `options` in v9.0 and above.
 
 ```diff
 import { type VanillaCalendarOption } from '@slickgrid-universal/common';
