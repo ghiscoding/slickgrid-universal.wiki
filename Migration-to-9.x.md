@@ -179,21 +179,19 @@ in order to make it easier to merge and simplify editor/filter options, I'm merg
 ```diff
 import { type MultipleSelectOption } from '@slickgrid-universal/common';
 
-prepareGrid() {
-  this.columnDefinitions = [{
-    id: 'duration', field: 'duration', name: 'Duration',
-    editor: {
--     editorOptions: {
-+     options: {
-        maxHeight: 250, useSelectOptionLabelToHtml: true,
-      } as MultipleSelectOption,
-    },
-    filter: {
--     filterOptions: {
-+     options: {
-        maxHeight: 250, useSelectOptionLabelToHtml: true,
-      } as MultipleSelectOption,
-    }
-  }];
-}
+columnDefinitions = [{
+  id: 'duration', field: 'duration', name: 'Duration',
+  editor: {
+-   editorOptions: {
++   options: {
+      maxHeight: 250, useSelectOptionLabelToHtml: true,
+    } as MultipleSelectOption,
+  },
+  filter: {
+-   filterOptions: {
++   options: {
+      maxHeight: 250, useSelectOptionLabelToHtml: true,
+    } as MultipleSelectOption,
+  }
+}];
 ```
