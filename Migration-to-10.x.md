@@ -26,7 +26,7 @@ For years, I had to use a Shared Service to keep references for both `shared.all
 
 ## Changes
 
-### Removed @deprecated code
+### Removed `@deprecated` code
 
 
 ### Interfaces / Enums changes
