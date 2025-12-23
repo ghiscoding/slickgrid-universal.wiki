@@ -66,7 +66,7 @@ Below is a list of Enums being deprecated and you should think about migrating t
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
 | - | - | - |
 
-#### renaming `editorOptions` and `filterOptions` to a more generic `options` name
+#### renaming `editorOptions` and `filterOptions` to a more generic `options` property
 
 ```diff
 import { type MultipleSelectOption } from '@slickgrid-universal/common';
