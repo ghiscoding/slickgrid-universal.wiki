@@ -17,7 +17,7 @@ For years, I had to use a Shared Service to keep references for both `shared.all
 | Before | After | 
 | ------- | ------ | 
 | `grid.setColumns(visibleCols)` | `grid.updateColumnById('gender', { hidden: true });`  and `grid.updateColumns();` |  
-| `sharedService.allColumns` | `grid.getColumns()` ... now includes all columns | 
+| `sharedService.allColumns` | `grid.getColumns()` ... _now includes all columns_ | 
 | `sharedService.visibleColumns` or `grid.getColumns()`| `grid.getVisibleColumns()` |  
 
 ### Grid Functionalities 
