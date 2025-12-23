@@ -6,6 +6,10 @@ v10 description here...
 
 > **Note:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
 
+### Grid Functionalities 
+
+1. Reimplementing `SlickCompositeEditorComponent` modal from now using a `<dialog>` instead of a `<div>` which is native code, has better accessibility (aria) support with a baseline showing as "widely available".
+
 ## Changes
 
 ### Removed @deprecated code
