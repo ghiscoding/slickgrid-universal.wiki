@@ -13,7 +13,7 @@ v10 description here...
 
 ### Interfaces / Enums changes
 
-Removing most Enums and replacing them with string literal types (`type` instead of `enum` because again `type` aren't transpiled and `enum` are). Making this change will help decrease the build size.
+Removing most Enums and replacing them with string literal types (`type` instead of `enum` because again `type` aren't transpiled and `enum` are). Making this change will help decrease the build size by transpiling a lot less code.
 
 ```diff
 columns = [{
