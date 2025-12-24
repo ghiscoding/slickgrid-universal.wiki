@@ -22,7 +22,7 @@ For years, I had to use a Shared Service to keep references for both `shared.all
 
 ### Grid Functionalities 
 
-1. Reimplementing `SlickCompositeEditorComponent` modal to migrate from a `<div>` to start using a `<dialog>` which is native code, has better accessibility (aria) support and a baseline support showing as "widely available".
+1. Reimplementing `SlickCompositeEditorComponent` modal and migrate from a `<div>` to a `<dialog>` which is native code, it has better accessibility (aria) support and a baseline support showing as "widely available".
 
 ## Changes
 
