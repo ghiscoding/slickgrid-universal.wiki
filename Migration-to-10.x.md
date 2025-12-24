@@ -1,6 +1,6 @@
 ## Cleaner Code / Smaller Code ⚡
 
-One of the biggest change in this release is to switch to using `hidden` column property. 
+One of the biggest change in this release is to switch to using `hidden` column property. Previously we were removing columns from the original columns array and then we used `setColumns()` to update the grid, however with this release we now keep the full columns array at all time and instead we just switch column(s) `hidden` property with `grid.updateColumnById('id', { hidden: true })` and then update the grid via `grid.updateColumns()`. What I'm trying to emphasis is that you should stop using `grid.setColumns()`, just update the hidden property and update the UI.
 
 #### Major Changes - Quick Summary
 - [`hidden` columns](#hidden-columns)
