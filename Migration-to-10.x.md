@@ -10,6 +10,9 @@ One of the biggest change in this release is to hide columns by using the `hidde
 ### Column Definitions
 
 #### Hidden Columns
+
+_if you're not dynamically hiding columns and you're not using `colspan` or `rowspan` then you won't be impacted by this change._
+
 For years, I had to keep some references in a Shared Service and keep both `shared.allColumns` and `shared.visibleColumns`, for translating locales and also used by Column Picker and Grid Menu to keep track of which columns to hide/show and in which order they were; then later we called `grid.setColumns()` to update the columns in the grid... but that had side effects since SlickGrid never kept the entire column definitions list (until now), but if we just start using `hidden` property on the column(s) to hide some of them, then we are now able to keep the full columns reference at all time, we translate them more easily and we no longer need to use `grid.setColumns()`, instead we'll now use `grid.updateColumnById('gender', { hidden: true })`. If you want to get visible columns, you can now simply call `grid.getVisibleColumns()` which behind the scene is simply doing a `columns.filter(c => !c.hidden)`. This new approach does have side effects for colspan/rowspan though, because previously if we were to hide a column then the next column to the right would previously taking over the spannings, but with the new approach if we hide a column then its spannings will now disappear with it... If you want more details, you can see full explanations of the complete change in the [PR #2281](https://github.com/ghiscoding/slickgrid-universal/pull/2281)
 
 ##### New Approach with column `hidden` property
