@@ -25,7 +25,8 @@ For years, I had to keep some references in a Shared Service and keep both `shar
 
 ### Grid Functionalities 
 
-##### Changes that should be transparent to most users, I'm just listing it in case of side effects.
+_Changes that should be transparent to most users, I'm just listing it in case of side effects._
+
 1. Reimplementing `SlickCompositeEditorComponent` modal and migrate from a `<div>` to a `<dialog>` which is native code, it has better accessibility (aria) support and a baseline support showing as "widely available".
 2. Reimplementing Grid Menu to use CSS flexbox instead of using `calc(100% - 18px)` which wasn't ideal neither customizable, we could simply use CSS flexbox which is a much better approach to properly align everything.
 
