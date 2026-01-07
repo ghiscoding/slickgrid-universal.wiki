@@ -17,13 +17,13 @@ For years, I had to keep some references in a Shared Service and keep both `shar
 
 ##### New Approach with column `hidden` property
 
-| Before | After | 
-| ------- | ------ | 
-| `grid.setColumns(visibleCols)` | `grid.updateColumnById('gender', { hidden: true });`  and `grid.updateColumns();` |  
-| `sharedService.allColumns` | `grid.getColumns()` _... is now including all columns_ | 
-| `sharedService.visibleColumns` or `grid.getColumns()`| `grid.getVisibleColumns()` |  
+| Before | After |
+| ------- | ------ |
+| `grid.setColumns(visibleCols)` | `grid.updateColumnById('gender', { hidden: true });`  and `grid.updateColumns();` |
+| `sharedService.allColumns` | `grid.getColumns()` _... is now including all columns_ |
+| `sharedService.visibleColumns` or `grid.getColumns()`| `grid.getVisibleColumns()` |
 
-### Grid Functionalities 
+### Grid Functionalities
 
 _Changes that should be transparent to most users, I'm just listing it in case of side effects._
 
@@ -51,26 +51,34 @@ Below is a list of Enums being deprecated and you should think about migrating t
 
 | Enum Name   | from `enum`         | to string `type`    | Note |
 | ----------- | ------------------- | ------------------- | ---- |
+| `DelimiterType` | `DelimiterType.comma` | `','` |
+|             | `DelimiterType.colon` | `':'` |
+|             | `DelimiterType.space` | `' '` |
+|  | ... | ... |
+| `EventNamingStyle` | `EventNamingStyle.camelCase` | `'camelCase'` |
+|             | `EventNamingStyle.kebabCase` | `'kebabCase'` |
+|             | `EventNamingStyle.lowerCase` | `'lowerCase'` |
+|  | ... | ... |
 | `FieldType`  | `FieldType.boolean` | `'boolean'`         |
 |             | `FieldType.number`   | `'number'`          |
 |             | `FieldType.dateIso`   | `'dateIso'`          |
-| - | - | - |
+|  | ... | ... |
 | `FileType` | `FileType.csv`      | `'csv'`             |
 |             | `FileType.xlsx`     | `'xlsx'`            |
-| - | - | - |
+|  | ... | ... |
 | `GridStateType`  | `GridStateType.columns` | `'columns'`  |
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
-| - | - | - |
+|  | ... | ... |
 | `Operator`  | `Operator.greaterThan` | `'>'`  |    See [Operator](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/enums/operatorString.type.ts) list for all available operators |
 |             | `Operator.lessThanOrEqual`   | `'<='`   |
 |             | `Operator.contains`   | `'Contains'` or `'CONTAINS'`  | Operators are written as PascalCase |
 |             | `Operator.equal`   | `'EQ'`  |
 |             | `Operator.rangeExclusive`   | `'RangeExclusive'`  |
-| - | - | - |
+|  | ... | ... |
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'` or `'asc'`  |
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
-| - | - | - |
+|  | ... | ... |
 
 #### renaming `editorOptions` and `filterOptions` to a more generic `options` property
 
@@ -109,7 +117,7 @@ columnDefinitions = [{
 
 #### renaming all `text-color-xyz` to `color-xyz`
 
-I decided to deprecate all `text-color-...` and renaming them all to `color-...` which is much shorter and easier to use. 
+I decided to deprecate all `text-color-...` and renaming them all to `color-...` which is much shorter and easier to use.
 
 You can do a "Search and Replace" in VSCode via Regular Expressions to replace them all easily:
 
