@@ -34,6 +34,8 @@ _Changes that should be transparent to most users, I'm just listing it in case o
 
 ### Removed `@deprecated` code
 
+1. `applyHtmlCode()` was removed and replaced with `applyHtmlToElement()`
+2. Grid Option `throwWhenFrozenNotAllViewable` was removed and replaced with `invalidColumnFreezeWidthCallback`
 
 ### Interfaces / Enums changes
 
@@ -70,11 +72,11 @@ Below is a list of Enums being deprecated and you should think about migrating t
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
 |  | ... | ... |
-| `Operator`  | `Operator.greaterThan` | `'>'`  |    See [Operator](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/enums/operatorString.type.ts) list for all available operators |
-|             | `Operator.lessThanOrEqual`   | `'<='`   |
-|             | `Operator.contains`   | `'Contains'` or `'CONTAINS'`  | Operators are written as PascalCase |
-|             | `Operator.equal`   | `'EQ'`  |
-|             | `Operator.rangeExclusive`   | `'RangeExclusive'`  |
+| `OperatorType`  | `OperatorType.greaterThan` | `'>'`  or `'GT'` |    See [Operator](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/enums/operator.type.ts) list for all available operators |
+|             | `OperatorType.lessThanOrEqual`   | `'<='` or `'LE'`  |
+|             | `OperatorType.contains`   | `'Contains'` or `'CONTAINS'`  | Operators are written as PascalCase |
+|             | `OperatorType.equal`   | `'='` or `'EQ'` |
+|             | `OperatorType.rangeExclusive`   | `'RangeExclusive'`  |
 |  | ... | ... |
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'` or `'asc'`  |
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
