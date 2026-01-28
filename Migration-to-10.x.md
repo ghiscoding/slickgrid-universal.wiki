@@ -4,6 +4,7 @@ One of the biggest change in this release is to hide columns by using the `hidde
 
 #### Major Changes - Quick Summary
 - [`hidden` columns](#hidden-columns)
+- [Row Detail (now optional)](#row-detail-now-optional)
 
 > **Note:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
 
@@ -29,6 +30,26 @@ _Changes that should be transparent to most users, I'm just listing it in case o
 
 1. Reimplementing `SlickCompositeEditorComponent` modal and migrate from a `<div>` to a `<dialog>` which is native code, it has better accessibility (aria) support and a baseline support showing as "widely available".
 2. Reimplementing Grid Menu to use CSS flexbox instead of using `calc(100% - 18px)` which wasn't ideal neither customizable, we could simply use CSS flexbox which is a much better approach to properly align everything.
+
+#### Row Detail (now optional)
+
+Since I don't think that Row Detail is being used by everyone, I'm making it an optional plugin (package). This should help decrease build size quite a bit for users who don't require it.
+
+```diff
++ import { AngularSlickRowDetailView } from '@slickgrid-universal/angular-row-detail-plugin';
+
+export class Example {
+  defineGrid() {
+    this.gridOptions = {
+      enableRowDetailView: true,
++     externalResources: [AngularSlickRowDetailView],
+      rowDetailView: {
+        // ...
+      }
+    };
+  }
+}
+```
 
 ## Changes
 
@@ -63,8 +84,9 @@ gridOptions = {
 
 ---
 
-> [!NOTE]
-> **Info** the changes in the next few lines were all mentioned in the previous "Migration Guide v9.0". So, if you have already made these changes then you could skip the section below.
+{% hint style="note" %}
+**Info** the changes in the next few lines were all mentioned in the previous "Migration Guide v9.0". So, if you have already made these changes then you could skip the section below.
+{% endhint %}
 
 ### Interfaces / Enums changes
 
@@ -78,7 +100,7 @@ columns = [{
 }];
 ```
 
-Below is a list of Enums being deprecated and you should think about migrating them sooner rather than later, or at the minimum use them in your new grids, because they will be removed in the next major release (whenever that happens, probably next year). Please note that the list below is only a summary of all deprecations and replacements (a suggestion is to do a Search on any of these group name prefixes, e.g.: `FieldType.` and start replacing them).
+Below is a list of Enums that you need to replace with their associated string literals. A suggestion is to do a Search on any of these group name prefixes, e.g.: `FieldType.` and start replacing them
 
 | Enum Name   | from `enum`         | to string `type`    | Note |
 | ----------- | ------------------- | ------------------- | ---- |
@@ -148,7 +170,7 @@ columnDefinitions = [{
 
 #### renaming all `text-color-xyz` to `color-xyz`
 
-I decided to deprecate all `text-color-...` and renaming them all to `color-...` which is much shorter and easier to use.
+I decided to remove all `text-color-...` and rename them all to `color-...` which is much shorter and easier to use.
 
 You can do a "Search and Replace" in VSCode via Regular Expressions to replace them all easily:
 
@@ -177,6 +199,8 @@ For example:
 - <span class="mdi mdi-check mdi-22px"></span> Checkmark Icon
 + <span class="mdi mdi-check font-22px"></span> Checkmark Icon
 ```
+
+---
 
 ## What's next?
 
