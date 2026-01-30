@@ -4,7 +4,6 @@ One of the biggest change in this release is to hide columns by using the `hidde
 
 #### Major Changes - Quick Summary
 - [`hidden` columns](#hidden-columns)
-- [Row Detail (now optional)](#row-detail-now-optional)
 
 > **Note:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
 
@@ -30,26 +29,6 @@ _Changes that should be transparent to most users, I'm just listing it in case o
 
 1. Reimplementing `SlickCompositeEditorComponent` modal and migrate from a `<div>` to a `<dialog>` which is native code, it has better accessibility (aria) support and a baseline support showing as "widely available".
 2. Reimplementing Grid Menu to use CSS flexbox instead of using `calc(100% - 18px)` which wasn't ideal neither customizable, we could simply use CSS flexbox which is a much better approach to properly align everything.
-
-#### Row Detail (now optional)
-
-Since I don't think that Row Detail is being used by everyone, I'm making it an optional plugin (package). This should help decrease build size quite a bit for users who don't require it.
-
-```diff
-+ import { AngularSlickRowDetailView } from '@slickgrid-universal/angular-row-detail-plugin';
-
-export class Example {
-  defineGrid() {
-    this.gridOptions = {
-      enableRowDetailView: true,
-+     externalResources: [AngularSlickRowDetailView],
-      rowDetailView: {
-        // ...
-      }
-    };
-  }
-}
-```
 
 ## Changes
 
@@ -205,4 +184,3 @@ For example:
 ## What's next?
 
 Wait, are we already talking about the version 11 when version 10 just shipped? That is correct, I'm already thinking about the next major version, which will be in about a year from now. I can already say that the main focus will be around the use of native [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning) to replace JS code for positioning menus, tooltips, etc... which will help decreasing the build size by using fully native code. CSS anchoring has been around in Chrome for a while but is quite recent in Firefox, so for that reason I'm postponing it for next year.
-
