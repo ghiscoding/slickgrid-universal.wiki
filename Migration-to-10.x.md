@@ -63,6 +63,10 @@ gridOptions = {
 };
 ```
 
+### External Resources are now auto-enabled
+
+This change does not require any change from the end user, but it is a change that you should probably be aware of nonetheless. The reason I've implemented that is because I forgot to enable them myself and typically if you wanted to load the resource, ten it's because you also want it enabled. So for example, if your register `ExcelExportService` then the library will now auto-enable the resource with its associated flag which in this case is `enableExcelExport:true`... unless the flag is already is disabled by the user, if so then it will skip that flag. Also just to be clear, the list of auto-enabled external resources is rather small, it will auto-enable the following resources: ExcelExportService, PdfExportService, TextExportService, CompositeEditorComponent and RowDetailView.
+
 ---
 
 {% hint style="note" %}
@@ -88,31 +92,31 @@ Below is a list of Enums that you need to replace with their associated string l
 | `DelimiterType` | `DelimiterType.comma` | `','` |
 |             | `DelimiterType.colon` | `':'` |
 |             | `DelimiterType.space` | `' '` |
-|  | ... | ... |
+| ... | ... | ... |
 | `EventNamingStyle` | `EventNamingStyle.camelCase` | `'camelCase'` |
 |             | `EventNamingStyle.kebabCase` | `'kebabCase'` |
 |             | `EventNamingStyle.lowerCase` | `'lowerCase'` |
-|  | ... | ... |
+| ... | ... | ... |
 | `FieldType`  | `FieldType.boolean` | `'boolean'`         |
 |             | `FieldType.number`   | `'number'`          |
 |             | `FieldType.dateIso`   | `'dateIso'`          |
-|  | ... | ... |
+| ... | ... | ... |
 | `FileType` | `FileType.csv`      | `'csv'`             |
 |             | `FileType.xlsx`     | `'xlsx'`            |
-|  | ... | ... |
+| ... | ... | ... |
 | `GridStateType`  | `GridStateType.columns` | `'columns'`  |
 |             | `GridStateType.filters`   | `'filters'`   |
 |             | `GridStateType.sorters`   | `'sorters'`   |
-|  | ... | ... |
+| ... | ... | ... |
 | `OperatorType`  | `OperatorType.greaterThan` | `'>'`  or `'GT'` |    See [Operator](https://github.com/ghiscoding/slickgrid-universal/blob/master/packages/common/src/enums/operator.type.ts) list for all available operators |
 |             | `OperatorType.lessThanOrEqual`   | `'<='` or `'LE'`  |
 |             | `OperatorType.contains`   | `'Contains'` or `'CONTAINS'`  | Operators are written as PascalCase |
 |             | `OperatorType.equal`   | `'='` or `'EQ'` |
 |             | `OperatorType.rangeExclusive`   | `'RangeExclusive'`  |
-|  | ... | ... |
+| ... | ... | ... |
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'` or `'asc'`  |
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
-|  | ... | ... |
+| ... | ... | ... |
 
 **Hint** You can use VSCode search & replace, but make sure it's set to Regular Expression pattern
 
