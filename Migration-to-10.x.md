@@ -7,9 +7,9 @@ One of the biggest change of this release is to hide columns by using the `hidde
 
 > **Note:** if you come from an earlier version, please make sure to follow each migrations in their respective order (review previous migration guides)
 
-## Column Definitions
+### Column Definitions
 
-### Hidden Columns
+#### Hidden Columns
 
 _if you're not dynamically hiding columns and you're not using `colspan` or `rowspan` then you won't be impacted by this change._
 
