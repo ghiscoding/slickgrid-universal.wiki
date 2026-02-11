@@ -39,7 +39,7 @@ _following changes should be transparent to most users_
 1. `applyHtmlCode()` was removed and replaced with `applyHtmlToElement()`
 2. Grid Option `throwWhenFrozenNotAllViewable` was removed and replaced with `invalidColumnFreezeWidthCallback`
 
-### Selection Models, keep only `SlickHybridSelectionModel`
+### Selection Models, keeping only `SlickHybridSelectionModel`
 
 1. rename `rowSelectionOptions` to `selectionOptions`
 2. drop both `SlickCellSelectionModel`/`SlickRowSelectionModel` and keep only `SlickHybridSelectionModel`
@@ -87,6 +87,12 @@ columns = [{
 
 Below is a list of Enums that you need to replace with their associated string literals. A suggestion is to do a Search on any of these group name prefixes, e.g.: `FieldType.` and start replacing them
 
+**Hint** You can use VSCode search & replace, but make sure it's set to Regular Expression pattern
+
+| Search (regex)                      | Replace |
+| ------------------------------ | -------- |
+| `FieldType\.([a-z_]+)(.*)` | `'$1'$2`      |
+
 | Enum Name   | from `enum`         | to string `type`    | Note |
 | ----------- | ------------------- | ------------------- | ---- |
 | `DelimiterType` | `DelimiterType.comma` | `','` |
@@ -117,12 +123,6 @@ Below is a list of Enums that you need to replace with their associated string l
 | `SortDirection`  | `SortDirection.ASC` | `'ASC'` or `'asc'`  |
 |             | `SortDirection.DESC`   | `'DESC'` or `'desc'`  |
 | ... | ... | ... |
-
-**Hint** You can use VSCode search & replace, but make sure it's set to Regular Expression pattern
-
-| Search (regex)                      | Replace |
-| ------------------------------ | -------- |
-| `FieldType\.([a-z_]+)(.*)` | `'$1'$2`      |
 
 #### renaming `editorOptions` and `filterOptions` to a more generic `options` property
 
@@ -195,12 +195,18 @@ For example:
 
 ## What's next? ...version 11?
 
-Wait, are we talking already about version 11 when version 10 just shipped? Thats right, I'm already thinking and planning ahead the next major version, which will be in about a year from now. I can already say that the main focus will be around the use of native [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning) to replace JS code for positioning menus, tooltips, etc... which will help decreasing the build size by using fully native code. CSS anchoring has been around in Chrome for a while but is quite recent in Firefox, so for that reason I'm postponing it for next year.
+Wait, are you seriously talking about version 11 akready when version 10 actually just shipped? Thats right, I'm already thinking and planning ahead the next major version, which will be in about a year from now. I can already say that the main focus will be around the use of native [CSS anchor positioning](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning) to replace JS code for positioning menus, tooltips, etc... which will help decreasing the build size by using fully native code. CSS anchoring has been around in Chrome for a while but is quite recent in Firefox, so for that reason I'm postponing it for next year.
 
 ### Code being `@deprecated` (to be removed in the future, 2027-Q1)
 #### You can already start using these new options and props (shown below) in v10.0 and above.
 
 Deprecating `ExtensionName` enum which will be replaced by its string literal type, for example:
+
+**Hint** You can use VSCode search & replace, but make sure it's set to Regular Expression pattern
+
+| Search (regex)                      | Replace |
+| ------------------------------ | -------- |
+| `ExtensionName\.([a-z_]+)(.*)` | `'$1'$2`      |
 
 | Enum Name        | from `enum`         | to string `type`    |
 | ---------------- | ------------------- | ------------------- |
@@ -208,9 +214,3 @@ Deprecating `ExtensionName` enum which will be replaced by its string literal ty
 |                  | `ExtensionName.draggableGrouping`   | `'draggableGrouping'`          |
 |                  | `ExtensionName.rowDetail`   | `'rowDetail'`          |
 | ... | ... | ... |
-
-**Hint** You can use VSCode search & replace, but make sure it's set to Regular Expression pattern
-
-| Search (regex)                      | Replace |
-| ------------------------------ | -------- |
-| `ExtensionName\.([a-z_]+)(.*)` | `'$1'$2`      |
