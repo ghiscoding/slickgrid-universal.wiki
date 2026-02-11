@@ -5,7 +5,7 @@ One of the biggest change of this release is to hide columns by using the `hidde
 #### Major Changes - Quick Summary
 - [`hidden` columns](#hidden-columns)
 
-> **Note:** if you come from an earlier version, please make sure to follow each migrations in their respected order (review previous migration guides)
+> **Note:** if you come from an earlier version, please make sure to follow each migrations in their respective order (review previous migration guides)
 
 ### Column Definitions
 
