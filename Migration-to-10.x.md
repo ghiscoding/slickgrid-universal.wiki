@@ -84,7 +84,7 @@ gridOptions = {
 
 // or via builder
 +   commandListBuilder: (cmdItems) => 
-      [...cmdItems.filter(x => x !== 'divider' && x.command !== 'export-csv' && x.command !== 'toggle-preheader')]
++     [...cmdItems.filter(x => x !== 'divider' && x.command !== 'export-csv' && x.command !== 'toggle-preheader')]
   }
 }
 ```
