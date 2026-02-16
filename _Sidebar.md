@@ -5,7 +5,7 @@
     * [Migration Guide to 4.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-4.x)
     * [Migration Guide to 5.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-5.x)
     * [Migration Guide to 9.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-9.x)
-    * [Migration Guide to 10.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-10.x) (WIP)
+    * [Migration Guide to 10.x](/ghiscoding/slickgrid-universal/wiki/Migration-to-10.x)
 * Installation
     * [Salesforce (LWC)](/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC))
 * Styling
