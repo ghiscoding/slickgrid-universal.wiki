@@ -122,9 +122,9 @@ this.gridOptions = {
 
 ---
 
-{% hint style="note" %}
-**Info** the changes in the next few lines were all mentioned in the previous ["Migration Guide v9.0"](migration-to-9.x). So, if you have already made these changes then you could skip the section below **but** scroll down further to read the last section ["What's next? ...version 11?"](#whats-next-...version-11).
-{% endhint %}
+> [!NOTE]
+> **Info** the changes in the next few lines were all mentioned in the previous ["Migration Guide v9.0"](migration-to-9.x). So, if you have already made these changes then you could skip the section below **but** scroll down further to read the last section ["What's next? ...version 11?"](#whats-next-...version-11).
+
 
 ### Interfaces / Enums changes
 
