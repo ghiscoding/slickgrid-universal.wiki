@@ -8,9 +8,10 @@ To get started follow any of these instruction Wikis depending on your choice of
 
 | Framework | Wiki | Demo |
 | --------- | ---- | ---- |
-| Angular | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/angular-slickgrid/wiki/HOWTO---Step-by-Step) | [Live Demo](https://ghiscoding.github.io/Angular-Slickgrid/)
-| Aurelia | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) | [Live Demo](https://ghiscoding.github.io/aurelia-slickgrid/)
-| React | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/slickgrid-react/wiki/HOWTO--Step-by-Step) | [Live Demo](https://ghiscoding.github.io/slickgrid-react/)
+| Angular | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/angular-slickgrid/wiki/HOWTO---Step-by-Step) | [Live Demo](https://ghiscoding.github.io/angular-slickgrid-demos)
+| Aurelia | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/aurelia-slickgrid/wiki/HOWTO--Step-by-Step) | [Live Demo](https://ghiscoding.github.io/aurelia-slickgrid-demos)
+| React | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/slickgrid-react/wiki/HOWTO--Step-by-Step) | [Live Demo](https://ghiscoding.github.io/slickgrid-react-demos)
+| Vue | [Wiki - HOWTO (Step by Step)](https://github.com/ghiscoding/slickgrid-vue/wiki/HOWTO--Step-by-Step) | [Live Demo](https://ghiscoding.github.io/slickgrid-vue-demos)
 | Salesforce | [Installation](/ghiscoding/slickgrid-universal/wiki/Installation---Salesforce-(LWC)) | [Print Screen](https://github.com/ghiscoding/slickgrid-universal/wiki#salesforce-demo---print-screen)
 ----
 
